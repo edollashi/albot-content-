@@ -123,15 +123,24 @@ export default function CurriculumView() {
         )}
 
         {/* Curriculum by Subject */}
-        <Tabs defaultValue="math" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="math">Matematikë</TabsTrigger>
-            <TabsTrigger value="science">Shkencë</TabsTrigger>
-            <TabsTrigger value="albanian">Gjuhë Shqipe</TabsTrigger>
-          </TabsList>
+        {Object.keys(curriculum).length === 0 ? (
+          <Card>
+            <CardContent className="p-12 text-center">
+              <p className="text-gray-500">
+                Kurrikula për Klasën {grade} nuk është e disponueshme ende.
+              </p>
+            </CardContent>
+          </Card>
+        ) : (
+          <Tabs defaultValue="math" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="math">Matematikë</TabsTrigger>
+              <TabsTrigger value="science">Shkencë</TabsTrigger>
+              <TabsTrigger value="albanian">Gjuhë Shqipe</TabsTrigger>
+            </TabsList>
 
-          {Object.entries(curriculum).map(([subjectId, units]) => (
-            <TabsContent key={subjectId} value={subjectId}>
+            {Object.entries(curriculum).map(([subjectId, units]) => (
+              <TabsContent key={subjectId} value={subjectId}>
               <div className="space-y-6">
                 {units.map((unit, index) => (
                   <Card key={unit.id}>
