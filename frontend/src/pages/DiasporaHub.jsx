@@ -12,14 +12,68 @@ import {
 export default function DiasporaHub() {
   const navigate = useNavigate();
 
-  const languageLessons = [
-    { id: 1, title: "Fjalë të Përditshme", level: "Fillestare", icon: "💬", duration: "15 min", completed: false },
-    { id: 2, title: "Përshëndetje dhe Falënderime", level: "Fillestare", icon: "👋", duration: "10 min", completed: true },
-    { id: 3, title: "Numrat dhe Ngjyrat", level: "Fillestare", icon: "🔢", duration: "20 min", completed: true },
-    { id: 4, title: "Familja dhe Miqtë", level: "Mesatare", icon: "👨‍👩‍👧‍👦", duration: "25 min", completed: false },
-    { id: 5, title: "Ushqimi dhe Pija", level: "Mesatare", icon: "🍽️", duration: "20 min", completed: false },
-    { id: 6, title: "Biseda në Restoran", level: "Avancuar", icon: "🗣️", duration: "30 min", completed: false },
+  // Language Bridge Lessons - Multi-language support
+  const [selectedLanguage, setSelectedLanguage] = useState("de"); // German by default
+  
+  const availableLanguages = [
+    { code: "de", name: "Gjermanisht", flag: "🇩🇪", country: "Gjermani/Zvicër" },
+    { code: "en", name: "Anglisht", flag: "🇬🇧", country: "UK/USA" },
+    { code: "it", name: "Italisht", flag: "🇮🇹", country: "Itali/Zvicër" },
+    { code: "fr", name: "Frëngjisht", flag: "🇫🇷", country: "Francë/Zvicër" },
+    { code: "el", name: "Greqisht", flag: "🇬🇷", country: "Greqi" },
+    { code: "sv", name: "Suedisht", flag: "🇸🇪", country: "Suedi" },
   ];
+
+  const languageLessons = {
+    de: [
+      { id: 1, title: "Shqip ↔ Gjermanisht: Begrüßungen (Përshëndetje)", level: "Fillestare", icon: "👋", duration: "15 min", from: "Deutsch" },
+      { id: 2, title: "Zahlen und Farben (Numrat dhe Ngjyrat)", level: "Fillestare", icon: "🔢", duration: "20 min", from: "Deutsch" },
+      { id: 3, title: "Familie und Freunde (Familja dhe Miqtë)", level: "Mesatare", icon: "👨‍👩‍👧‍👦", duration: "25 min", from: "Deutsch" },
+      { id: 4, title: "Essen und Trinken (Ushqimi dhe Pija)", level: "Mesatare", icon: "🍽️", duration: "20 min", from: "Deutsch" },
+      { id: 5, title: "In der Schule (Në Shkollë)", level: "Mesatare", icon: "🏫", duration: "25 min", from: "Deutsch" },
+      { id: 6, title: "Im Restaurant (Në Restoran)", level: "Avancuar", icon: "🗣️", duration: "30 min", from: "Deutsch" },
+    ],
+    en: [
+      { id: 1, title: "Albanian ↔ English: Greetings (Përshëndetje)", level: "Fillestare", icon: "👋", duration: "15 min", from: "English" },
+      { id: 2, title: "Numbers and Colors (Numrat dhe Ngjyrat)", level: "Fillestare", icon: "🔢", duration: "20 min", from: "English" },
+      { id: 3, title: "Family and Friends (Familja dhe Miqtë)", level: "Mesatare", icon: "👨‍👩‍👧‍👦", duration: "25 min", from: "English" },
+      { id: 4, title: "Food and Drinks (Ushqimi dhe Pija)", level: "Mesatare", icon: "🍽️", duration: "20 min", from: "English" },
+      { id: 5, title: "At School (Në Shkollë)", level: "Mesatare", icon: "🏫", duration: "25 min", from: "English" },
+      { id: 6, title: "At the Restaurant (Në Restoran)", level: "Avancuar", icon: "🗣️", duration: "30 min", from: "English" },
+    ],
+    it: [
+      { id: 1, title: "Shqip ↔ Italiano: Saluti (Përshëndetje)", level: "Fillestare", icon: "👋", duration: "15 min", from: "Italiano" },
+      { id: 2, title: "Numeri e Colori (Numrat dhe Ngjyrat)", level: "Fillestare", icon: "🔢", duration: "20 min", from: "Italiano" },
+      { id: 3, title: "Famiglia e Amici (Familja dhe Miqtë)", level: "Mesatare", icon: "👨‍👩‍👧‍👦", duration: "25 min", from: "Italiano" },
+      { id: 4, title: "Cibo e Bevande (Ushqimi dhe Pija)", level: "Mesatare", icon: "🍽️", duration: "20 min", from: "Italiano" },
+      { id: 5, title: "A Scuola (Në Shkollë)", level: "Mesatare", icon: "🏫", duration: "25 min", from: "Italiano" },
+      { id: 6, title: "Al Ristorante (Në Restoran)", level: "Avancuar", icon: "🗣️", duration: "30 min", from: "Italiano" },
+    ],
+    fr: [
+      { id: 1, title: "Shqip ↔ Français: Salutations (Përshëndetje)", level: "Fillestare", icon: "👋", duration: "15 min", from: "Français" },
+      { id: 2, title: "Nombres et Couleurs (Numrat dhe Ngjyrat)", level: "Fillestare", icon: "🔢", duration: "20 min", from: "Français" },
+      { id: 3, title: "Famille et Amis (Familja dhe Miqtë)", level: "Mesatare", icon: "👨‍👩‍👧‍👦", duration: "25 min", from: "Français" },
+      { id: 4, title: "Nourriture et Boissons (Ushqimi dhe Pija)", level: "Mesatare", icon: "🍽️", duration: "20 min", from: "Français" },
+      { id: 5, title: "À l'École (Në Shkollë)", level: "Mesatare", icon: "🏫", duration: "25 min", from: "Français" },
+      { id: 6, title: "Au Restaurant (Në Restoran)", level: "Avancuar", icon: "🗣️", duration: "30 min", from: "Français" },
+    ],
+    el: [
+      { id: 1, title: "Shqip ↔ Ελληνικά: Χαιρετισμοί (Përshëndetje)", level: "Fillestare", icon: "👋", duration: "15 min", from: "Ελληνικά" },
+      { id: 2, title: "Αριθμοί και Χρώματα (Numrat dhe Ngjyrat)", level: "Fillestare", icon: "🔢", duration: "20 min", from: "Ελληνικά" },
+      { id: 3, title: "Οικογένεια και Φίλοι (Familja dhe Miqtë)", level: "Mesatare", icon: "👨‍👩‍👧‍👦", duration: "25 min", from: "Ελληνικά" },
+      { id: 4, title: "Φαγητό και Ποτά (Ushqimi dhe Pija)", level: "Mesatare", icon: "🍽️", duration: "20 min", from: "Ελληνικά" },
+      { id: 5, title: "Στο Σχολείο (Në Shkollë)", level: "Mesatare", icon: "🏫", duration: "25 min", from: "Ελληνικά" },
+      { id: 6, title: "Στο Εστιατόριο (Në Restoran)", level: "Avancuar", icon: "🗣️", duration: "30 min", from: "Ελληνικά" },
+    ],
+    sv: [
+      { id: 1, title: "Shqip ↔ Svenska: Hälsningar (Përshëndetje)", level: "Fillestare", icon: "👋", duration: "15 min", from: "Svenska" },
+      { id: 2, title: "Siffror och Färger (Numrat dhe Ngjyrat)", level: "Fillestare", icon: "🔢", duration: "20 min", from: "Svenska" },
+      { id: 3, title: "Familj och Vänner (Familja dhe Miqtë)", level: "Mesatare", icon: "👨‍👩‍👧‍👦", duration: "25 min", from: "Svenska" },
+      { id: 4, title: "Mat och Dryck (Ushqimi dhe Pija)", level: "Mesatare", icon: "🍽️", duration: "20 min", from: "Svenska" },
+      { id: 5, title: "I Skolan (Në Shkollë)", level: "Mesatare", icon: "🏫", duration: "25 min", from: "Svenska" },
+      { id: 6, title: "På Restaurangen (Në Restoran)", level: "Avancuar", icon: "🗣️", duration: "30 min", from: "Svenska" },
+    ]
+  };
 
   const culturalContent = [
     { 
