@@ -278,9 +278,7 @@ MATH_GRADE4_UNIT2_QUIZZES = [
                 "explanation_en": "7+8=15 (carry 1); 9+9+1=19 (carry 1); 8+9+1=18 → 1,895"
             }
         ]
-    }
-]
-
+    },
     {
         "quiz_id": "math_4_u2_q3",
         "module_id": "operations",
