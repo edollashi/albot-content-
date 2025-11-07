@@ -430,7 +430,14 @@ async def initialize_all_quizzes():
         "earth_science": {"subject_id": "science", "name_sq": "Shkenca e Tokës", "name_en": "Earth Science", "description_sq": "Moti dhe stinët", "description_en": "Weather and seasons", "order": 5},
         "grammar": {"subject_id": "albanian", "name_sq": "Gramatikë", "name_en": "Grammar", "description_sq": "Emri, mbiemri, folja", "description_en": "Noun, adjective, verb", "order": 1},
         "reading": {"subject_id": "albanian", "name_sq": "Lexim", "name_en": "Reading", "description_sq": "Kuptimi i tekstit", "description_en": "Text comprehension", "order": 2},
-        "vocabulary": {"subject_id": "albanian", "name_sq": "Fjalor", "name_en": "Vocabulary", "description_sq": "Sinonime, antonime, fjalë të reja", "description_en": "Synonyms, antonyms, new words", "order": 3}
+        "vocabulary": {"subject_id": "albanian", "name_sq": "Fjalor", "name_en": "Vocabulary", "description_sq": "Sinonime, antonime, fjalë të reja", "description_en": "Synonyms, antonyms, new words", "order": 3},
+        # Culture modules
+        "albanian_heroes": {"subject_id": "culture", "name_sq": "Heronjtë Shqiptarë", "name_en": "Albanian Heroes", "description_sq": "Mëso për heronjtë tanë kombëtarë", "description_en": "Learn about our national heroes", "order": 1},
+        "traditions": {"subject_id": "culture", "name_sq": "Traditat", "name_en": "Traditions", "description_sq": "Festivalet dhe zakonet tona", "description_en": "Our festivals and customs", "order": 2},
+        # Tech modules
+        "coding_basics": {"subject_id": "tech", "name_sq": "Bazat e Programimit", "name_en": "Coding Basics", "description_sq": "Hyrje në botën e programimit", "description_en": "Introduction to programming world", "order": 1},
+        # Diaspora modules
+        "albanian_language": {"subject_id": "diaspora", "name_sq": "Gjuha Shqipe", "name_en": "Albanian Language", "description_sq": "Mëso shqip me dashuri", "description_en": "Learn Albanian with love", "order": 1}
     }
     
     # Add modules
