@@ -26,6 +26,11 @@ from quizzes_quick_50 import (
     QUICK_SCIENCE_QUIZZES,
     QUICK_ALBANIAN_QUIZZES
 )
+from quizzes_culture_tech_diaspora import (
+    CULTURE_QUIZZES,
+    TECH_QUIZZES,
+    DIASPORA_QUIZZES
+)
 
 # Combine all quizzes
 ALL_QUIZZES = (
@@ -43,7 +48,10 @@ ALL_QUIZZES = (
     ADDITIONAL_SCIENCE_QUIZZES +
     QUICK_MATH_QUIZZES +
     QUICK_SCIENCE_QUIZZES +
-    QUICK_ALBANIAN_QUIZZES
+    QUICK_ALBANIAN_QUIZZES +
+    CULTURE_QUIZZES +
+    TECH_QUIZZES +
+    DIASPORA_QUIZZES
 )
 
 def get_quizzes_by_grade(grade: int):
