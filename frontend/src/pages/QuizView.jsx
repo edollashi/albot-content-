@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { API } from "@/App";
+import { API } from "../App";
 import { Button } from "../components/ui/button";
 import { Progress } from "../components/ui/progress";
 import { ArrowLeft, Check, X, Sparkles, Trophy, Star } from "lucide-react";

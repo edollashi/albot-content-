@@ -6,7 +6,7 @@ import { Label } from "../components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import axios from "axios";
-import { API } from "@/App";
+import { API } from "../App";
 import { ArrowLeft, GraduationCap } from "lucide-react";
 import { toast } from "sonner";
 
