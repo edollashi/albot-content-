@@ -64,6 +64,10 @@ function App() {
           <Route path="/ai-quiz" element={<AIQuizGenerator />} />
           <Route path="/generate-quiz" element={<AIQuizGenerator />} />
           
+          {/* Progress Analytics */}
+          <Route path="/analytics" element={<ProgressAnalytics />} />
+          <Route path="/progress" element={<ProgressAnalytics />} />
+          
           {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
           
