@@ -21,6 +21,9 @@ export default function QuizView() {
   const [loading, setLoading] = useState(true);
   const [aiFeedback, setAiFeedback] = useState("");
   const [aiModel, setAiModel] = useState("gpt-4o");
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [isCorrect, setIsCorrect] = useState(null);
+  const [detailedResults, setDetailedResults] = useState([]);
 
   useEffect(() => {
     const userData = localStorage.getItem("albot_user");
