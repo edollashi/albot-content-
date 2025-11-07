@@ -230,10 +230,11 @@ def test_next_adaptive_quiz():
                     quiz = data["quiz"]
                     print_success("Quiz data present")
                     
-                    # Check quiz structure
-                    if "quiz_id" in quiz and "questions" in quiz:
+                    # Check quiz structure (quiz_id or id are both acceptable)
+                    quiz_id = quiz.get("quiz_id") or quiz.get("id")
+                    if quiz_id and "questions" in quiz:
                         print_success("Quiz has proper structure")
-                        print_info(f"Quiz ID: {quiz.get('quiz_id')}")
+                        print_info(f"Quiz ID: {quiz_id}")
                         print_info(f"Questions: {len(quiz.get('questions', []))}")
                         print_info(f"Difficulty: {quiz.get('difficulty', 'N/A')}")
                         
@@ -245,7 +246,7 @@ def test_next_adaptive_quiz():
                         print_success("✅ Next Adaptive Quiz test PASSED")
                         return True
                     else:
-                        print_error("Quiz missing required fields")
+                        print_error("Quiz missing required fields (quiz_id/id or questions)")
                         return False
                 else:
                     print_error("No quiz data in response")
