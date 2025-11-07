@@ -7,6 +7,8 @@ import SubjectSelection from "@/pages/SubjectSelection";
 import ModuleView from "@/pages/ModuleView";
 import QuizView from "@/pages/QuizView";
 import Dashboard from "@/pages/Dashboard";
+import TeacherDashboard from "@/pages/TeacherDashboard";
+import CurriculumView from "@/pages/CurriculumView";
 import { Toaster } from "@/components/ui/sonner";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
