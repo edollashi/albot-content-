@@ -49,6 +49,10 @@ function App() {
           <Route path="/diaspora" element={<DiasporaHub />} />
           <Route path="/diaspora/hub" element={<DiasporaHub />} />
           
+          {/* Atom Style Learning Dashboard */}
+          <Route path="/learn" element={<AtomStyleDashboard />} />
+          <Route path="/adaptive-learning" element={<AtomStyleDashboard />} />
+          
           {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
           
