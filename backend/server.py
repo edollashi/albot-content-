@@ -389,7 +389,7 @@ async def import_math_quizzes_grade4():
         "total_quizzes": len(MATH_GRADE4_UNIT1_QUIZZES)
     }
 
-# Initialize ALL quizzes
+# Initialize ALL quizzes AND modules
 @api_router.post("/init-quizzes")
 async def initialize_all_quizzes():
     """Initialize all 50+ quizzes from all grades and subjects"""
@@ -411,12 +411,48 @@ async def initialize_all_quizzes():
         }
         await db.quizzes.insert_one(quiz_doc)
     
+    # Also create modules from quizzes
+    module_ids = set()
+    for quiz_data in ALL_QUIZZES:
+        module_ids.add(quiz_data["module_id"])
+    
+    # Define module details
+    module_definitions = {
+        "numbers": {"subject_id": "math", "name_sq": "Numrat", "name_en": "Numbers", "description_sq": "Mëso numrat dhe veprimet", "description_en": "Learn numbers and operations", "order": 1},
+        "operations": {"subject_id": "math", "name_sq": "Veprime", "name_en": "Operations", "description_sq": "Mbledhje, zbritje, shumëzim, pjesëtim", "description_en": "Addition, subtraction, multiplication, division", "order": 2},
+        "measurements": {"subject_id": "math", "name_sq": "Matjet", "name_en": "Measurements", "description_sq": "Gjatësia, masa, koha", "description_en": "Length, mass, time", "order": 3},
+        "geometry": {"subject_id": "math", "name_sq": "Gjeometri", "name_en": "Geometry", "description_sq": "Figurat dhe këndet", "description_en": "Shapes and angles", "order": 4},
+        "fractions": {"subject_id": "math", "name_sq": "Thyesat", "name_en": "Fractions", "description_sq": "Hyrje në thyesa", "description_en": "Introduction to fractions", "order": 5},
+        "human_body": {"subject_id": "science", "name_sq": "Trupi i Njeriut", "name_en": "Human Body", "description_sq": "Sistemet e trupit", "description_en": "Body systems", "order": 1},
+        "plants": {"subject_id": "science", "name_sq": "Bimët", "name_en": "Plants", "description_sq": "Pjesët dhe rritja e bimëve", "description_en": "Plant parts and growth", "order": 2},
+        "animals": {"subject_id": "science", "name_sq": "Kafshët", "name_en": "Animals", "description_sq": "Klasifikimi dhe habitatet", "description_en": "Classification and habitats", "order": 3},
+        "physics": {"subject_id": "science", "name_sq": "Fizikë", "name_en": "Physics", "description_sq": "Lëvizja, forca, energjia", "description_en": "Motion, force, energy", "order": 4},
+        "earth_science": {"subject_id": "science", "name_sq": "Shkenca e Tokës", "name_en": "Earth Science", "description_sq": "Moti dhe stinët", "description_en": "Weather and seasons", "order": 5},
+        "grammar": {"subject_id": "albanian", "name_sq": "Gramatikë", "name_en": "Grammar", "description_sq": "Emri, mbiemri, folja", "description_en": "Noun, adjective, verb", "order": 1},
+        "reading": {"subject_id": "albanian", "name_sq": "Lexim", "name_en": "Reading", "description_sq": "Kuptimi i tekstit", "description_en": "Text comprehension", "order": 2},
+        "vocabulary": {"subject_id": "albanian", "name_sq": "Fjalor", "name_en": "Vocabulary", "description_sq": "Sinonime, antonime, fjalë të reja", "description_en": "Synonyms, antonyms, new words", "order": 3}
+    }
+    
+    # Add modules
+    for module_id in module_ids:
+        if module_id in module_definitions:
+            module_data = module_definitions[module_id]
+            existing = await db.modules.find_one({"id": module_id}, {"_id": 0})
+            if not existing:
+                module_doc = {
+                    "id": module_id,
+                    **module_data,
+                    "themes": []
+                }
+                await db.modules.insert_one(module_doc)
+    
     stats = get_quiz_stats()
     
     return {
         "success": True,
-        "message": f"Successfully initialized {stats['total_quizzes']} quizzes with {stats['total_questions']} questions",
-        "stats": stats
+        "message": f"Successfully initialized {stats['total_quizzes']} quizzes with {stats['total_questions']} questions and {len(module_ids)} modules",
+        "stats": stats,
+        "modules_created": list(module_ids)
     }
 
 # Initialize curriculum data
