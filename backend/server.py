@@ -740,6 +740,36 @@ async def initialize_data():
     
     return {"message": "Data initialized successfully!"}
 
+# Create demo classes for testing
+@api_router.post("/create-demo-classes")
+async def create_demo_classes():
+    """Create demo classes for testing timetable"""
+    demo_classes = [
+        {"id": "class-4a", "grade": 4, "section": "A", "academic_year": "2024-2025"},
+        {"id": "class-5b", "grade": 5, "section": "B", "academic_year": "2024-2025"},
+        {"id": "class-6a", "grade": 6, "section": "A", "academic_year": "2024-2025"},
+    ]
+    
+    created = 0
+    for cls_data in demo_classes:
+        existing = await db.classes.find_one({"id": cls_data["id"]}, {"_id": 0})
+        if not existing:
+            cls_doc = {
+                **cls_data,
+                "school_id": "demo-school",
+                "teacher_id": "demo-teacher",
+                "student_ids": [],
+                "student_count": 0
+            }
+            await db.classes.insert_one(cls_doc)
+            created += 1
+    
+    return {
+        "success": True,
+        "message": f"Created {created} demo classes",
+        "classes": [c["id"] for c in demo_classes]
+    }
+
 # Timetable generation endpoint
 @api_router.post("/generate-timetable/{class_id}")
 async def generate_class_timetable(class_id: str, grade: int):
