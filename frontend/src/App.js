@@ -41,6 +41,14 @@ function App() {
           <Route path="/teacher/timetable/:classId" element={<TimetableView />} />
           
           {/* Parent Routes */}
+          <Route path="/parent" element={<ParentDashboard />} />
+          <Route path="/parent/dashboard" element={<ParentDashboard />} />
+          
+          {/* Diaspora Routes */}
+          <Route path="/diaspora" element={<DiasporaHub />} />
+          <Route path="/diaspora/hub" element={<DiasporaHub />} />
+          
+          {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
           
           {/* Diaspora Routes */}
