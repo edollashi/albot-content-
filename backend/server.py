@@ -474,11 +474,12 @@ async def initialize_curriculum():
     from curriculum_all_grades import ALL_GRADES_CURRICULUM
     
     # Clear existing curriculum
-    await db.curriculum_units.delete_many({"grade": 4})
+    await db.curriculum_units.delete_many({})
     
     count = 0
+    grade_counts = {}
     
-    # Add Math curriculum
+    # Add Grade 4 (detailed curriculum)
     for unit in GRADE_4_MATH_CURRICULUM:
         unit_doc = {
             "id": str(uuid.uuid4()),
@@ -490,7 +491,6 @@ async def initialize_curriculum():
         await db.curriculum_units.insert_one(unit_doc)
         count += 1
     
-    # Add Science curriculum
     for unit in GRADE_4_SCIENCE_CURRICULUM:
         unit_doc = {
             "id": str(uuid.uuid4()),
@@ -503,7 +503,6 @@ async def initialize_curriculum():
         await db.curriculum_units.insert_one(unit_doc)
         count += 1
     
-    # Add Albanian curriculum
     for unit in GRADE_4_ALBANIAN_CURRICULUM:
         unit_doc = {
             "id": str(uuid.uuid4()),
@@ -516,11 +515,33 @@ async def initialize_curriculum():
         await db.curriculum_units.insert_one(unit_doc)
         count += 1
     
+    grade_counts[4] = count
+    
+    # Add other grades from ALL_GRADES_CURRICULUM
+    for grade, subjects in ALL_GRADES_CURRICULUM.items():
+        if grade == 4:  # Skip grade 4, already added above
+            continue
+        grade_count = 0
+        for subject_id, units in subjects.items():
+            for unit in units:
+                unit_doc = {
+                    "id": str(uuid.uuid4()),
+                    "subject_id": subject_id,
+                    "grade": grade,
+                    **unit,
+                    "learning_objectives_sq": [],
+                    "learning_objectives_en": []
+                }
+                await db.curriculum_units.insert_one(unit_doc)
+                count += 1
+                grade_count += 1
+        grade_counts[grade] = grade_count
+    
     return {
-        "message": f"Curriculum initialized: {count} units added for Grade 4",
-        "math_units": len(GRADE_4_MATH_CURRICULUM),
-        "science_units": len(GRADE_4_SCIENCE_CURRICULUM),
-        "albanian_units": len(GRADE_4_ALBANIAN_CURRICULUM)
+        "success": True,
+        "message": f"Curriculum initialized: {count} units added for grades 1-12",
+        "total_units": count,
+        "by_grade": grade_counts
     }
 
 # Initialize data endpoint
