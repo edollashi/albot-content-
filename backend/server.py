@@ -364,6 +364,66 @@ async def search_content(q: str, language: str = "sq"):
         "modules": modules
     }
 
+# Initialize curriculum data
+@api_router.post("/init-curriculum")
+async def initialize_curriculum():
+    """Initialize Grade 4 curriculum based on official MASR program"""
+    from curriculum_data import (
+        GRADE_4_MATH_CURRICULUM,
+        GRADE_4_SCIENCE_CURRICULUM,
+        GRADE_4_ALBANIAN_CURRICULUM
+    )
+    
+    # Clear existing curriculum
+    await db.curriculum_units.delete_many({"grade": 4})
+    
+    count = 0
+    
+    # Add Math curriculum
+    for unit in GRADE_4_MATH_CURRICULUM:
+        unit_doc = {
+            "id": str(uuid.uuid4()),
+            "subject_id": "math",
+            "grade": 4,
+            **unit,
+            "learning_objectives_en": [obj.replace("Të", "To") for obj in unit.get("learning_objectives_sq", [])]
+        }
+        await db.curriculum_units.insert_one(unit_doc)
+        count += 1
+    
+    # Add Science curriculum
+    for unit in GRADE_4_SCIENCE_CURRICULUM:
+        unit_doc = {
+            "id": str(uuid.uuid4()),
+            "subject_id": "science",
+            "grade": 4,
+            **unit,
+            "learning_objectives_sq": [],
+            "learning_objectives_en": []
+        }
+        await db.curriculum_units.insert_one(unit_doc)
+        count += 1
+    
+    # Add Albanian curriculum
+    for unit in GRADE_4_ALBANIAN_CURRICULUM:
+        unit_doc = {
+            "id": str(uuid.uuid4()),
+            "subject_id": "albanian",
+            "grade": 4,
+            **unit,
+            "learning_objectives_sq": [],
+            "learning_objectives_en": []
+        }
+        await db.curriculum_units.insert_one(unit_doc)
+        count += 1
+    
+    return {
+        "message": f"Curriculum initialized: {count} units added for Grade 4",
+        "math_units": len(GRADE_4_MATH_CURRICULUM),
+        "science_units": len(GRADE_4_SCIENCE_CURRICULUM),
+        "albanian_units": len(GRADE_4_ALBANIAN_CURRICULUM)
+    }
+
 # Initialize data endpoint
 @api_router.post("/init-data")
 async def initialize_data():
