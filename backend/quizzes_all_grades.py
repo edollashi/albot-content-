@@ -4,14 +4,20 @@ Consolidates all quiz data for easy import
 """
 
 from quizzes_math_grade4 import MATH_GRADE4_UNIT1_QUIZZES
-from quizzes_math_grade4_complete import MATH_GRADE4_COMPLETE_QUIZZES
+from quizzes_math_grade4_complete import (
+    MATH_GRADE4_UNIT1_ADDITIONAL, 
+    MATH_GRADE4_UNIT2_QUIZZES,
+    MATH_GRADE4_UNIT3_QUIZZES
+)
 from quizzes_science_grade4 import SCIENCE_GRADE4_QUIZZES
 from quizzes_albanian_grade4 import ALBANIAN_GRADE4_QUIZZES
 
 # Combine all quizzes
 ALL_QUIZZES = (
     MATH_GRADE4_UNIT1_QUIZZES +
-    MATH_GRADE4_COMPLETE_QUIZZES +
+    MATH_GRADE4_UNIT1_ADDITIONAL +
+    MATH_GRADE4_UNIT2_QUIZZES +
+    MATH_GRADE4_UNIT3_QUIZZES +
     SCIENCE_GRADE4_QUIZZES +
     ALBANIAN_GRADE4_QUIZZES
 )
