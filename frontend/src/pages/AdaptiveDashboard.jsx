@@ -8,7 +8,7 @@ import {
   BarChart3, CheckCircle2, AlertCircle
 } from "lucide-react";
 
-const BACKEND_URL = import.meta.env.REACT_APP_BACKEND_URL || process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = "https://curriculum-hub-5.preview.emergentagent.com";
 
 export default function AdaptiveDashboard() {
   const navigate = useNavigate();
