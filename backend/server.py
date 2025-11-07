@@ -522,19 +522,30 @@ async def initialize_curriculum():
         if grade == 4:  # Skip grade 4, already added above
             continue
         grade_count = 0
+        unit_counter = 1
         for subject_id, units in subjects.items():
             for unit in units:
+                # Add missing fields for frontend compatibility
                 unit_doc = {
                     "id": str(uuid.uuid4()),
                     "subject_id": subject_id,
                     "grade": grade,
-                    **unit,
+                    "unit_number": unit_counter,
+                    "name_sq": unit.get("title_sq", ""),
+                    "name_en": unit.get("title_en", ""),
+                    "description_sq": unit.get("description_sq", ""),
+                    "description_en": unit.get("description_en", ""),
+                    "weeks": 4,  # Default
+                    "hours_per_week": 1,  # Default
+                    "topics": [unit.get("description_sq", unit.get("title_sq", ""))],
                     "learning_objectives_sq": [],
-                    "learning_objectives_en": []
+                    "learning_objectives_en": [],
+                    **unit
                 }
                 await db.curriculum_units.insert_one(unit_doc)
                 count += 1
                 grade_count += 1
+                unit_counter += 1
         grade_counts[grade] = grade_count
     
     return {
