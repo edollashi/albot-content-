@@ -389,6 +389,36 @@ async def import_math_quizzes_grade4():
         "total_quizzes": len(MATH_GRADE4_UNIT1_QUIZZES)
     }
 
+# Initialize ALL quizzes
+@api_router.post("/init-quizzes")
+async def initialize_all_quizzes():
+    """Initialize all 50+ quizzes from all grades and subjects"""
+    from quizzes_all_grades import ALL_QUIZZES, get_quiz_stats
+    
+    # Clear existing quizzes
+    await db.quizzes.delete_many({})
+    
+    # Add all quizzes
+    for quiz_data in ALL_QUIZZES:
+        quiz_doc = {
+            "id": quiz_data["quiz_id"],
+            "module_id": quiz_data["module_id"],
+            "theme_id": quiz_data["theme_id"],
+            "title_sq": quiz_data["title_sq"],
+            "title_en": quiz_data["title_en"],
+            "difficulty": quiz_data["difficulty"],
+            "questions": quiz_data["questions"]
+        }
+        await db.quizzes.insert_one(quiz_doc)
+    
+    stats = get_quiz_stats()
+    
+    return {
+        "success": True,
+        "message": f"Successfully initialized {stats['total_quizzes']} quizzes with {stats['total_questions']} questions",
+        "stats": stats
+    }
+
 # Initialize curriculum data
 @api_router.post("/init-curriculum")
 async def initialize_curriculum():
