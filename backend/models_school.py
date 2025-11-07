@@ -1,0 +1,241 @@
+"""
+Models for School System - ALBOT EDU
+Supports: Schools, Classes, Teachers, Students, Curriculum
+"""
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
+from typing import List, Optional, Dict
+from datetime import datetime, timezone
+import uuid
+
+
+# ============ SCHOOL MODELS ============
+
+class School(BaseModel):
+    """Shkolla - School entity"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str  # "Shkolla 9-vjeçare 'Fan Noli'"
+    city: str  # "Tiranë"
+    address: Optional[str] = None
+    director_name: Optional[str] = None
+    contact_email: Optional[EmailStr] = None
+    contact_phone: Optional[str] = None
+    active: bool = True
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class SchoolCreate(BaseModel):
+    name: str
+    city: str
+    address: Optional[str] = None
+    director_name: Optional[str] = None
+    contact_email: Optional[EmailStr] = None
+    contact_phone: Optional[str] = None
+
+
+# ============ CLASS MODELS ============
+
+class ClassRoom(BaseModel):
+    """Klasa - Classroom entity"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    school_id: str
+    grade: int  # 1-12 (klasa)
+    section: str  # "A", "B", "C"
+    academic_year: str  # "2024-2025"
+    teacher_id: Optional[str] = None
+    student_count: int = 0
+    active: bool = True
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class ClassRoomCreate(BaseModel):
+    school_id: str
+    grade: int
+    section: str
+    academic_year: str
+    teacher_id: Optional[str] = None
+
+
+# ============ TEACHER MODELS ============
+
+class Teacher(BaseModel):
+    """Mësuesi - Teacher entity"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: EmailStr
+    school_id: str
+    subjects: List[str] = []  # ["math", "science"]
+    classes: List[str] = []  # List of class IDs
+    phone: Optional[str] = None
+    active: bool = True
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class TeacherCreate(BaseModel):
+    name: str
+    email: EmailStr
+    school_id: str
+    subjects: List[str] = []
+    phone: Optional[str] = None
+
+
+# ============ STUDENT MODELS ============
+
+class Student(BaseModel):
+    """Nxënësi - Student entity"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    school_id: str
+    class_id: str
+    grade: int  # 1-12
+    email: Optional[EmailStr] = None
+    parent_email: Optional[EmailStr] = None
+    parent_phone: Optional[str] = None
+    language: str = "sq"
+    active: bool = True
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class StudentCreate(BaseModel):
+    name: str
+    school_id: str
+    class_id: str
+    grade: int
+    email: Optional[EmailStr] = None
+    parent_email: Optional[EmailStr] = None
+    parent_phone: Optional[str] = None
+    language: str = "sq"
+
+
+# ============ CURRICULUM MODELS ============
+
+class CurriculumUnit(BaseModel):
+    """Njësia Mësimore - Curriculum Unit"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    subject_id: str  # "math", "science", etc.
+    grade: int  # 1-12
+    unit_number: int  # 1, 2, 3...
+    name_sq: str  # "Numrat deri në 100,000"
+    name_en: str
+    description_sq: str
+    description_en: str
+    topics: List[str] = []  # ["Leximi i numrave", "Vlera vendore", ...]
+    weeks: int = 1  # Sa javë zgjat kjo njësi
+    hours_per_week: int = 5  # Orë në javë
+    order: int = 1
+    learning_objectives_sq: List[str] = []
+    learning_objectives_en: List[str] = []
+
+class CurriculumUnitCreate(BaseModel):
+    subject_id: str
+    grade: int
+    unit_number: int
+    name_sq: str
+    name_en: str
+    description_sq: str
+    description_en: str
+    topics: List[str] = []
+    weeks: int = 1
+    hours_per_week: int = 5
+    order: int = 1
+    learning_objectives_sq: List[str] = []
+    learning_objectives_en: List[str] = []
+
+
+# ============ ASSIGNMENT MODELS ============
+
+class Assignment(BaseModel):
+    """Detyra - Teacher assignment to class"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    teacher_id: str
+    class_id: str
+    quiz_ids: List[str]  # Kuizet që duhet të plotësohen
+    title_sq: str
+    title_en: str
+    description_sq: Optional[str] = None
+    description_en: Optional[str] = None
+    due_date: Optional[datetime] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class AssignmentCreate(BaseModel):
+    teacher_id: str
+    class_id: str
+    quiz_ids: List[str]
+    title_sq: str
+    title_en: str
+    description_sq: Optional[str] = None
+    description_en: Optional[str] = None
+    due_date: Optional[datetime] = None
+
+
+# ============ TIMETABLE MODELS ============
+
+class TimetableEntry(BaseModel):
+    """Orari Mësimor - Timetable entry"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    class_id: str
+    subject_id: str
+    day_of_week: int  # 0=Monday, 1=Tuesday, ..., 4=Friday
+    period: int  # 1, 2, 3, 4, 5 (ora e parë, e dytë, etj.)
+    time_start: str  # "08:00"
+    time_end: str  # "08:45"
+    teacher_id: Optional[str] = None
+
+class TimetableEntryCreate(BaseModel):
+    class_id: str
+    subject_id: str
+    day_of_week: int
+    period: int
+    time_start: str
+    time_end: str
+    teacher_id: Optional[str] = None
+
+
+# ============ WEEKLY SCHEDULE CONFIG ============
+
+class WeeklySchedule(BaseModel):
+    """Struktura javore e orarit për një klasë"""
+    grade: int
+    subject_hours: Dict[str, int]  # {"math": 5, "science": 3, ...}
+    total_hours_per_week: int
+
+# Official curriculum hours per subject
+CURRICULUM_HOURS = {
+    4: {
+        "math": 5,
+        "albanian": 5,
+        "science": 3,
+        "history": 2,
+        "geography": 2,
+        "english": 2,
+        "art": 2,
+        "physical_education": 2,
+        "music": 1
+    },
+    5: {
+        "math": 5,
+        "albanian": 5,
+        "science": 3,
+        "history": 2,
+        "geography": 2,
+        "english": 3,
+        "art": 2,
+        "physical_education": 2,
+        "music": 1
+    },
+    6: {
+        "math": 5,
+        "albanian": 5,
+        "biology": 2,
+        "physics": 2,
+        "chemistry": 2,
+        "history": 2,
+        "geography": 2,
+        "english": 3,
+        "art": 1,
+        "physical_education": 2,
+        "music": 1
+    }
+}
