@@ -102,7 +102,7 @@ QUICK_SCIENCE_QUIZZES = [
     {"quiz_id": "sci_quick_1", "module_id": "human_body", "theme_id": "senses", "title_sq": "Shqisat e Njeriut", "title_en": "Human Senses", "difficulty": "easy",
         "questions": [
             {"question_sq": "Sa shqisa ka njeriu?", "question_en": "How many senses does human have?", "options": ["5", "3", "7", "10"], "correct_answer": 0, "explanation_sq": "Njeriu ka 5 shqisa: të parit, të dëgjuarit, të nuhaturit, të shijuarit, të prekurit", "explanation_en": "Human has 5 senses: sight, hearing, smell, taste, touch"},
-            {"question_sq": "Me çfarë shihim?", "question_en": "What do we see with?", "options": ["Sytë", "Veshët", "Hundën", "Gjuhën"], "correct_answer": 0, "explanation_sq": "Shihim me sytë", "explanation_en": "We see with eyes"},
+            {"question_sq": "Me çfarë shohim?", "question_en": "What do we see with?", "options": ["Sytë", "Veshët", "Hundën", "Gjuhën"], "correct_answer": 0, "explanation_sq": "Shohim me sytë", "explanation_en": "We see with eyes"},
             {"question_sq": "Me çfarë dëgjojmë?", "question_en": "What do we hear with?", "options": ["Veshët", "Sytë", "Hundën", "Gjuhën"], "correct_answer": 0, "explanation_sq": "Dëgjojmë me veshët", "explanation_en": "We hear with ears"},
             {"question_sq": "Me çfarë nuhasim?", "question_en": "What do we smell with?", "options": ["Hundën", "Sytë", "Veshët", "Gjuhën"], "correct_answer": 0, "explanation_sq": "Nuhasim me hundën", "explanation_en": "We smell with nose"},
             {"question_sq": "Me çfarë shijojmë?", "question_en": "What do we taste with?", "options": ["Gjuhën", "Hundën", "Sytë", "Veshët"], "correct_answer": 0, "explanation_sq": "Shijojmë me gjuhën", "explanation_en": "We taste with tongue"}
