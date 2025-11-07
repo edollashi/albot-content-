@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API } from "@/App";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
 import { Calculator, Atom, BookOpen, Landmark, Laptop, Heart, Search, User, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 
