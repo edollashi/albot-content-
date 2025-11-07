@@ -18,7 +18,7 @@ import AtomStyleDashboard from "./pages/AtomStyleDashboard";
 import AdaptiveDashboard from "./pages/AdaptiveDashboard";
 import { Toaster } from "./components/ui/sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || import.meta.env.REACT_APP_BACKEND_URL || "https://curriculum-hub-5.preview.emergentagent.com";
 export const API = `${BACKEND_URL}/api`;
 
 function App() {
