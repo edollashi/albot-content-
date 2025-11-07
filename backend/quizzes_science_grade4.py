@@ -185,8 +185,7 @@ SCIENCE_GRADE4_QUIZZES = [
                 "explanation_en": "Lungs are protected by breathing clean air, staying away from smoke and exercising."
             }
         ]
-    }
-],
+    },
     # NJËSIA 3: Bimët
     {
         "quiz_id": "sci_4_u3_q1",
