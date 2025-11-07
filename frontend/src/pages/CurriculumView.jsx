@@ -199,6 +199,7 @@ export default function CurriculumView() {
             </TabsContent>
           ))}
         </Tabs>
+        )}
       </div>
     </div>
   );
