@@ -21,13 +21,26 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/old-home" element={<Home />} />
+          
+          {/* Student Routes */}
+          <Route path="/student/register" element={<StudentRegister />} />
           <Route path="/subjects" element={<SubjectSelection />} />
           <Route path="/module/:moduleId" element={<ModuleView />} />
           <Route path="/quiz/:quizId" element={<QuizView />} />
           <Route path="/dashboard/:userId" element={<Dashboard />} />
+          
+          {/* Teacher Routes */}
+          <Route path="/teacher/login" element={<TeacherDashboard />} />
           <Route path="/teacher" element={<TeacherDashboard />} />
           <Route path="/teacher/curriculum" element={<CurriculumView />} />
+          
+          {/* Parent Routes */}
+          <Route path="/parent/login" element={<Home />} />
+          
+          {/* Diaspora Routes */}
+          <Route path="/diaspora/register" element={<StudentRegister />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-center" richColors />
