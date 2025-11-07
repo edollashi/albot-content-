@@ -370,7 +370,7 @@ DIASPORA_QUIZZES = [
                 "explanation_en": "'Please' is 'Të lutem' in Albanian"
             },
             {
-                "question_sq": "Si përshëndetim dikë në shqip?",
+                "question_sq": "Si përshëndesim dikë në shqip?",
                 "question_en": "How to greet someone in Albanian?",
                 "options": ["Përshëndetje ose Tungjatjeta", "Goodbye", "See you", "Hello"],
                 "correct_answer": 0,
