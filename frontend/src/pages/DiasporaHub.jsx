@@ -175,7 +175,7 @@ export default function DiasporaHub() {
         </div>
 
         <Tabs defaultValue="lessons" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="lessons">
               <BookOpen className="w-4 h-4 mr-2" />
               Mësime
@@ -187,6 +187,10 @@ export default function DiasporaHub() {
             <TabsTrigger value="community">
               <Users className="w-4 h-4 mr-2" />
               Komuniteti
+            </TabsTrigger>
+            <TabsTrigger value="greetings">
+              <Globe className="w-4 h-4 mr-2" />
+              Dritare Lidhëse
             </TabsTrigger>
             <TabsTrigger value="resources">
               <Download className="w-4 h-4 mr-2" />
