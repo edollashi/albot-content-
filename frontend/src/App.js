@@ -24,6 +24,8 @@ function App() {
           <Route path="/module/:moduleId" element={<ModuleView />} />
           <Route path="/quiz/:quizId" element={<QuizView />} />
           <Route path="/dashboard/:userId" element={<Dashboard />} />
+          <Route path="/teacher" element={<TeacherDashboard />} />
+          <Route path="/teacher/curriculum" element={<CurriculumView />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-center" richColors />
