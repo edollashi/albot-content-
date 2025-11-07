@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { GraduationCap, School, Users, Globe, ArrowRight, BookOpen, Award, TrendingUp } from "lucide-react";
+import { GraduationCap, School, Users, Globe, ArrowRight, BookOpen, Award, TrendingUp, Play, ChevronLeft, ChevronRight, CheckCircle, MessageSquare } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export default function LandingPage() {
   const navigate = useNavigate();
   const [language, setLanguage] = useState("sq");
+  const [hoveredRole, setHoveredRole] = useState(null);
+  const [currentScreenshot, setCurrentScreenshot] = useState(0);
 
   const roles = [
     {
@@ -17,6 +20,7 @@ export default function LandingPage() {
       description_sq: "Mëso, luaj dhe rritu me kurrikulën shqiptare",
       description_en: "Learn, play and grow with Albanian curriculum",
       color: "from-blue-500 to-blue-700",
+      bgClass: "bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50",
       path: "/student/register"
     },
     {
@@ -26,7 +30,8 @@ export default function LandingPage() {
       title_en: "Teacher",
       description_sq: "Menaxho klasat, ndjek progresin dhe cakto detyra",
       description_en: "Manage classes, track progress and assign tasks",
-      color: "from-purple-500 to-purple-700",
+      color: "from-indigo-500 to-indigo-700",
+      bgClass: "bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50",
       path: "/teacher/login"
     },
     {
@@ -36,7 +41,8 @@ export default function LandingPage() {
       title_en: "Parent",
       description_sq: "Monitoroni përparimin e fëmijës tuaj në kohë reale",
       description_en: "Monitor your child's progress in real-time",
-      color: "from-green-500 to-green-700",
+      color: "from-emerald-500 to-emerald-700",
+      bgClass: "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50",
       path: "/parent/login"
     },
     {
@@ -46,22 +52,118 @@ export default function LandingPage() {
       title_en: "Diaspora",
       description_sq: "Ruaj gjuhën dhe kulturën shqiptare kudo që je",
       description_en: "Preserve Albanian language and culture wherever you are",
-      color: "from-red-500 to-red-700",
+      color: "from-red-600 to-black",
+      bgClass: "bg-red-600",
       path: "/diaspora/register"
     }
   ];
 
   const stats = [
-    { icon: BookOpen, value: "400+", label_sq: "Kuize", label_en: "Quizzes" },
-    { icon: School, value: "6", label_sq: "Lëndë", label_en: "Subjects" },
-    { icon: Award, value: "4", label_sq: "Nivele", label_en: "Levels" },
-    { icon: TrendingUp, value: "25+", label_sq: "Njësi", label_en: "Units" }
+    { icon: BookOpen, value: "25+", label_sq: "Njësi Kurrikule", label_en: "Curriculum Units", subtitle_sq: "(400+ kuize në plan)", subtitle_en: "(400+ quizzes planned)" },
+    { icon: School, value: "6", label_sq: "Lëndë Zyrtare", label_en: "Official Subjects", subtitle_sq: "Sipas MASR", subtitle_en: "Per MASR" },
+    { icon: Award, value: "4", label_sq: "Nivele Mosha", label_en: "Age Levels", subtitle_sq: "3-18+ vjeç", subtitle_en: "3-18+ years" },
+    { icon: TrendingUp, value: "Klasa 4", label_sq: "E Plotë & Gati", label_en: "Complete & Ready", subtitle_sq: "Pilot aktiv", subtitle_en: "Active pilot" }
+  ];
+
+  const screenshots = [
+    { title_sq: "Kurrikula e Plotë", title_en: "Full Curriculum", desc_sq: "25 njësi për Klasën 4", desc_en: "25 units for Grade 4" },
+    { title_sq: "Kuiz Interaktiv", title_en: "Interactive Quiz", desc_sq: "Feedback i menjëhershëm", desc_en: "Instant feedback" },
+    { title_sq: "Panel Mësuesi", title_en: "Teacher Dashboard", desc_sq: "Statistika & progres", desc_en: "Statistics & progress" },
+    { title_sq: "Pyetje të Gabuara", title_en: "Wrong Answers", desc_sq: "Shpjegime të detajuara", desc_en: "Detailed explanations" }
+  ];
+
+  const testimonials = [
+    {
+      name: "Pranvera M.",
+      role_sq: "Prindër, Tiranë",
+      role_en: "Parent, Tirana",
+      quote_sq: "Fëmija im mëson duke u argëtuar! Progresi është i dukshëm.",
+      quote_en: "My child learns while having fun! Progress is visible.",
+      rating: 5
+    },
+    {
+      name: "Artan K.",
+      role_sq: "Mësues Matematike",
+      role_en: "Math Teacher",
+      quote_sq: "Më lehtë të ndjek progresin e klasës. Sistemii është i shkëlqyer!",
+      quote_en: "Easier to track class progress. The system is excellent!",
+      rating: 5
+    },
+    {
+      name: "Maria S.",
+      role_sq: "Diaspora, New York",
+      role_en: "Diaspora, New York",
+      quote_sq: "Vajza ime po ruan gjuhën shqipe falë ALBOT EDU!",
+      quote_en: "My daughter is preserving Albanian thanks to ALBOT EDU!",
+      rating: 5
+    }
+  ];
+
+  const faqs = [
+    {
+      q_sq: "A është falas ALBOT EDU?",
+      q_en: "Is ALBOT EDU free?",
+      a_sq: "Po! Për studentë individualë është falas gjatë fazës pilot. Shkollat mund të kërkojnë plan institucional me veçori shtesë.",
+      a_en: "Yes! For individual students it's free during pilot phase. Schools can request institutional plan with additional features."
+    },
+    {
+      q_sq: "Si funksionon për diasporën?",
+      q_en: "How does it work for diaspora?",
+      a_sq: "Kemi module të veçanta për ruajtjen e gjuhës shqipe: fjalor personal, figura kombëtare, lexime me audio. E aksesueshme kudo në botë!",
+      a_en: "We have special modules for preserving Albanian: personal vocabulary, national figures, audio readings. Accessible worldwide!"
+    },
+    {
+      q_sq: "Çfarë pajisje mbështet?",
+      q_en: "What devices does it support?",
+      a_sq: "Funksionon në të gjitha pajisjet: telefon, tablet, kompjuter. Si app ose në browser.",
+      a_en: "Works on all devices: phone, tablet, computer. As app or in browser."
+    },
+    {
+      q_sq: "Si regjistrohet shkolla?",
+      q_en: "How does a school register?",
+      a_sq: "Kontaktoni në info@albotedu.al për plan institucional. Ofrojmë trajnim falas dhe mbështetje të plotë.",
+      a_en: "Contact info@albotedu.al for institutional plan. We offer free training and full support."
+    }
+  ];
+
+  // Background based on hovered role
+  const getBackgroundClass = () => {
+    if (!hoveredRole) return "bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50";
+    const role = roles.find(r => r.id === hoveredRole);
+    return role?.bgClass || "bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50";
+  };
+
+  // Albanian words for diaspora background
+  const albanianWords = [
+    "Mirëdita", "Familje", "Dashuri", "Shtëpi", "Shqipëri", "Shqiponjë",
+    "Malësi", "Deti", "Liri", "Flamur", "Gjuhë", "Kulturë", "Histori",
+    "Tradita", "Bukuri", "Zemër", "Ëndërr", "Urim", "Gëzuar"
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className={`min-h-screen transition-all duration-500 ${getBackgroundClass()}`}>
+      {/* Diaspora Background Pattern */}
+      {hoveredRole === 'diaspora' && (
+        <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-10">
+          {albanianWords.map((word, i) => (
+            <div
+              key={i}
+              className="absolute text-white font-bold text-6xl"
+              style={{
+                top: `${Math.random() * 100}%`,
+                left: `${Math.random() * 100}%`,
+                transform: `rotate(${Math.random() * 360}deg)`,
+                fontFamily: 'Fredoka'
+              }}
+            >
+              {word}
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+      <header className="bg-white/95 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -120,15 +222,36 @@ export default function LandingPage() {
             }
           </p>
 
+          {/* CTA Buttons */}
+          <div className="flex gap-4 justify-center mb-12">
+            <Button
+              size="lg"
+              className="h-14 px-8 text-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg"
+              onClick={() => navigate('/student/register')}
+            >
+              <Play className="w-5 h-5 mr-2" />
+              {language === "sq" ? "Provo Demo" : "Try Demo"}
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="h-14 px-8 text-lg border-2"
+              onClick={() => document.getElementById('video-section').scrollIntoView({behavior: 'smooth'})}
+            >
+              {language === "sq" ? "Shiko Video" : "Watch Video"}
+            </Button>
+          </div>
+
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
             {stats.map((stat, index) => {
               const Icon = stat.icon;
               return (
-                <div key={index} className="bg-white rounded-xl p-4 shadow-md border border-gray-100">
+                <div key={index} className="bg-white/80 backdrop-blur-sm rounded-xl p-4 shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
                   <Icon className="w-6 h-6 text-blue-600 mx-auto mb-2" />
                   <div className="text-2xl font-bold text-gray-900">{stat.value}</div>
-                  <div className="text-sm text-gray-600">{language === "sq" ? stat.label_sq : stat.label_en}</div>
+                  <div className="text-sm font-semibold text-gray-700">{language === "sq" ? stat.label_sq : stat.label_en}</div>
+                  <div className="text-xs text-gray-500 mt-1">{language === "sq" ? stat.subtitle_sq : stat.subtitle_en}</div>
                 </div>
               );
             })}
@@ -151,6 +274,8 @@ export default function LandingPage() {
                   className="group hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 hover:border-blue-300 animate-fadeIn"
                   style={{animationDelay: `${index * 0.1}s`}}
                   onClick={() => navigate(role.path)}
+                  onMouseEnter={() => setHoveredRole(role.id)}
+                  onMouseLeave={() => setHoveredRole(null)}
                 >
                   <CardHeader className="text-center pb-4">
                     <div className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${role.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
@@ -179,8 +304,61 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Video/Screenshots Section */}
+      <section id="video-section" className="bg-white py-16 border-y border-gray-200">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <h3 className="text-3xl font-bold text-center mb-4 text-gray-900" style={{fontFamily: 'Fredoka'}}>
+              {language === "sq" ? "Shiko si Funksionon" : "See How It Works"}
+            </h3>
+            <p className="text-center text-gray-600 mb-12">
+              {language === "sq" 
+                ? "Një shikim i shpejtë në veçoritë kryesore të ALBOT EDU"
+                : "A quick look at the main features of ALBOT EDU"
+              }
+            </p>
+            
+            {/* Screenshot Carousel */}
+            <div className="relative">
+              <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-8 md:p-12 text-white text-center shadow-2xl">
+                <div className="text-9xl mb-4">📱</div>
+                <h4 className="text-2xl font-bold mb-2">{screenshots[currentScreenshot][`title_${language}`]}</h4>
+                <p className="text-blue-100">{screenshots[currentScreenshot][`desc_${language}`]}</p>
+              </div>
+              
+              {/* Navigation */}
+              <div className="flex justify-center gap-4 mt-6">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setCurrentScreenshot((prev) => (prev - 1 + screenshots.length) % screenshots.length)}
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </Button>
+                {screenshots.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentScreenshot(index)}
+                    className={`w-3 h-3 rounded-full transition-all ${
+                      currentScreenshot === index ? 'bg-blue-600 w-8' : 'bg-gray-300'
+                    }`}
+                  />
+                ))}
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setCurrentScreenshot((prev) => (prev + 1) % screenshots.length)}
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
-      <section className="bg-white py-16 border-y border-gray-200">
+      <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h3 className="text-3xl font-bold text-center mb-12 text-gray-900" style={{fontFamily: 'Fredoka'}}>
@@ -190,7 +368,7 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center">
                 <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <BookOpen className="w-8 h-8 text-blue-600" />
+                  <CheckCircle className="w-8 h-8 text-blue-600" />
                 </div>
                 <h4 className="font-bold text-lg mb-2">
                   {language === "sq" ? "Kurrikulë Zyrtare" : "Official Curriculum"}
@@ -237,18 +415,104 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-8">
+      {/* Testimonials */}
+      <section className="bg-white py-16 border-y border-gray-200">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <h3 className="text-3xl font-bold text-center mb-12 text-gray-900" style={{fontFamily: 'Fredoka'}}>
+              {language === "sq" ? "Çfarë Thonë Përdoruesit" : "What Users Say"}
+            </h3>
+            
+            <div className="grid md:grid-cols-3 gap-6">
+              {testimonials.map((test, index) => (
+                <Card key={index} className="border-2">
+                  <CardHeader>
+                    <div className="flex gap-1 mb-2">
+                      {[...Array(test.rating)].map((_, i) => (
+                        <span key={i} className="text-yellow-500">⭐</span>
+                      ))}
+                    </div>
+                    <CardDescription className="text-base text-gray-700 italic">
+                      "{language === "sq" ? test.quote_sq : test.quote_en}"
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="font-semibold">{test.name}</p>
+                    <p className="text-sm text-gray-600">{language === "sq" ? test.role_sq : test.role_en}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <h3 className="text-3xl font-bold text-center mb-12 text-gray-900" style={{fontFamily: 'Fredoka'}}>
+              {language === "sq" ? "Pyetje të Shpeshta" : "Frequently Asked Questions"}
+            </h3>
+            
+            <Accordion type="single" collapsible className="bg-white rounded-xl shadow-lg">
+              {faqs.map((faq, index) => (
+                <AccordionItem key={index} value={`item-${index}`}>
+                  <AccordionTrigger className="px-6 text-left font-semibold hover:no-underline">
+                    {language === "sq" ? faq.q_sq : faq.q_en}
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 text-gray-600">
+                    {language === "sq" ? faq.a_sq : faq.a_en}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="bg-gradient-to-r from-red-600 to-black text-white py-16">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-400 text-sm">
+          <h3 className="text-3xl md:text-4xl font-bold mb-4" style={{fontFamily: 'Fredoka'}}>
+            {language === "sq" ? "Gati për të Filluar?" : "Ready to Start?"}
+          </h3>
+          <p className="text-xl mb-8 text-red-100">
             {language === "sq"
-              ? "© 2025 ALBOT EDU. Krijuar me ❤️ nga Eni Dollashi për të gjithë shqiptarët e botës."
-              : "© 2025 ALBOT EDU. Created with ❤️ by Eni Dollashi for all Albanians worldwide."
+              ? "Provo ALBOT EDU falas për 30 ditë. Zero risk."
+              : "Try ALBOT EDU free for 30 days. Zero risk."
             }
           </p>
-          <p className="text-gray-500 text-xs mt-2">
-            {language === "sq" ? "Në bashkëpunim me MASR" : "In collaboration with MASR"}
-          </p>
+          <Button
+            size="lg"
+            className="h-16 px-12 text-lg bg-white text-red-600 hover:bg-gray-100 shadow-2xl font-bold"
+            onClick={() => navigate('/student/register')}
+          >
+            {language === "sq" ? "Fillo Tani - Falas" : "Start Now - Free"}
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="flex items-center justify-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                <BookOpen className="w-6 h-6 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold" style={{fontFamily: 'Fredoka'}}>ALBOT EDU</h3>
+            </div>
+            <p className="text-gray-400 text-sm mb-4">
+              {language === "sq"
+                ? "© 2025 ALBOT EDU. Krijuar me ❤️ nga Eni Dollashi për të gjithë shqiptarët e botës."
+                : "© 2025 ALBOT EDU. Created with ❤️ by Eni Dollashi for all Albanians worldwide."
+              }
+            </p>
+            <p className="text-gray-500 text-xs">
+              {language === "sq" ? "Në bashkëpunim me MASR" : "In collaboration with MASR"}
+            </p>
+          </div>
         </div>
       </footer>
     </div>
