@@ -179,23 +179,34 @@ export default function AdaptiveDashboard() {
         <Card className="mb-8 bg-gradient-to-r from-purple-600 to-blue-600 text-white border-0">
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
-              <div>
+              <div className="flex-1">
                 <h3 className="text-2xl font-bold mb-2">🚀 Gati për Sfidën e Radhës?</h3>
                 <p className="text-white/90 mb-4">
-                  Sistemi ynë adaptiv ka përzgjedhur kuizin perfekt për ty!
+                  Zgjidh mënyrën: Kuiz adaptiv automatik ose krijo kuizin tënd me AI!
                 </p>
-                <Button 
-                  size="lg" 
-                  variant="secondary"
-                  onClick={handleStartAdaptiveQuiz}
-                  className="font-bold"
-                >
-                  <Zap className="w-5 h-5 mr-2" />
-                  Fillo Kuizin Adaptiv
-                  <ChevronRight className="w-5 h-5 ml-2" />
-                </Button>
+                <div className="flex gap-3">
+                  <Button 
+                    size="lg" 
+                    variant="secondary"
+                    onClick={handleStartAdaptiveQuiz}
+                    className="font-bold"
+                  >
+                    <Zap className="w-5 h-5 mr-2" />
+                    Kuiz Adaptiv
+                    <ChevronRight className="w-5 h-5 ml-2" />
+                  </Button>
+                  <Button 
+                    size="lg" 
+                    variant="outline"
+                    onClick={() => navigate('/ai-quiz')}
+                    className="font-bold bg-white/10 hover:bg-white/20 text-white border-white/30"
+                  >
+                    <Sparkles className="w-5 h-5 mr-2" />
+                    Gjeneroni me AI
+                  </Button>
+                </div>
               </div>
-              <Sparkles className="w-24 h-24 opacity-30" />
+              <Sparkles className="w-24 h-24 opacity-30 hidden lg:block" />
             </div>
           </CardContent>
         </Card>
