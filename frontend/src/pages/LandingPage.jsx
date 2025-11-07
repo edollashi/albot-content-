@@ -146,23 +146,46 @@ export default function LandingPage() {
 
   return (
     <div className={`min-h-screen transition-all duration-500 ${getBackgroundClass()}`}>
-      {/* Diaspora Background Pattern */}
-      {hoveredRole === 'diaspora' && (
-        <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-10">
-          {albanianWords.map((word, i) => (
-            <div
-              key={i}
-              className="absolute text-white font-bold text-6xl"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                transform: `rotate(${Math.random() * 360}deg)`,
-                fontFamily: 'Fredoka'
-              }}
-            >
-              {word}
+      {/* Dynamic Background Patterns */}
+      {hoveredRole && (
+        <div className="fixed inset-0 pointer-events-none overflow-hidden">
+          {hoveredRole === 'diaspora' ? (
+            // Albanian words for diaspora
+            <div className="opacity-10">
+              {roles.find(r => r.id === 'diaspora')?.bgWords?.map((word, i) => (
+                <div
+                  key={i}
+                  className="absolute text-white font-bold text-6xl"
+                  style={{
+                    top: `${Math.random() * 100}%`,
+                    left: `${Math.random() * 100}%`,
+                    transform: `rotate(${Math.random() * 360}deg)`,
+                    fontFamily: 'Fredoka'
+                  }}
+                >
+                  {word}
+                </div>
+              ))}
             </div>
-          ))}
+          ) : (
+            // Emojis for other roles
+            <div className="opacity-20">
+              {roles.find(r => r.id === hoveredRole)?.bgEmojis?.map((emoji, i) => (
+                <div
+                  key={i}
+                  className="absolute text-8xl animate-pulse"
+                  style={{
+                    top: `${(i * 17 + 10) % 90}%`,
+                    left: `${(i * 23 + 5) % 90}%`,
+                    animationDelay: `${i * 0.3}s`,
+                    animationDuration: '3s'
+                  }}
+                >
+                  {emoji}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
