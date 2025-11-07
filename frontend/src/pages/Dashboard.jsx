@@ -47,7 +47,7 @@ export default function Dashboard() {
     <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100">
       {/* Header */}
       <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Button
             data-testid="back-btn"
             variant="ghost"
@@ -56,6 +56,13 @@ export default function Dashboard() {
           >
             <ArrowLeft className="w-5 h-5" />
             {user.language === "sq" ? "Prapa" : "Back"}
+          </Button>
+          <Button
+            onClick={() => navigate(`/analytics?userId=${userId}`)}
+            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+          >
+            <TrendingUp className="w-5 h-5 mr-2" />
+            {user.language === "sq" ? "Shiko Analizat" : "View Analytics"}
           </Button>
         </div>
       </div>
