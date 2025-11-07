@@ -18,10 +18,18 @@ export default function TeacherDashboard() {
 
   useEffect(() => {
     // Check if teacher is logged in
-    const teacherData = localStorage.getItem("albot_teacher");
+    let teacherData = localStorage.getItem("albot_teacher");
     if (!teacherData) {
-      navigate("/teacher/login");
-      return;
+      // Create demo teacher
+      const demoTeacher = {
+        id: "demo-teacher-1",
+        name: "Mësuesi Demo",
+        email: "demo@teacher.al",
+        school_id: "demo-school",
+        school_name: "Shkolla Fillore 'Skënderbeu'"
+      };
+      localStorage.setItem("albot_teacher", JSON.stringify(demoTeacher));
+      teacherData = JSON.stringify(demoTeacher);
     }
     
     setTeacher(JSON.parse(teacherData));
