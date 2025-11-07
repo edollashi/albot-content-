@@ -11,6 +11,7 @@ import QuizView from "@/pages/QuizView";
 import Dashboard from "@/pages/Dashboard";
 import TeacherDashboard from "@/pages/TeacherDashboard";
 import CurriculumView from "@/pages/CurriculumView";
+import TimetableView from "@/pages/TimetableView";
 import { Toaster } from "@/components/ui/sonner";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
