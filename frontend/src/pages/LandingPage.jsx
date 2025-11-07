@@ -46,7 +46,7 @@ export default function LandingPage() {
       color: "from-emerald-500 to-emerald-700",
       bgClass: "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50",
       bgEmojis: ["👨‍👩‍👧", "❤️", "🏠", "📱", "👀", "🌱", "💚", "🤗"],
-      path: "/parent/login"
+      path: "/parent"
     },
     {
       id: "diaspora",
