@@ -397,36 +397,100 @@ export default function QuizView() {
 
             {/* Options */}
             <div className="space-y-4">
-              {question.options.map((option, index) => (
-                <button
-                  key={index}
-                  data-testid={`option-${index}`}
-                  onClick={() => handleAnswerSelect(index)}
-                  className={`w-full p-6 rounded-2xl text-left font-semibold text-lg transition-all ${
-                    selectedAnswer === index
-                      ? "bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-lg scale-105"
-                      : "bg-gray-100 text-gray-800 hover:bg-gray-200 hover:shadow-md"
-                  }`}
-                >
-                  <span className="mr-3">{String.fromCharCode(65 + index)}.</span>
-                  {option}
-                </button>
-              ))}
+              {question.options.map((option, index) => {
+                let buttonClass = "bg-gray-100 text-gray-800 hover:bg-gray-200 hover:shadow-md";
+                
+                if (showFeedback) {
+                  if (index === question.correct_answer) {
+                    buttonClass = "bg-gradient-to-r from-green-400 to-green-600 text-white shadow-lg";
+                  } else if (index === selectedAnswer) {
+                    buttonClass = "bg-gradient-to-r from-red-400 to-red-600 text-white shadow-lg";
+                  }
+                } else if (selectedAnswer === index) {
+                  buttonClass = "bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-lg scale-105";
+                }
+
+                return (
+                  <button
+                    key={index}
+                    data-testid={`option-${index}`}
+                    onClick={() => handleAnswerSelect(index)}
+                    disabled={showFeedback}
+                    className={`w-full p-6 rounded-2xl text-left font-semibold text-lg transition-all flex items-center gap-3 ${buttonClass} ${showFeedback ? 'cursor-not-allowed' : ''}`}
+                  >
+                    <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-white/20 rounded-full">
+                      {String.fromCharCode(65 + index)}
+                    </span>
+                    <span className="flex-1">{option}</span>
+                    {showFeedback && index === question.correct_answer && (
+                      <Check className="w-6 h-6 flex-shrink-0" />
+                    )}
+                    {showFeedback && index === selectedAnswer && index !== question.correct_answer && (
+                      <X className="w-6 h-6 flex-shrink-0" />
+                    )}
+                  </button>
+                );
+              })}
             </div>
+
+            {/* Feedback Section */}
+            {showFeedback && (
+              <div className={`mt-6 p-6 rounded-2xl border-2 ${
+                isCorrect 
+                  ? 'bg-green-50 border-green-300' 
+                  : 'bg-red-50 border-red-300'
+              }`}>
+                <div className="flex items-start gap-3">
+                  {isCorrect ? (
+                    <div className="flex-shrink-0 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                      <Check className="w-6 h-6 text-white" />
+                    </div>
+                  ) : (
+                    <div className="flex-shrink-0 w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
+                      <X className="w-6 h-6 text-white" />
+                    </div>
+                  )}
+                  <div className="flex-1">
+                    <h3 className={`font-bold text-lg mb-2 ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
+                      {isCorrect 
+                        ? (user.language === "sq" ? "E saktë! Shkëlqyer!" : "Correct! Excellent!")
+                        : (user.language === "sq" ? "Jo e saktë" : "Incorrect")
+                      }
+                    </h3>
+                    <p className="text-gray-700">
+                      <strong>{user.language === "sq" ? "Shpjegimi:" : "Explanation:"}</strong>{" "}
+                      {user.language === "sq" ? question.explanation_sq : question.explanation_en}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Next Button */}
-          <Button
-            data-testid="next-btn"
-            onClick={handleNext}
-            disabled={selectedAnswer === null}
-            className="w-full h-16 text-xl font-bold bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white rounded-2xl shadow-lg"
-          >
-            {currentQuestion < quiz.questions.length - 1
-              ? (user.language === "sq" ? "Vazhdo" : "Continue")
-              : (user.language === "sq" ? "Përfundo" : "Finish")
-            }
-          </Button>
+          {/* Action Buttons */}
+          <div className="flex gap-4">
+            {!showFeedback ? (
+              <Button
+                data-testid="check-btn"
+                onClick={handleCheckAnswer}
+                disabled={selectedAnswer === null}
+                className="w-full h-16 text-xl font-bold bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white rounded-2xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {user.language === "sq" ? "Kontrollo" : "Check Answer"}
+              </Button>
+            ) : (
+              <Button
+                data-testid="next-btn"
+                onClick={handleNext}
+                className="w-full h-16 text-xl font-bold bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white rounded-2xl shadow-lg"
+              >
+                {currentQuestion < quiz.questions.length - 1
+                  ? (user.language === "sq" ? "Vazhdo" : "Continue")
+                  : (user.language === "sq" ? "Përfundo" : "Finish")
+                }
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </div>
