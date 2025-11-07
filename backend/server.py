@@ -462,15 +462,16 @@ async def initialize_all_quizzes():
         "modules_created": list(module_ids)
     }
 
-# Initialize curriculum data
+# Initialize curriculum data for ALL grades
 @api_router.post("/init-curriculum")
 async def initialize_curriculum():
-    """Initialize Grade 4 curriculum based on official MASR program"""
+    """Initialize curriculum for all grades based on official MASR program"""
     from curriculum_data import (
         GRADE_4_MATH_CURRICULUM,
         GRADE_4_SCIENCE_CURRICULUM,
         GRADE_4_ALBANIAN_CURRICULUM
     )
+    from curriculum_all_grades import ALL_GRADES_CURRICULUM
     
     # Clear existing curriculum
     await db.curriculum_units.delete_many({"grade": 4})
