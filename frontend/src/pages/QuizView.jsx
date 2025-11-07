@@ -156,10 +156,11 @@ export default function QuizView() {
     const percentage = result.percentage;
     const isExcellent = percentage >= 80;
     const isGood = percentage >= 60;
+    const wrongQuestions = detailedResults.filter(r => !r.isCorrect);
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 flex items-center justify-center p-4">
-        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl p-8 md:p-12 text-center">
+      <div className="min-h-screen bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 p-4">
+        <div className="max-w-4xl mx-auto space-y-6">
           {/* Icon */}
           <div className="mb-6">
             {isExcellent ? (
