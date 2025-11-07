@@ -491,6 +491,151 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Time Table Section */}
+      <section className="bg-white py-16 border-y border-gray-200">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <h3 className="text-3xl font-bold text-center mb-4 text-gray-900" style={{fontFamily: 'Fredoka'}}>
+              {language === "sq" ? "Orari Mësimor Zyrtar" : "Official School Timetable"}
+            </h3>
+            <p className="text-center text-gray-600 mb-12">
+              {language === "sq" 
+                ? "Bazuar në programin e Ministrisë së Arsimit dhe Sportit"
+                : "Based on the Ministry of Education and Sports program"
+              }
+            </p>
+            
+            <div className="grid md:grid-cols-3 gap-6">
+              {/* Grade 4 */}
+              <Card className="border-2 hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-blue-50">
+                  <CardTitle className="text-center">
+                    {language === "sq" ? "Klasa 4" : "Grade 4"}
+                  </CardTitle>
+                  <CardDescription className="text-center">9-10 {language === "sq" ? "vjeç" : "years"}</CardDescription>
+                </CardHeader>
+                <CardContent className="pt-6">
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Gjuhë Shqipe" : "Albanian"}</span>
+                      <span className="text-blue-600 font-bold">5 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Matematikë" : "Math"}</span>
+                      <span className="text-blue-600 font-bold">5 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Shkencë" : "Science"}</span>
+                      <span className="text-blue-600 font-bold">3 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Histori" : "History"}</span>
+                      <span className="text-blue-600 font-bold">2 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Gjeografi" : "Geography"}</span>
+                      <span className="text-blue-600 font-bold">2 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 pt-4 border-t-2 border-blue-200">
+                      <span className="font-bold">{language === "sq" ? "Total" : "Total"}</span>
+                      <span className="text-blue-600 font-bold text-lg">24 {language === "sq" ? "orë/javë" : "hrs/week"}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Grade 5 */}
+              <Card className="border-2 hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-purple-50">
+                  <CardTitle className="text-center">
+                    {language === "sq" ? "Klasa 5" : "Grade 5"}
+                  </CardTitle>
+                  <CardDescription className="text-center">10-11 {language === "sq" ? "vjeç" : "years"}</CardDescription>
+                </CardHeader>
+                <CardContent className="pt-6">
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Gjuhë Shqipe" : "Albanian"}</span>
+                      <span className="text-purple-600 font-bold">5 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Matematikë" : "Math"}</span>
+                      <span className="text-purple-600 font-bold">5 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Shkencë" : "Science"}</span>
+                      <span className="text-purple-600 font-bold">3 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Anglisht" : "English"}</span>
+                      <span className="text-purple-600 font-bold">3 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Histori" : "History"}</span>
+                      <span className="text-purple-600 font-bold">2 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 pt-4 border-t-2 border-purple-200">
+                      <span className="font-bold">{language === "sq" ? "Total" : "Total"}</span>
+                      <span className="text-purple-600 font-bold text-lg">25 {language === "sq" ? "orë/javë" : "hrs/week"}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Grade 6 */}
+              <Card className="border-2 hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-green-50">
+                  <CardTitle className="text-center">
+                    {language === "sq" ? "Klasa 6" : "Grade 6"}
+                  </CardTitle>
+                  <CardDescription className="text-center">11-12 {language === "sq" ? "vjeç" : "years"}</CardDescription>
+                </CardHeader>
+                <CardContent className="pt-6">
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Gjuhë Shqipe" : "Albanian"}</span>
+                      <span className="text-green-600 font-bold">5 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Matematikë" : "Math"}</span>
+                      <span className="text-green-600 font-bold">5 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Biologji" : "Biology"}</span>
+                      <span className="text-green-600 font-bold">2 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Fizikë" : "Physics"}</span>
+                      <span className="text-green-600 font-bold">2 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 border-b">
+                      <span className="font-semibold">{language === "sq" ? "Kimi" : "Chemistry"}</span>
+                      <span className="text-green-600 font-bold">2 {language === "sq" ? "orë" : "hrs"}</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2 pt-4 border-t-2 border-green-200">
+                      <span className="font-bold">{language === "sq" ? "Total" : "Total"}</span>
+                      <span className="text-green-600 font-bold text-lg">27 {language === "sq" ? "orë/javë" : "hrs/week"}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="mt-8 text-center">
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => navigate('/teacher/curriculum')}
+                className="border-2"
+              >
+                {language === "sq" ? "Shiko Kurrikulën e Plotë" : "View Full Curriculum"}
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Banner */}
       <section className="bg-gradient-to-r from-red-600 to-black text-white py-16">
         <div className="container mx-auto px-4 text-center">
