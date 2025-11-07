@@ -54,6 +54,10 @@ function App() {
           <Route path="/learn" element={<AtomStyleDashboard />} />
           <Route path="/adaptive-learning" element={<AtomStyleDashboard />} />
           
+          {/* Adaptive Learning Dashboard (AI-powered) */}
+          <Route path="/adaptive" element={<AdaptiveDashboard />} />
+          <Route path="/adaptive-dashboard" element={<AdaptiveDashboard />} />
+          
           {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
           
