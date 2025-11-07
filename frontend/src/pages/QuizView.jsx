@@ -36,10 +36,38 @@ export default function QuizView() {
     loadQuiz();
   }, [quizId]);
 
+  // Shuffle array utility
+  const shuffleArray = (array) => {
+    const newArray = [...array];
+    for (let i = newArray.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+    }
+    return newArray;
+  };
+
   const loadQuiz = async () => {
     try {
       const response = await axios.get(`${API}/quizzes/${quizId}`);
-      setQuiz(response.data);
+      const quizData = response.data;
+      
+      // Shuffle options for each question and track correct answer
+      const shuffledQuestions = quizData.questions.map(question => {
+        const correctAnswerText = question.options[question.correct_answer];
+        const shuffledOptions = shuffleArray(question.options);
+        const newCorrectIndex = shuffledOptions.indexOf(correctAnswerText);
+        
+        return {
+          ...question,
+          options: shuffledOptions,
+          correct_answer: newCorrectIndex
+        };
+      });
+      
+      setQuiz({
+        ...quizData,
+        questions: shuffledQuestions
+      });
     } catch (error) {
       console.error(error);
       toast.error("Loading error");
