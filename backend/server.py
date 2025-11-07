@@ -364,6 +364,31 @@ async def search_content(q: str, language: str = "sq"):
         "modules": modules
     }
 
+# Import Grade 4 Math quizzes
+@api_router.post("/import-quizzes-math4")
+async def import_math_quizzes_grade4():
+    """Import Math quizzes for Grade 4"""
+    from quizzes_math_grade4 import MATH_GRADE4_UNIT1_QUIZZES
+    
+    count = 0
+    for quiz_data in MATH_GRADE4_UNIT1_QUIZZES:
+        # Check if quiz already exists
+        existing = await db.quizzes.find_one({"id": quiz_data["quiz_id"]})
+        if existing:
+            continue
+        
+        quiz_doc = {
+            "id": quiz_data["quiz_id"],
+            **quiz_data
+        }
+        await db.quizzes.insert_one(quiz_doc)
+        count += 1
+    
+    return {
+        "message": f"Imported {count} Math quizzes for Grade 4",
+        "total_quizzes": len(MATH_GRADE4_UNIT1_QUIZZES)
+    }
+
 # Initialize curriculum data
 @api_router.post("/init-curriculum")
 async def initialize_curriculum():
