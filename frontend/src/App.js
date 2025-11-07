@@ -16,6 +16,7 @@ import ParentDashboard from "./pages/ParentDashboard";
 import DiasporaHub from "./pages/DiasporaHub";
 import AtomStyleDashboard from "./pages/AtomStyleDashboard";
 import AdaptiveDashboard from "./pages/AdaptiveDashboard";
+import AIQuizGenerator from "./pages/AIQuizGenerator";
 import { Toaster } from "./components/ui/sonner";
 
 const BACKEND_URL = "https://curriculum-hub-5.preview.emergentagent.com";
