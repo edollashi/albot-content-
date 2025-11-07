@@ -11,6 +11,11 @@ from quizzes_math_grade4_complete import (
 )
 from quizzes_science_grade4 import SCIENCE_GRADE4_QUIZZES
 from quizzes_albanian_grade4 import ALBANIAN_GRADE4_QUIZZES
+from quizzes_grade5_6 import (
+    MATH_GRADE5_QUIZZES,
+    MATH_GRADE6_QUIZZES,
+    SCIENCE_GRADE5_6_QUIZZES
+)
 
 # Combine all quizzes
 ALL_QUIZZES = (
@@ -19,7 +24,10 @@ ALL_QUIZZES = (
     MATH_GRADE4_UNIT2_QUIZZES +
     MATH_GRADE4_UNIT3_QUIZZES +
     SCIENCE_GRADE4_QUIZZES +
-    ALBANIAN_GRADE4_QUIZZES
+    ALBANIAN_GRADE4_QUIZZES +
+    MATH_GRADE5_QUIZZES +
+    MATH_GRADE6_QUIZZES +
+    SCIENCE_GRADE5_6_QUIZZES
 )
 
 def get_quizzes_by_grade(grade: int):
