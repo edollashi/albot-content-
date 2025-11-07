@@ -137,13 +137,6 @@ export default function LandingPage() {
     return role?.bgClass || "bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50";
   };
 
-  // Albanian words for diaspora background
-  const albanianWords = [
-    "Mirëdita", "Familje", "Dashuri", "Shtëpi", "Shqipëri", "Shqiponjë",
-    "Malësi", "Deti", "Liri", "Flamur", "Gjuhë", "Kulturë", "Histori",
-    "Tradita", "Bukuri", "Zemër", "Ëndërr", "Urim", "Gëzuar"
-  ];
-
   return (
     <div className={`min-h-screen transition-all duration-500 ${getBackgroundClass()}`}>
       {/* Dynamic Background Patterns */}
