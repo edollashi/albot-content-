@@ -664,6 +664,44 @@ async def initialize_data():
     
     return {"message": "Data initialized successfully!"}
 
+# Timetable generation endpoint
+@api_router.post("/generate-timetable/{class_id}")
+async def generate_class_timetable(class_id: str, grade: int):
+    """Generate TTRock-style timetable for a class"""
+    from timetable_generator import generate_timetable_for_class, format_timetable_display
+    
+    try:
+        # Get existing class
+        classroom = await db.classes.find_one({"id": class_id}, {"_id": 0})
+        if not classroom:
+            raise HTTPException(status_code=404, detail="Class not found")
+        
+        # Generate timetable
+        timetable_entries = generate_timetable_for_class(
+            class_id=class_id,
+            grade=grade
+        )
+        
+        # Clear existing timetable for this class
+        await db.timetable.delete_many({"class_id": class_id})
+        
+        # Insert new timetable
+        for entry in timetable_entries:
+            await db.timetable.insert_one(entry.model_dump())
+        
+        # Format for display
+        display_data = format_timetable_display(timetable_entries)
+        
+        return {
+            "success": True,
+            "class_id": class_id,
+            "grade": grade,
+            "total_periods": len(timetable_entries),
+            "timetable": display_data
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to generate timetable: {str(e)}")
+
 # Include school system routes
 try:
     from routes_school import router as school_router
