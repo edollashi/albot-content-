@@ -48,10 +48,6 @@ export default function QuizView() {
   };
 
   const handleAnswerSelect = (index) => {
-    setSelectedAnswer(index);
-  };
-
-  const handleAnswerSelect = (index) => {
     if (showFeedback) return; // Don't allow changing after feedback
     setSelectedAnswer(index);
   };
