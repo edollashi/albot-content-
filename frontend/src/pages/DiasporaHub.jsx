@@ -196,8 +196,32 @@ export default function DiasporaHub() {
 
           {/* Language Lessons Tab */}
           <TabsContent value="lessons">
+            {/* Language Selector */}
+            <Card className="mb-6 bg-gradient-to-r from-blue-50 to-purple-50">
+              <CardContent className="pt-6">
+                <h3 className="font-semibold text-lg mb-4">Zgjidh gjuhën që flet në vendin ku jeton:</h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                  {availableLanguages.map(lang => (
+                    <button
+                      key={lang.code}
+                      onClick={() => setSelectedLanguage(lang.code)}
+                      className={`p-4 border-2 rounded-lg transition hover:shadow-md ${
+                        selectedLanguage === lang.code 
+                          ? 'border-blue-500 bg-blue-50' 
+                          : 'border-gray-200 bg-white'
+                      }`}
+                    >
+                      <div className="text-4xl mb-2">{lang.flag}</div>
+                      <div className="font-semibold text-sm">{lang.name}</div>
+                      <div className="text-xs text-gray-600 mt-1">{lang.country}</div>
+                    </button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {languageLessons.map(lesson => (
+              {languageLessons[selectedLanguage].map(lesson => (
                 <Card key={lesson.id} className="hover:shadow-lg transition cursor-pointer">
                   <CardHeader>
                     <div className="flex items-start justify-between">
