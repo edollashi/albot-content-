@@ -59,6 +59,10 @@ function App() {
           <Route path="/adaptive" element={<AdaptiveDashboard />} />
           <Route path="/adaptive-dashboard" element={<AdaptiveDashboard />} />
           
+          {/* AI Quiz Generator */}
+          <Route path="/ai-quiz" element={<AIQuizGenerator />} />
+          <Route path="/generate-quiz" element={<AIQuizGenerator />} />
+          
           {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
           
