@@ -51,9 +51,37 @@ export default function QuizView() {
     setSelectedAnswer(index);
   };
 
-  const handleNext = () => {
+  const handleAnswerSelect = (index) => {
+    if (showFeedback) return; // Don't allow changing after feedback
+    setSelectedAnswer(index);
+  };
+
+  const handleCheckAnswer = () => {
     if (selectedAnswer === null) {
       toast.warning(user?.language === "sq" ? "Zgjidh një përgjigje!" : "Select an answer!");
+      return;
+    }
+
+    const question = quiz.questions[currentQuestion];
+    const correct = selectedAnswer === question.correct_answer;
+    setIsCorrect(correct);
+    setShowFeedback(true);
+
+    // Store detailed result
+    const newDetailedResults = [...detailedResults, {
+      questionIndex: currentQuestion,
+      question: user?.language === "sq" ? question.question_sq : question.question_en,
+      userAnswer: question.options[selectedAnswer],
+      correctAnswer: question.options[question.correct_answer],
+      isCorrect: correct,
+      explanation: user?.language === "sq" ? question.explanation_sq : question.explanation_en
+    }];
+    setDetailedResults(newDetailedResults);
+  };
+
+  const handleNext = () => {
+    if (!showFeedback) {
+      toast.warning(user?.language === "sq" ? "Kliko 'Kontrollo' fillimisht!" : "Click 'Check' first!");
       return;
     }
 
@@ -63,6 +91,8 @@ export default function QuizView() {
     if (currentQuestion < quiz.questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
       setSelectedAnswer(null);
+      setShowFeedback(false);
+      setIsCorrect(null);
     } else {
       submitQuiz(newAnswers);
     }
