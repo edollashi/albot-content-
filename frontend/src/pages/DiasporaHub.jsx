@@ -440,6 +440,263 @@ export default function DiasporaHub() {
             </div>
           </TabsContent>
 
+          {/* Greetings Wall - Dritare Lidhëse */}
+          <TabsContent value="greetings">
+            <Card className="mb-6 bg-gradient-to-r from-red-500 via-black to-red-500 text-white">
+              <CardHeader>
+                <CardTitle className="text-2xl flex items-center gap-3">
+                  <Globe className="w-8 h-8" />
+                  Dritare Lidhëse - Përshëndetje nga Bota! 🌍
+                </CardTitle>
+                <CardDescription className="text-white/90 text-lg">
+                  Shqiptarët e diasporës përshëndesin në gjuhën e rrënjëve! Trego botës që ke mësuar shqip! 🇦🇱
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            {/* Add Your Greeting Form */}
+            <Card className="mb-8 border-4 border-red-200 bg-gradient-to-br from-red-50 to-pink-50">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MessageCircle className="w-6 h-6 text-red-600" />
+                  Shto Përshëndetjen Tënde! 📝
+                </CardTitle>
+                <CardDescription>
+                  Përshëndete në shqip dhe trego se nga e cila pjesë e botës je!
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-semibold mb-2">Emri Juaj</label>
+                    <input
+                      type="text"
+                      placeholder="p.sh. Elira"
+                      className="w-full px-4 py-2 border-2 border-red-200 rounded-lg focus:border-red-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold mb-2">Vendi/Qyteti</label>
+                    <input
+                      type="text"
+                      placeholder="p.sh. Cyrih, Zvicër"
+                      className="w-full px-4 py-2 border-2 border-red-200 rounded-lg focus:border-red-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold mb-2">Flamuri i Vendit</label>
+                    <div className="grid grid-cols-8 gap-2">
+                      {["🇨🇭", "🇩🇪", "🇮🇹", "🇫🇷", "🇬🇧", "🇺🇸", "🇨🇦", "🇦🇺", "🇸🇪", "🇳🇴", "🇬🇷", "🇧🇪", "🇦🇹", "🇳🇱", "🇪🇸", "🇵🇹"].map(flag => (
+                        <button
+                          key={flag}
+                          className="text-4xl hover:scale-125 transition p-2 hover:bg-red-100 rounded-lg"
+                        >
+                          {flag}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold mb-2">Mesazhi Juaj në Shqip 🇦🇱</label>
+                    <textarea
+                      placeholder="p.sh. Përshëndetje nga Zvicra! Unë mësova shqip dhe jam shumë krenar/e! Të lumtë të gjithë që mësojnë gjuhën tonë të bukur! 🇦🇱❤️"
+                      className="w-full px-4 py-3 border-2 border-red-200 rounded-lg focus:border-red-500 focus:outline-none"
+                      rows="4"
+                    />
+                  </div>
+                  <Button className="w-full py-6 text-lg bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900">
+                    <Sparkles className="w-5 h-5 mr-2" />
+                    Posto Përshëndetjen! 🎉
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Greetings Wall - Sample Messages */}
+            <div className="mb-6">
+              <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                <Globe className="w-6 h-6 text-red-600" />
+                Përshëndetjet e Diasporës 🌍
+              </h3>
+              <p className="text-gray-600 mb-6">
+                Mbi 2,500 fëmijë nga 30+ vende kanë mësuar shqip! Këto janë disa nga përshëndjet e tyre:
+              </p>
+            </div>
+
+            {/* Sample Greetings Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Greeting 1 - Switzerland */}
+              <Card className="border-2 border-red-200 hover:shadow-xl transition">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="text-5xl">🇨🇭</div>
+                      <div>
+                        <div className="font-bold">Elira K.</div>
+                        <div className="text-sm text-gray-600">Cyrih, Zvicër</div>
+                      </div>
+                    </div>
+                    <div className="text-2xl">🇦🇱</div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 italic">
+                    "Përshëndetje nga Cyrih! Unë jam 9 vjeç dhe po mësoj shqip çdo javë. Më pëlqen shumë! 🎉 Faleminderit për këtë app të mrekullueshëm!"
+                  </p>
+                  <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                    <Calendar className="w-4 h-4" />
+                    <span>2 ditë më parë</span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Greeting 2 - Germany */}
+              <Card className="border-2 border-red-200 hover:shadow-xl transition">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="text-5xl">🇩🇪</div>
+                      <div>
+                        <div className="font-bold">Ardit M.</div>
+                        <div className="text-sm text-gray-600">Berlin, Gjermani</div>
+                      </div>
+                    </div>
+                    <div className="text-2xl">🇦🇱</div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 italic">
+                    "Tungjatjeta nga Berlini! Jam shumë krenar që di të flas shqip. Gjyshja ime është shumë e lumtur! ❤️🇦🇱"
+                  </p>
+                  <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                    <Calendar className="w-4 h-4" />
+                    <span>5 ditë më parë</span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Greeting 3 - Italy */}
+              <Card className="border-2 border-red-200 hover:shadow-xl transition">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="text-5xl">🇮🇹</div>
+                      <div>
+                        <div className="font-bold">Sara & Luca D.</div>
+                        <div className="text-sm text-gray-600">Milano, Itali</div>
+                      </div>
+                    </div>
+                    <div className="text-2xl">🇦🇱</div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 italic">
+                    "Ciao dhe Përshëndetje! Ne jemi binjakë dhe po mësojmë shqip së bashku. Shumë argëtues! 🎈"
+                  </p>
+                  <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                    <Calendar className="w-4 h-4" />
+                    <span>1 javë më parë</span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Greeting 4 - USA */}
+              <Card className="border-2 border-red-200 hover:shadow-xl transition">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="text-5xl">🇺🇸</div>
+                      <div>
+                        <div className="font-bold">Andi R.</div>
+                        <div className="text-sm text-gray-600">New York, USA</div>
+                      </div>
+                    </div>
+                    <div className="text-2xl">🇦🇱</div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 italic">
+                    "Hello nga New York! Unë jetoj në Amerikë por flas shqip çdo ditë me prindërit. Shqipëria është e bukur! 🦅"
+                  </p>
+                  <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                    <Calendar className="w-4 h-4" />
+                    <span>1 javë më parë</span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Greeting 5 - Sweden */}
+              <Card className="border-2 border-red-200 hover:shadow-xl transition">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="text-5xl">🇸🇪</div>
+                      <div>
+                        <div className="font-bold">Besnik F.</div>
+                        <div className="text-sm text-gray-600">Stockholm, Suedi</div>
+                      </div>
+                    </div>
+                    <div className="text-2xl">🇦🇱</div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 italic">
+                    "Hej och Përshëndetje! Mësuesi im thotë që shqip është gjuhë shumë e bukur. Unë jam dakord! 📚✨"
+                  </p>
+                  <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                    <Calendar className="w-4 h-4" />
+                    <span>2 javë më parë</span>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Greeting 6 - UK */}
+              <Card className="border-2 border-red-200 hover:shadow-xl transition">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="text-5xl">🇬🇧</div>
+                      <div>
+                        <div className="font-bold">Drita S.</div>
+                        <div className="text-sm text-gray-600">Londër, UK</div>
+                      </div>
+                    </div>
+                    <div className="text-2xl">🇦🇱</div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-700 italic">
+                    "Përshëndetje nga Londra! Kam filluar të mësoj shqip këtë vit dhe tashmë mund të lexoj tregime. Jam e lumtur! 🌟"
+                  </p>
+                  <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                    <Calendar className="w-4 h-4" />
+                    <span>3 javë më parë</span>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* World Map Visual */}
+            <Card className="mt-8 bg-gradient-to-br from-blue-50 to-green-50">
+              <CardContent className="pt-6">
+                <div className="text-center">
+                  <div className="text-6xl mb-4">🗺️</div>
+                  <h3 className="text-2xl font-bold mb-2">30+ Vende të Përfaqësuara! 🌍</h3>
+                  <p className="text-gray-600 mb-4">
+                    Shqiptarët e diasporës janë në të gjithë botën dhe të gjithë po mësojnë shqip!
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {["🇨🇭", "🇩🇪", "🇮🇹", "🇫🇷", "🇬🇧", "🇺🇸", "🇨🇦", "🇦🇺", "🇸🇪", "🇳🇴", "🇬🇷", "🇧🇪", "🇦🇹", "🇳🇱", "🇪🇸", "🇵🇹", "🇩🇰", "🇫🇮", "🇮🇪", "🇵🇱", "🇨🇿", "🇭🇺", "🇷🇴", "🇧🇬", "🇭🇷", "🇷🇸", "🇲🇪", "🇽🇰", "🇲🇰", "🇦🇱"].map(flag => (
+                      <span key={flag} className="text-3xl hover:scale-125 transition cursor-pointer">
+                        {flag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           {/* Resources Tab */}
           <TabsContent value="resources">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
