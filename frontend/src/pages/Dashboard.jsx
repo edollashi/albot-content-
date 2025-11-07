@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { API } from "@/App";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Trophy, Star, Award, TrendingUp } from "lucide-react";
+import { ArrowLeft, Trophy, Star, Award, TrendingUp, Brain, Zap } from "lucide-react";
 import { toast } from "sonner";
 
 export default function Dashboard() {
