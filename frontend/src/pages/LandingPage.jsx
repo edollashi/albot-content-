@@ -21,6 +21,7 @@ export default function LandingPage() {
       description_en: "Learn, play and grow with Albanian curriculum",
       color: "from-blue-500 to-blue-700",
       bgClass: "bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50",
+      bgEmojis: ["📚", "✏️", "🎨", "🔢", "🌟", "🎯", "🏆", "💡", "🚀", "⭐"],
       path: "/student/register"
     },
     {
@@ -32,6 +33,7 @@ export default function LandingPage() {
       description_en: "Manage classes, track progress and assign tasks",
       color: "from-indigo-500 to-indigo-700",
       bgClass: "bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50",
+      bgEmojis: ["📊", "📈", "📋", "✅", "👨‍🏫", "📖", "🎓", "💼"],
       path: "/teacher/login"
     },
     {
@@ -43,6 +45,7 @@ export default function LandingPage() {
       description_en: "Monitor your child's progress in real-time",
       color: "from-emerald-500 to-emerald-700",
       bgClass: "bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50",
+      bgEmojis: ["👨‍👩‍👧", "❤️", "🏠", "📱", "👀", "🌱", "💚", "🤗"],
       path: "/parent/login"
     },
     {
@@ -54,6 +57,7 @@ export default function LandingPage() {
       description_en: "Preserve Albanian language and culture wherever you are",
       color: "from-red-600 to-black",
       bgClass: "bg-red-600",
+      bgWords: ["Mirëdita", "Familje", "Dashuri", "Shtëpi", "Shqipëri", "Shqiponjë", "Malësi", "Deti", "Liri", "Flamur", "Gjuhë", "Kulturë", "Histori", "Tradita", "Bukuri", "Zemër", "Ëndërr", "Urim", "Gëzuar"],
       path: "/diaspora/register"
     }
   ];
