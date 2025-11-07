@@ -74,6 +74,39 @@ export default function Dashboard() {
           </p>
         </div>
 
+        {/* Adaptive Learning CTA */}
+        <div className="max-w-5xl mx-auto mb-8">
+          <div className="bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 rounded-2xl shadow-2xl p-8 text-white">
+            <div className="flex items-center justify-between">
+              <div className="flex-1">
+                <div className="flex items-center gap-3 mb-3">
+                  <Brain className="w-10 h-10" />
+                  <h3 className="text-2xl font-bold" style={{fontFamily: 'Fredoka'}}>
+                    {user.language === "sq" ? "Mësim Adaptiv me AI" : "AI Adaptive Learning"}
+                  </h3>
+                </div>
+                <p className="text-white/90 mb-4 text-lg">
+                  {user.language === "sq" 
+                    ? "Kuize të personalizuara që përshtaten me nivelin tënd! Si Atom Learning 🚀" 
+                    : "Personalized quizzes that adapt to your level! Like Atom Learning 🚀"}
+                </p>
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  onClick={() => navigate(`/adaptive?userId=${userId}`)}
+                  className="font-bold"
+                >
+                  <Zap className="w-5 h-5 mr-2" />
+                  {user.language === "sq" ? "Shko te Mësimi Adaptiv" : "Go to Adaptive Learning"}
+                </Button>
+              </div>
+              <div className="hidden md:block">
+                <div className="text-8xl opacity-20">🧠</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Stats Cards */}
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
           <div className="bg-white rounded-2xl shadow-lg p-6">
