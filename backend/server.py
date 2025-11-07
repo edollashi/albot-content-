@@ -634,9 +634,6 @@ async def initialize_data():
     
     return {"message": "Data initialized successfully!"}
 
-# Include the router in the main app
-app.include_router(api_router)
-
 # Include school system routes
 try:
     from routes_school import router as school_router
@@ -644,6 +641,9 @@ try:
     logging.info("School system routes loaded successfully")
 except Exception as e:
     logging.error(f"Failed to load school routes: {e}")
+
+# Include the router in the main app
+app.include_router(api_router)
 
 app.add_middleware(
     CORSMiddleware,
