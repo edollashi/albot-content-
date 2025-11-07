@@ -281,5 +281,103 @@ MATH_GRADE4_UNIT2_QUIZZES = [
     }
 ]
 
-# Total për tani: 6 kuize (60 pyetje)
-# Vazhdoj me më shumë në file të ardhshëm...
+    {
+        "quiz_id": "math_4_u2_q3",
+        "module_id": "operations",
+        "theme_id": "subtraction",
+        "title_sq": "Zbritja e Numrave 3-shifrorë",
+        "title_en": "Subtraction of 3-digit Numbers",
+        "difficulty": "easy",
+        "questions": [
+            {
+                "question_sq": "Sa është 845 - 234?",
+                "question_en": "What is 845 - 234?",
+                "options": ["611", "711", "511", "621"],
+                "correct_answer": 0,
+                "explanation_sq": "845 - 234 = 611",
+                "explanation_en": "845 - 234 = 611"
+            },
+            {
+                "question_sq": "Sa është 567 - 123?",
+                "question_en": "What is 567 - 123?",
+                "options": ["444", "544", "344", "454"],
+                "correct_answer": 0,
+                "explanation_sq": "567 - 123 = 444",
+                "explanation_en": "567 - 123 = 444"
+            },
+            {
+                "question_sq": "Sa është 900 - 456?",
+                "question_en": "What is 900 - 456?",
+                "options": ["444", "544", "344", "454"],
+                "correct_answer": 0,
+                "explanation_sq": "900 - 456 = 444",
+                "explanation_en": "900 - 456 = 444"
+            },
+            {
+                "question_sq": "Sa është 1,000 - 234?",
+                "question_en": "What is 1,000 - 234?",
+                "options": ["766", "866", "666", "776"],
+                "correct_answer": 0,
+                "explanation_sq": "1,000 - 234 = 766",
+                "explanation_en": "1,000 - 234 = 766"
+            },
+            {
+                "question_sq": "Nëse ke 789 lekë dhe shpenzon 345, sa të mbeten?",
+                "question_en": "If you have 789 lek and spend 345, how many remain?",
+                "options": ["444", "544", "344", "454"],
+                "correct_answer": 0,
+                "explanation_sq": "789 - 345 = 444 lekë",
+                "explanation_en": "789 - 345 = 444 lek"
+            },
+            {
+                "question_sq": "Sa është 678 - 567?",
+                "question_en": "What is 678 - 567?",
+                "options": ["111", "211", "121", "101"],
+                "correct_answer": 0,
+                "explanation_sq": "678 - 567 = 111",
+                "explanation_en": "678 - 567 = 111"
+            },
+            {
+                "question_sq": "Sa është 999 - 111?",
+                "question_en": "What is 999 - 111?",
+                "options": ["888", "988", "788", "898"],
+                "correct_answer": 0,
+                "explanation_sq": "999 - 111 = 888",
+                "explanation_en": "999 - 111 = 888"
+            },
+            {
+                "question_sq": "Sa është 500 - 250?",
+                "question_en": "What is 500 - 250?",
+                "options": ["250", "350", "150", "240"],
+                "correct_answer": 0,
+                "explanation_sq": "500 - 250 = 250 (gjysma e 500)",
+                "explanation_en": "500 - 250 = 250 (half of 500)"
+            },
+            {
+                "question_sq": "Sa është 876 - 0?",
+                "question_en": "What is 876 - 0?",
+                "options": ["876", "0", "877", "875"],
+                "correct_answer": 0,
+                "explanation_sq": "Kur zbret zero, numri mbetet i njëjtë: 876 - 0 = 876",
+                "explanation_en": "When subtracting zero, number stays same: 876 - 0 = 876"
+            },
+            {
+                "question_sq": "Sa është 777 - 222?",
+                "question_en": "What is 777 - 222?",
+                "options": ["555", "655", "455", "565"],
+                "correct_answer": 0,
+                "explanation_sq": "777 - 222 = 555",
+                "explanation_en": "777 - 222 = 555"
+            }
+        ]
+    }
+]
+
+# UNIT 3: Shumëzimi (10 kuize coming next...)
+MATH_GRADE4_UNIT3_QUIZZES = []
+
+# Total në këtë file: 8 kuize, 80 pyetje
+ALL_MATH_GRADE4_QUIZZES = (
+    MATH_GRADE4_UNIT1_ADDITIONAL + 
+    MATH_GRADE4_UNIT2_QUIZZES
+)
