@@ -159,45 +159,48 @@ export default function QuizView() {
     const wrongQuestions = detailedResults.filter(r => !r.isCorrect);
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 p-4">
+      <div className="min-h-screen bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 p-4 py-8">
         <div className="max-w-4xl mx-auto space-y-6">
-          {/* Icon */}
-          <div className="mb-6">
-            {isExcellent ? (
-              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-lg animate-bounce">
-                <Trophy className="w-12 h-12 text-white" />
-              </div>
-            ) : isGood ? (
-              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full shadow-lg animate-pulse">
-                <Star className="w-12 h-12 text-white" />
-              </div>
-            ) : (
-              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-gray-400 to-gray-500 rounded-full shadow-lg">
-                <Sparkles className="w-12 h-12 text-white" />
-              </div>
-            )}
-          </div>
+          
+          {/* Summary Card */}
+          <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 text-center">
+            {/* Icon */}
+            <div className="mb-6">
+              {isExcellent ? (
+                <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-lg animate-bounce">
+                  <Trophy className="w-12 h-12 text-white" />
+                </div>
+              ) : isGood ? (
+                <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full shadow-lg animate-pulse">
+                  <Star className="w-12 h-12 text-white" />
+                </div>
+              ) : (
+                <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-gray-400 to-gray-500 rounded-full shadow-lg">
+                  <Sparkles className="w-12 h-12 text-white" />
+                </div>
+              )}
+            </div>
 
-          <h1 className="text-4xl font-bold mb-4" style={{fontFamily: 'Fredoka'}}>
-            {isExcellent
-              ? (user.language === "sq" ? "Shkëlqyer!" : "Excellent!")
-              : isGood
-              ? (user.language === "sq" ? "Mirë!" : "Good!")
-              : (user.language === "sq" ? "Vazhdo Përpara!" : "Keep Going!")
-            }
-          </h1>
+            <h1 className="text-4xl font-bold mb-4" style={{fontFamily: 'Fredoka'}}>
+              {isExcellent
+                ? (user.language === "sq" ? "Shkëlqyer!" : "Excellent!")
+                : isGood
+                ? (user.language === "sq" ? "Mirë!" : "Good!")
+                : (user.language === "sq" ? "Vazhdo Përpara!" : "Keep Going!")
+              }
+            </h1>
 
-          <div className="text-6xl font-bold mb-6">
-            <span className={`${
-              isExcellent ? "text-yellow-500" : isGood ? "text-blue-500" : "text-gray-500"
-            }`}>
-              {result.score}/{result.total}
-            </span>
-          </div>
+            <div className="text-6xl font-bold mb-6">
+              <span className={`${
+                isExcellent ? "text-yellow-500" : isGood ? "text-blue-500" : "text-gray-500"
+              }`}>
+                {result.score}/{result.total}
+              </span>
+            </div>
 
-          <div className="text-2xl font-semibold mb-8 text-gray-700">
-            {percentage}%
-          </div>
+            <div className="text-2xl font-semibold mb-8 text-gray-700">
+              {percentage}%
+            </div>
 
           {/* Badges */}
           {result.badges_earned && result.badges_earned.length > 0 && (
