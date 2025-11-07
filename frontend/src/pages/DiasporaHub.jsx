@@ -1,0 +1,453 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { 
+  Globe, Heart, BookOpen, Video, Users, Music,
+  Flag, MapPin, MessageCircle, Calendar, Sparkles,
+  Play, Download, Share2
+} from "lucide-react";
+
+export default function DiasporaHub() {
+  const navigate = useNavigate();
+
+  const languageLessons = [
+    { id: 1, title: "Fjalë të Përditshme", level: "Fillestare", icon: "💬", duration: "15 min", completed: false },
+    { id: 2, title: "Përshëndetje dhe Falënderime", level: "Fillestare", icon: "👋", duration: "10 min", completed: true },
+    { id: 3, title: "Numrat dhe Ngjyrat", level: "Fillestare", icon: "🔢", duration: "20 min", completed: true },
+    { id: 4, title: "Familja dhe Miqtë", level: "Mesatare", icon: "👨‍👩‍👧‍👦", duration: "25 min", completed: false },
+    { id: 5, title: "Ushqimi dhe Pija", level: "Mesatare", icon: "🍽️", duration: "20 min", completed: false },
+    { id: 6, title: "Biseda në Restoran", level: "Avancuar", icon: "🗣️", duration: "30 min", completed: false },
+  ];
+
+  const culturalContent = [
+    { 
+      id: 1, 
+      title: "Historiku i Skënderbeut", 
+      type: "video", 
+      thumbnail: "🏰",
+      duration: "12 min",
+      views: "15.2K"
+    },
+    { 
+      id: 2, 
+      title: "Muzika Tradicionale Shqiptare", 
+      type: "audio", 
+      thumbnail: "🎵",
+      duration: "8 min",
+      views: "8.5K"
+    },
+    { 
+      id: 3, 
+      title: "Gatimi: Si të Bësh Byrek", 
+      type: "video", 
+      thumbnail: "🥧",
+      duration: "15 min",
+      views: "22.1K"
+    },
+    { 
+      id: 4, 
+      title: "Festivalet Shqiptare", 
+      type: "article", 
+      thumbnail: "🎉",
+      duration: "5 min lexim",
+      views: "12.3K"
+    },
+  ];
+
+  const communityEvents = [
+    { date: "15 Nëntor", title: "Dita e Alfabetit Shqip - Online Celebration", attendees: 234 },
+    { date: "28 Nëntor", title: "Festa e Pavarësisë - Virtual Gathering", attendees: 456 },
+    { date: "5 Dhjetor", title: "Mbrëmje me Tregime për Fëmijë", attendees: 89 },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-red-50">
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-red-600 to-black text-white">
+        <div className="container mx-auto px-4 py-16">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 mb-4">
+              <Flag className="w-12 h-12" />
+              <h1 className="text-5xl font-bold" style={{fontFamily: 'Fredoka'}}>
+                Diaspora Hub
+              </h1>
+            </div>
+            <p className="text-xl text-red-100 mb-6">
+              Lidhja jote me rrënjët - Mëso shqip, zbulo kulturën, lidhu me komunitetin
+            </p>
+            <div className="flex gap-4">
+              <Button size="lg" variant="secondary" onClick={() => navigate("/subjects")}>
+                <BookOpen className="w-5 h-5 mr-2" />
+                Fillo Mësimin
+              </Button>
+              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10">
+                <Users className="w-5 h-5 mr-2" />
+                Bashkohu Komunitetit
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-12">
+        {/* Stats Banner */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
+          <Card>
+            <CardContent className="pt-6 text-center">
+              <div className="text-4xl font-bold text-red-600">2,500+</div>
+              <div className="text-sm text-gray-600 mt-1">Nxënës Aktiv</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6 text-center">
+              <div className="text-4xl font-bold text-blue-600">50+</div>
+              <div className="text-sm text-gray-600 mt-1">Video Mësimore</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6 text-center">
+              <div className="text-4xl font-bold text-green-600">30+</div>
+              <div className="text-sm text-gray-600 mt-1">Vende (Shtete)</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6 text-center">
+              <div className="text-4xl font-bold text-purple-600">15</div>
+              <div className="text-sm text-gray-600 mt-1">Ngjarje/Muaj</div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Tabs defaultValue="lessons" className="w-full">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="lessons">
+              <BookOpen className="w-4 h-4 mr-2" />
+              Mësime
+            </TabsTrigger>
+            <TabsTrigger value="culture">
+              <Heart className="w-4 h-4 mr-2" />
+              Kultura
+            </TabsTrigger>
+            <TabsTrigger value="community">
+              <Users className="w-4 h-4 mr-2" />
+              Komuniteti
+            </TabsTrigger>
+            <TabsTrigger value="resources">
+              <Download className="w-4 h-4 mr-2" />
+              Burime
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Language Lessons Tab */}
+          <TabsContent value="lessons">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {languageLessons.map(lesson => (
+                <Card key={lesson.id} className="hover:shadow-lg transition cursor-pointer">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div className="text-5xl mb-3">{lesson.icon}</div>
+                      {lesson.completed && (
+                        <div className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                          ✓ Plotësuar
+                        </div>
+                      )}
+                    </div>
+                    <CardTitle className="text-lg">{lesson.title}</CardTitle>
+                    <CardDescription>
+                      <div className="flex items-center justify-between mt-2">
+                        <span className="text-sm">{lesson.level}</span>
+                        <span className="text-sm flex items-center gap-1">
+                          <Video className="w-3 h-3" />
+                          {lesson.duration}
+                        </span>
+                      </div>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button className="w-full" variant={lesson.completed ? "outline" : "default"}>
+                      {lesson.completed ? "Shiko Përsëri" : "Fillo Mësimin"}
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          {/* Cultural Content Tab */}
+          <TabsContent value="culture">
+            <div className="space-y-6">
+              <Card className="bg-gradient-to-r from-red-600 to-black text-white">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-4">
+                    <Sparkles className="w-12 h-12" />
+                    <div>
+                      <h3 className="text-2xl font-bold mb-2">Zbulo Kulturën Shqiptare</h3>
+                      <p className="text-red-100">Video, audio dhe artikuj për të njohur traditat, historinë dhe artin shqiptar</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {culturalContent.map(content => (
+                  <Card key={content.id} className="hover:shadow-lg transition cursor-pointer">
+                    <CardContent className="pt-6">
+                      <div className="flex gap-4">
+                        <div className="text-6xl">{content.thumbnail}</div>
+                        <div className="flex-1">
+                          <h3 className="font-bold text-lg mb-2">{content.title}</h3>
+                          <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
+                            <span className="flex items-center gap-1">
+                              {content.type === 'video' ? <Video className="w-3 h-3" /> : 
+                               content.type === 'audio' ? <Music className="w-3 h-3" /> :
+                               <BookOpen className="w-3 h-3" />}
+                              {content.duration}
+                            </span>
+                            <span>{content.views} shikime</span>
+                          </div>
+                          <Button size="sm">
+                            <Play className="w-4 h-4 mr-2" />
+                            Shiko Tani
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Community Tab */}
+          <TabsContent value="community">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Calendar className="w-5 h-5" />
+                      Ngjarje të Ardhshme
+                    </CardTitle>
+                    <CardDescription>Bashkohu me shqiptarët në mbarë botën</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {communityEvents.map((event, idx) => (
+                        <div key={idx} className="p-4 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <div className="font-semibold text-lg">{event.title}</div>
+                              <div className="text-sm text-gray-600 mt-1">{event.date}</div>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-sm text-gray-600">{event.attendees} të regjistruar</div>
+                              <Button size="sm" className="mt-2">Regjistrohu</Button>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MessageCircle className="w-5 h-5" />
+                      Forum i Diasporës
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="p-4 border rounded-lg">
+                        <div className="flex items-start gap-3">
+                          <div className="text-2xl">👤</div>
+                          <div className="flex-1">
+                            <div className="font-semibold">Arta K. - New York</div>
+                            <p className="text-sm text-gray-600 mt-1">
+                              "Si mund t'i mësoj fëmijëve të mi shqip kur jetojmë jashtë?"
+                            </p>
+                            <div className="flex gap-3 mt-2 text-xs text-gray-500">
+                              <span>23 përgjigje</span>
+                              <span>2 orë më parë</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 border rounded-lg">
+                        <div className="flex items-start gap-3">
+                          <div className="text-2xl">👤</div>
+                          <div className="flex-1">
+                            <div className="font-semibold">Genti M. - London</div>
+                            <p className="text-sm text-gray-600 mt-1">
+                              "Receta tradicionale që fëmijët e duan!"
+                            </p>
+                            <div className="flex gap-3 mt-2 text-xs text-gray-500">
+                              <span>45 përgjigje</span>
+                              <span>5 orë më parë</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <Button className="w-full mt-4" variant="outline">
+                      Shiko të Gjitha
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="space-y-6">
+                <Card className="bg-gradient-to-br from-red-50 to-orange-50">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MapPin className="w-5 h-5 text-red-600" />
+                      Komunitetet
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between p-2 hover:bg-white rounded">
+                        <span>🇺🇸 USA</span>
+                        <span className="font-semibold">850 anëtarë</span>
+                      </div>
+                      <div className="flex justify-between p-2 hover:bg-white rounded">
+                        <span>🇬🇧 UK</span>
+                        <span className="font-semibold">620 anëtarë</span>
+                      </div>
+                      <div className="flex justify-between p-2 hover:bg-white rounded">
+                        <span>🇩🇪 Germany</span>
+                        <span className="font-semibold">540 anëtarë</span>
+                      </div>
+                      <div className="flex justify-between p-2 hover:bg-white rounded">
+                        <span>🇮🇹 Italy</span>
+                        <span className="font-semibold">490 anëtarë</span>
+                      </div>
+                      <div className="flex justify-between p-2 hover:bg-white rounded">
+                        <span>🇨🇭 Switzerland</span>
+                        <span className="font-semibold">320 anëtarë</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Success Stories</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="text-sm font-semibold mb-1">Maria - Toronto 🇨🇦</div>
+                        <p className="text-xs text-gray-700">
+                          "Vajza ime 7-vjeçare tani flet shqip rrjedhshëm falë ALBOT EDU!"
+                        </p>
+                      </div>
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div className="text-sm font-semibold mb-1">Arben - Sydney 🇦🇺</div>
+                        <p className="text-xs text-gray-700">
+                          "Fëmijët e mi kanë lidhje më të fortë me kulturën tonë!"
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Resources Tab */}
+          <TabsContent value="resources">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Card>
+                <CardHeader>
+                  <div className="text-4xl mb-2">📚</div>
+                  <CardTitle>Libra për Fëmijë</CardTitle>
+                  <CardDescription>E-books dhe përralla në shqip</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button className="w-full">
+                    <Download className="w-4 h-4 mr-2" />
+                    Shkarko (PDF)
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <div className="text-4xl mb-2">🎵</div>
+                  <CardTitle>Këngë për Fëmijë</CardTitle>
+                  <CardDescription>Playlist me këngë shqip</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button className="w-full">
+                    <Play className="w-4 h-4 mr-2" />
+                    Dëgjo Tani
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <div className="text-4xl mb-2">🎨</div>
+                  <CardTitle>Fletë Pune</CardTitle>
+                  <CardDescription>Aktivitete për printim</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button className="w-full">
+                    <Download className="w-4 h-4 mr-2" />
+                    Shkarko
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <div className="text-4xl mb-2">🎬</div>
+                  <CardTitle>Video Edukatve</CardTitle>
+                  <CardDescription>Mësime të regjistruara</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button className="w-full">
+                    <Video className="w-4 h-4 mr-2" />
+                    Shiko
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <div className="text-4xl mb-2">🗣️</div>
+                  <CardTitle>Fjalorë Audio</CardTitle>
+                  <CardDescription>Fjalë me shqiptim</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button className="w-full">
+                    <Music className="w-4 h-4 mr-2" />
+                    Dëgjo
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <div className="text-4xl mb-2">📱</div>
+                  <CardTitle>App Mobil</CardTitle>
+                  <CardDescription>Mëso kudo, kurdoherë</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button className="w-full">
+                    <Download className="w-4 h-4 mr-2" />
+                    Shkarko App
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}
