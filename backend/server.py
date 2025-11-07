@@ -616,9 +616,9 @@ app.include_router(api_router)
 try:
     from routes_school import router as school_router
     api_router.include_router(school_router)
-    logger.info("School system routes loaded successfully")
+    logging.info("School system routes loaded successfully")
 except Exception as e:
-    logger.error(f"Failed to load school routes: {e}")
+    logging.error(f"Failed to load school routes: {e}")
 
 app.add_middleware(
     CORSMiddleware,
