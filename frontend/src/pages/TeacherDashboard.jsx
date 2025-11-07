@@ -159,10 +159,9 @@ export default function TeacherDashboard() {
                 {classes.map((cls) => (
                   <div
                     key={cls.id}
-                    onClick={() => navigate(`/teacher/classes/${cls.id}`)}
-                    className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 cursor-pointer transition-colors"
+                    className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors"
                   >
-                    <div>
+                    <div className="flex-1 cursor-pointer" onClick={() => navigate(`/teacher/classes/${cls.id}`)}>
                       <h3 className="font-semibold text-lg">
                         Klasa {cls.grade}{cls.section}
                       </h3>
@@ -170,11 +169,23 @@ export default function TeacherDashboard() {
                         Viti shkollor: {cls.academic_year}
                       </p>
                     </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-blue-600">
-                        {cls.student_count}
+                    <div className="flex items-center gap-3">
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-blue-600">
+                          {cls.student_count}
+                        </div>
+                        <p className="text-xs text-gray-500">nxënës</p>
                       </div>
-                      <p className="text-xs text-gray-500">nxënës</p>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate(`/teacher/timetable/${cls.id}`);
+                        }}
+                      >
+                        📅 Orari
+                      </Button>
                     </div>
                   </div>
                 ))}
