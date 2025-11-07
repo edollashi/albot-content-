@@ -15,6 +15,7 @@ import TimetableView from "@/pages/TimetableView";
 import ParentDashboard from "@/pages/ParentDashboard";
 import DiasporaHub from "@/pages/DiasporaHub";
 import AtomStyleDashboard from "@/pages/AtomStyleDashboard";
+import AdaptiveDashboard from "@/pages/AdaptiveDashboard";
 import { Toaster } from "@/components/ui/sonner";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
