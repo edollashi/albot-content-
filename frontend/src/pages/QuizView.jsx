@@ -271,23 +271,89 @@ export default function QuizView() {
             </div>
           </div>
 
-          <div className="flex gap-4 justify-center">
-            <Button
-              data-testid="back-subjects-btn"
-              variant="outline"
-              onClick={() => navigate("/subjects")}
-              className="px-6 py-6 text-base rounded-xl"
-            >
-              {user.language === "sq" ? "Lëndët" : "Subjects"}
-            </Button>
-            <Button
-              data-testid="dashboard-btn"
-              onClick={() => navigate(`/dashboard/${user.id}`)}
-              className="px-6 py-6 text-base bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white rounded-xl"
-            >
-              {user.language === "sq" ? "Profili Im" : "My Profile"}
-            </Button>
+            <div className="flex gap-4 justify-center">
+              <Button
+                data-testid="back-subjects-btn"
+                variant="outline"
+                onClick={() => navigate("/subjects")}
+                className="px-6 py-6 text-base rounded-xl"
+              >
+                {user.language === "sq" ? "Lëndët" : "Subjects"}
+              </Button>
+              <Button
+                data-testid="dashboard-btn"
+                onClick={() => navigate(`/dashboard/${user.id}`)}
+                className="px-6 py-6 text-base bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white rounded-xl"
+              >
+                {user.language === "sq" ? "Profili Im" : "My Profile"}
+              </Button>
+            </div>
           </div>
+
+          {/* Wrong Questions Section */}
+          {wrongQuestions.length > 0 && (
+            <div className="bg-white rounded-3xl shadow-xl p-6 md:p-8">
+              <h2 className="text-2xl font-bold mb-6 text-red-600 flex items-center gap-2" style={{fontFamily: 'Fredoka'}}>
+                <X className="w-6 h-6" />
+                {user.language === "sq" ? "Pyetjet e Gabuara" : "Wrong Answers"}
+              </h2>
+              <p className="text-gray-600 mb-6">
+                {user.language === "sq" 
+                  ? "Shiko shpjegimet për të kuptuar ku ke gabuar:"
+                  : "Review explanations to understand where you went wrong:"}
+              </p>
+              
+              <div className="space-y-6">
+                {wrongQuestions.map((item, index) => (
+                  <div key={index} className="border-2 border-red-100 rounded-xl p-6 bg-red-50">
+                    {/* Question */}
+                    <div className="mb-4">
+                      <span className="inline-block px-3 py-1 bg-red-500 text-white rounded-full text-sm font-semibold mb-3">
+                        {user.language === "sq" ? "Pyetja" : "Question"} {item.questionIndex + 1}
+                      </span>
+                      <p className="text-lg font-semibold text-gray-800">{item.question}</p>
+                    </div>
+
+                    {/* User's Answer */}
+                    <div className="mb-3 p-4 bg-red-100 border-l-4 border-red-500 rounded">
+                      <p className="text-sm font-semibold text-red-700 mb-1">
+                        {user.language === "sq" ? "Përgjigjja jote:" : "Your answer:"}
+                      </p>
+                      <p className="text-gray-800">{item.userAnswer}</p>
+                    </div>
+
+                    {/* Correct Answer */}
+                    <div className="mb-4 p-4 bg-green-100 border-l-4 border-green-500 rounded">
+                      <p className="text-sm font-semibold text-green-700 mb-1">
+                        {user.language === "sq" ? "Përgjigjja e saktë:" : "Correct answer:"}
+                      </p>
+                      <p className="text-gray-800">{item.correctAnswer}</p>
+                    </div>
+
+                    {/* Explanation */}
+                    <div className="p-4 bg-blue-50 border-l-4 border-blue-400 rounded">
+                      <p className="text-sm font-semibold text-blue-700 mb-1 flex items-center gap-2">
+                        <Sparkles className="w-4 h-4" />
+                        {user.language === "sq" ? "Shpjegimi:" : "Explanation:"}
+                      </p>
+                      <p className="text-gray-700">{item.explanation}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Try Again Button */}
+              <div className="mt-8 text-center">
+                <Button
+                  data-testid="try-again-btn"
+                  onClick={() => window.location.reload()}
+                  className="px-8 py-6 text-lg font-bold bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white rounded-xl shadow-lg"
+                >
+                  {user.language === "sq" ? "Riprovo Kuizin" : "Try Again"}
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );
