@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,10 +6,11 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime, timezone
-
+from emergentintegrations.llm.chat import LlmChat, UserMessage
+import asyncio
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -25,46 +26,528 @@ app = FastAPI()
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# LLM API Key
+LLM_API_KEY = os.environ.get('EMERGENT_LLM_KEY')
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+# ============ MODELS ============
+
+class User(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
+    name: str
+    age_group: str  # "3-5", "6-10", "11-14", "15-18"
+    language: str = "sq"  # sq or en
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class UserCreate(BaseModel):
+    name: str
+    age_group: str
+    language: str = "sq"
+
+class Subject(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name_sq: str
+    name_en: str
+    description_sq: str
+    description_en: str
+    age_groups: List[str]
+    icon: str
+    order: int
+
+class Module(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    subject_id: str
+    name_sq: str
+    name_en: str
+    description_sq: str
+    description_en: str
+    themes: List[Dict[str, str]]
+    order: int
+
+class Question(BaseModel):
+    question_sq: str
+    question_en: str
+    options: List[str]
+    correct_answer: int
+    explanation_sq: str
+    explanation_en: str
+
+class Quiz(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    module_id: str
+    theme_id: str
+    title_sq: str
+    title_en: str
+    questions: List[Question]
+    difficulty: str  # "easy", "medium", "hard"
+
+class QuizSubmission(BaseModel):
+    user_id: str
+    quiz_id: str
+    answers: List[int]
+
+class Progress(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    quiz_id: str
+    score: int
+    total: int
+    completed: bool
+    answers: List[int]
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    badges_earned: List[str] = []
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class Badge(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name_sq: str
+    name_en: str
+    description_sq: str
+    description_en: str
+    icon: str
+    criteria: str
 
-# Add your routes to the router instead of directly to app
+class AIFeedbackRequest(BaseModel):
+    question: str
+    user_answer: str
+    correct_answer: str
+    language: str = "sq"
+    ai_model: str = "gpt-4o"  # "gpt-4o", "claude-3-7-sonnet-20250219", "gemini-2.0-flash"
+
+# ============ HELPER FUNCTIONS ============
+
+async def get_ai_feedback(question: str, user_answer: str, correct_answer: str, language: str, model: str):
+    """Get personalized AI feedback based on selected model"""
+    try:
+        system_message = (
+            "Ju jeni ALBOT, një mësues miqësor dhe inkurajues për fëmijë shqiptarë. "
+            "Jepni feedback të shkurtër, pozitiv dhe konstruktiv në gjuhën shqipe."
+            if language == "sq" else
+            "You are ALBOT, a friendly and encouraging teacher for Albanian children. "
+            "Provide short, positive and constructive feedback in English."
+        )
+        
+        chat = LlmChat(
+            api_key=LLM_API_KEY,
+            session_id=f"feedback_{uuid.uuid4()}",
+            system_message=system_message
+        )
+        
+        # Set the model based on user choice
+        if model == "claude-3-7-sonnet-20250219":
+            chat.with_model("anthropic", "claude-3-7-sonnet-20250219")
+        elif model.startswith("gemini"):
+            chat.with_model("gemini", model)
+        else:
+            chat.with_model("openai", model)
+        
+        prompt = (
+            f"Pyetja: {question}\n"
+            f"Përgjigja e fëmijës: {user_answer}\n"
+            f"Përgjigja e saktë: {correct_answer}\n\n"
+            f"Jep një feedback të shkurtër (2-3 fjali) që inkurajon dhe shpjegon."
+            if language == "sq" else
+            f"Question: {question}\n"
+            f"Child's answer: {user_answer}\n"
+            f"Correct answer: {correct_answer}\n\n"
+            f"Give a short feedback (2-3 sentences) that encourages and explains."
+        )
+        
+        message = UserMessage(text=prompt)
+        response = await chat.send_message(message)
+        return response
+    except Exception as e:
+        logging.error(f"AI feedback error: {e}")
+        return "Vazhdo përpara! Mëso nga gabimet dhe provo përsëri!" if language == "sq" else "Keep going! Learn from mistakes and try again!"
+
+# ============ ROUTES ============
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "ALBOT EDU API - Të rritemi me dije, të lidhemi me rrënjët 🇦🇱"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+# User routes
+@api_router.post("/users", response_model=User)
+async def create_user(user: UserCreate):
+    user_obj = User(**user.model_dump())
+    doc = user_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.users.insert_one(doc)
+    return user_obj
+
+@api_router.get("/users/{user_id}", response_model=User)
+async def get_user(user_id: str):
+    user = await db.users.find_one({"id": user_id}, {"_id": 0})
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    if isinstance(user['created_at'], str):
+        user['created_at'] = datetime.fromisoformat(user['created_at'])
+    return user
+
+# Subject routes
+@api_router.get("/subjects", response_model=List[Subject])
+async def get_subjects(age_group: Optional[str] = None):
+    query = {}
+    if age_group:
+        query["age_groups"] = age_group
+    subjects = await db.subjects.find(query, {"_id": 0}).sort("order", 1).to_list(100)
+    return subjects
+
+@api_router.get("/subjects/{subject_id}", response_model=Subject)
+async def get_subject(subject_id: str):
+    subject = await db.subjects.find_one({"id": subject_id}, {"_id": 0})
+    if not subject:
+        raise HTTPException(status_code=404, detail="Subject not found")
+    return subject
+
+# Module routes
+@api_router.get("/modules", response_model=List[Module])
+async def get_modules(subject_id: Optional[str] = None):
+    query = {}
+    if subject_id:
+        query["subject_id"] = subject_id
+    modules = await db.modules.find(query, {"_id": 0}).sort("order", 1).to_list(100)
+    return modules
+
+@api_router.get("/modules/{module_id}", response_model=Module)
+async def get_module(module_id: str):
+    module = await db.modules.find_one({"id": module_id}, {"_id": 0})
+    if not module:
+        raise HTTPException(status_code=404, detail="Module not found")
+    return module
+
+# Quiz routes
+@api_router.get("/quizzes", response_model=List[Quiz])
+async def get_quizzes(module_id: Optional[str] = None, theme_id: Optional[str] = None):
+    query = {}
+    if module_id:
+        query["module_id"] = module_id
+    if theme_id:
+        query["theme_id"] = theme_id
+    quizzes = await db.quizzes.find(query, {"_id": 0}).to_list(100)
+    return quizzes
+
+@api_router.get("/quizzes/{quiz_id}", response_model=Quiz)
+async def get_quiz(quiz_id: str):
+    quiz = await db.quizzes.find_one({"id": quiz_id}, {"_id": 0})
+    if not quiz:
+        raise HTTPException(status_code=404, detail="Quiz not found")
+    return quiz
+
+# Submit quiz
+@api_router.post("/quizzes/submit")
+async def submit_quiz(submission: QuizSubmission):
+    quiz = await db.quizzes.find_one({"id": submission.quiz_id}, {"_id": 0})
+    if not quiz:
+        raise HTTPException(status_code=404, detail="Quiz not found")
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
+    # Calculate score
+    score = 0
+    total = len(quiz['questions'])
+    results = []
+    
+    for i, answer in enumerate(submission.answers):
+        correct = quiz['questions'][i]['correct_answer']
+        is_correct = answer == correct
+        if is_correct:
+            score += 1
+        results.append({
+            "question_index": i,
+            "user_answer": answer,
+            "correct_answer": correct,
+            "is_correct": is_correct
+        })
+    
+    # Save progress
+    badges_earned = []
+    if score == total:
+        badges_earned.append("perfect_score")
+    if score >= total * 0.8:
+        badges_earned.append("high_achiever")
+    
+    progress = Progress(
+        user_id=submission.user_id,
+        quiz_id=submission.quiz_id,
+        score=score,
+        total=total,
+        completed=True,
+        answers=submission.answers,
+        badges_earned=badges_earned
+    )
+    
+    doc = progress.model_dump()
     doc['timestamp'] = doc['timestamp'].isoformat()
+    await db.progress.insert_one(doc)
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    return {
+        "score": score,
+        "total": total,
+        "percentage": round((score / total) * 100, 1),
+        "results": results,
+        "badges_earned": badges_earned,
+        "progress_id": progress.id
+    }
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+# AI Feedback
+@api_router.post("/ai-feedback")
+async def get_feedback(request: AIFeedbackRequest):
+    feedback = await get_ai_feedback(
+        request.question,
+        request.user_answer,
+        request.correct_answer,
+        request.language,
+        request.ai_model
+    )
+    return {"feedback": feedback, "model_used": request.ai_model}
+
+# Progress routes
+@api_router.get("/progress/{user_id}")
+async def get_user_progress(user_id: str):
+    progress_list = await db.progress.find(
+        {"user_id": user_id},
+        {"_id": 0}
+    ).sort("timestamp", -1).to_list(100)
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    for p in progress_list:
+        if isinstance(p['timestamp'], str):
+            p['timestamp'] = datetime.fromisoformat(p['timestamp'])
     
-    return status_checks
+    # Calculate stats
+    total_quizzes = len(progress_list)
+    total_score = sum(p['score'] for p in progress_list)
+    total_possible = sum(p['total'] for p in progress_list)
+    avg_percentage = round((total_score / total_possible * 100) if total_possible > 0 else 0, 1)
+    
+    all_badges = []
+    for p in progress_list:
+        all_badges.extend(p.get('badges_earned', []))
+    unique_badges = list(set(all_badges))
+    
+    return {
+        "progress": progress_list,
+        "stats": {
+            "total_quizzes": total_quizzes,
+            "total_score": total_score,
+            "total_possible": total_possible,
+            "average_percentage": avg_percentage,
+            "badges": unique_badges
+        }
+    }
+
+# Badge routes
+@api_router.get("/badges", response_model=List[Badge])
+async def get_badges():
+    badges = await db.badges.find({}, {"_id": 0}).to_list(100)
+    return badges
+
+# Search
+@api_router.get("/search")
+async def search_content(q: str, language: str = "sq"):
+    field = "name_sq" if language == "sq" else "name_en"
+    
+    subjects = await db.subjects.find(
+        {field: {"$regex": q, "$options": "i"}},
+        {"_id": 0}
+    ).to_list(10)
+    
+    modules = await db.modules.find(
+        {field: {"$regex": q, "$options": "i"}},
+        {"_id": 0}
+    ).to_list(10)
+    
+    return {
+        "subjects": subjects,
+        "modules": modules
+    }
+
+# Initialize data endpoint
+@api_router.post("/init-data")
+async def initialize_data():
+    """Initialize the database with sample data"""
+    
+    # Clear existing data
+    await db.subjects.delete_many({})
+    await db.modules.delete_many({})
+    await db.quizzes.delete_many({})
+    await db.badges.delete_many({})
+    
+    # Add subjects
+    subjects_data = [
+        {
+            "id": "math",
+            "name_sq": "Matematikë",
+            "name_en": "Mathematics",
+            "description_sq": "Mëso numra, veprime dhe probleme",
+            "description_en": "Learn numbers, operations and problems",
+            "age_groups": ["3-5", "6-10", "11-14", "15-18"],
+            "icon": "calculator",
+            "order": 1
+        },
+        {
+            "id": "science",
+            "name_sq": "Shkencë",
+            "name_en": "Science",
+            "description_sq": "Eksploro natyrën dhe botën rreth nesh",
+            "description_en": "Explore nature and the world around us",
+            "age_groups": ["6-10", "11-14", "15-18"],
+            "icon": "atom",
+            "order": 2
+        },
+        {
+            "id": "albanian",
+            "name_sq": "Gjuhë Shqipe",
+            "name_en": "Albanian Language",
+            "description_sq": "Mëso gjuhën tonë të bukur",
+            "description_en": "Learn our beautiful language",
+            "age_groups": ["3-5", "6-10", "11-14", "15-18"],
+            "icon": "book-open",
+            "order": 3
+        },
+        {
+            "id": "culture",
+            "name_sq": "Kulturë & Figura",
+            "name_en": "Culture & Figures",
+            "description_sq": "Zbulo historinë dhe figurat tona",
+            "description_en": "Discover our history and figures",
+            "age_groups": ["6-10", "11-14", "15-18"],
+            "icon": "landmark",
+            "order": 4
+        },
+        {
+            "id": "tech",
+            "name_sq": "Teknologji & Kodim",
+            "name_en": "Technology & Coding",
+            "description_sq": "Mëso të programosh dhe të krijosh",
+            "description_en": "Learn to code and create",
+            "age_groups": ["6-10", "11-14", "15-18"],
+            "icon": "laptop",
+            "order": 5
+        },
+        {
+            "id": "diaspora",
+            "name_sq": "Diaspora - Gjuha Shqipe me Dashuri",
+            "name_en": "Diaspora - Albanian with Love",
+            "description_sq": "Ruaj gjuhën dhe kulturën shqiptare",
+            "description_en": "Preserve Albanian language and culture",
+            "age_groups": ["3-5", "6-10", "11-14", "15-18"],
+            "icon": "heart",
+            "order": 6
+        }
+    ]
+    
+    for subject in subjects_data:
+        await db.subjects.insert_one(subject)
+    
+    # Add sample modules for Math
+    math_modules = [
+        {
+            "id": "numbers",
+            "subject_id": "math",
+            "name_sq": "Numrat",
+            "name_en": "Numbers",
+            "description_sq": "Mëso të numërosh dhe të krahasosh",
+            "description_en": "Learn to count and compare",
+            "themes": [
+                {"id": "counting", "name_sq": "Numërimi", "name_en": "Counting"},
+                {"id": "comparison", "name_sq": "Krahasimi", "name_en": "Comparison"}
+            ],
+            "order": 1
+        },
+        {
+            "id": "operations",
+            "subject_id": "math",
+            "name_sq": "Veprime",
+            "name_en": "Operations",
+            "description_sq": "Mbledhje, zbritje, shumëzim, pjesëtim",
+            "description_en": "Addition, subtraction, multiplication, division",
+            "themes": [
+                {"id": "addition", "name_sq": "Mbledhje", "name_en": "Addition"},
+                {"id": "subtraction", "name_sq": "Zbritje", "name_en": "Subtraction"}
+            ],
+            "order": 2
+        }
+    ]
+    
+    for module in math_modules:
+        await db.modules.insert_one(module)
+    
+    # Add sample quiz
+    sample_quiz = {
+        "id": "quiz_numbers_1",
+        "module_id": "numbers",
+        "theme_id": "counting",
+        "title_sq": "Numërimi 1-10",
+        "title_en": "Counting 1-10",
+        "difficulty": "easy",
+        "questions": [
+            {
+                "question_sq": "Sa është 2 + 3?",
+                "question_en": "What is 2 + 3?",
+                "options": ["4", "5", "6", "7"],
+                "correct_answer": 1,
+                "explanation_sq": "2 + 3 = 5. Kur mbledh 2 dhe 3, merr 5!",
+                "explanation_en": "2 + 3 = 5. When you add 2 and 3, you get 5!"
+            },
+            {
+                "question_sq": "Cili është numri më i madh?",
+                "question_en": "Which is the bigger number?",
+                "options": ["5", "8", "3", "6"],
+                "correct_answer": 1,
+                "explanation_sq": "8 është më i madhi! 8 > 6 > 5 > 3",
+                "explanation_en": "8 is the biggest! 8 > 6 > 5 > 3"
+            },
+            {
+                "question_sq": "Sa është 10 - 4?",
+                "question_en": "What is 10 - 4?",
+                "options": ["5", "6", "7", "8"],
+                "correct_answer": 1,
+                "explanation_sq": "10 - 4 = 6. Shkëlqyer!",
+                "explanation_en": "10 - 4 = 6. Excellent!"
+            }
+        ]
+    }
+    
+    await db.quizzes.insert_one(sample_quiz)
+    
+    # Add badges
+    badges_data = [
+        {
+            "id": "perfect_score",
+            "name_sq": "Rezultat Perfekt",
+            "name_en": "Perfect Score",
+            "description_sq": "Përgjigje të sakta 100%!",
+            "description_en": "100% correct answers!",
+            "icon": "trophy",
+            "criteria": "score_100"
+        },
+        {
+            "id": "high_achiever",
+            "name_sq": "Arritës i Lartë",
+            "name_en": "High Achiever",
+            "description_sq": "Mbi 80% të sakta!",
+            "description_en": "Over 80% correct!",
+            "icon": "star",
+            "criteria": "score_80"
+        },
+        {
+            "id": "first_quiz",
+            "name_sq": "Kuizi i Parë",
+            "name_en": "First Quiz",
+            "description_sq": "Përfundove kuizin e parë!",
+            "description_en": "Completed your first quiz!",
+            "icon": "award",
+            "criteria": "quiz_count_1"
+        }
+    ]
+    
+    for badge in badges_data:
+        await db.badges.insert_one(badge)
+    
+    return {"message": "Data initialized successfully!"}
 
 # Include the router in the main app
 app.include_router(api_router)
