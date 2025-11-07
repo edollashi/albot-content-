@@ -808,6 +808,276 @@ async def generate_class_timetable(class_id: str, grade: int):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to generate timetable: {str(e)}")
 
+# AI Quiz Generation endpoints
+@api_router.post("/generate-ai-quiz")
+async def generate_ai_quiz(
+    subject: str,
+    grade: int,
+    topic: str,
+    difficulty: str = "medium",
+    num_questions: int = 5,
+    language: str = "sq"
+):
+    """
+    Generate a new quiz using AI based on curriculum
+    Atom Learning-style adaptive quiz generation
+    """
+    from quiz_generator_ai import AIQuizGenerator
+    
+    try:
+        generator = AIQuizGenerator(api_key=LLM_API_KEY, model="gpt-4o")
+        
+        quiz = await generator.generate_quiz(
+            subject=subject,
+            grade=grade,
+            topic=topic,
+            difficulty=difficulty,
+            num_questions=num_questions,
+            language=language
+        )
+        
+        # Optionally save to database
+        if quiz.get("ai_generated"):
+            quiz_doc = {
+                "id": quiz["quiz_id"],
+                **quiz
+            }
+            await db.quizzes.insert_one(quiz_doc)
+        
+        return {
+            "success": True,
+            "quiz": quiz,
+            "message": "AI quiz generated successfully!"
+        }
+        
+    except Exception as e:
+        logger.error(f"AI quiz generation failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to generate quiz: {str(e)}")
+
+# Adaptive Learning endpoints
+@api_router.get("/adaptive-recommendations/{user_id}")
+async def get_adaptive_recommendations(user_id: str):
+    """
+    Get personalized learning recommendations based on student performance
+    Atom Learning-style adaptive recommendations
+    """
+    from adaptive_learning import AdaptiveLearningEngine
+    
+    try:
+        # Get student's quiz history
+        quiz_history = await db.progress.find(
+            {"user_id": user_id},
+            {"_id": 0}
+        ).sort("timestamp", -1).to_list(50)
+        
+        # Convert timestamps
+        for quiz in quiz_history:
+            if isinstance(quiz.get('timestamp'), str):
+                quiz['timestamp'] = datetime.fromisoformat(quiz['timestamp'])
+        
+        # Identify weak topics
+        weak_topics = []
+        topic_scores = {}
+        
+        for quiz_record in quiz_history:
+            # Get quiz details to find topic
+            quiz = await db.quizzes.find_one({"id": quiz_record["quiz_id"]}, {"_id": 0})
+            if quiz:
+                topic = quiz.get("module_id", "unknown")
+                score = quiz_record.get("score", 0)
+                total = quiz_record.get("total", 1)
+                percentage = (score / total) * 100 if total > 0 else 0
+                
+                if topic not in topic_scores:
+                    topic_scores[topic] = []
+                topic_scores[topic].append(percentage)
+        
+        # Find weak topics (avg < 70%)
+        for topic, scores in topic_scores.items():
+            avg = sum(scores) / len(scores)
+            if avg < 70:
+                weak_topics.append(topic)
+        
+        # Generate recommendations
+        engine = AdaptiveLearningEngine()
+        recommendations = engine.generate_personalized_recommendations(
+            student_id=user_id,
+            quiz_history=quiz_history,
+            weak_topics=weak_topics
+        )
+        
+        return {
+            "success": True,
+            "user_id": user_id,
+            "recommendations": recommendations,
+            "total_quizzes_analyzed": len(quiz_history)
+        }
+        
+    except Exception as e:
+        logger.error(f"Adaptive recommendations failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to get recommendations: {str(e)}")
+
+@api_router.post("/get-next-adaptive-quiz/{user_id}")
+async def get_next_adaptive_quiz(user_id: str, generate_new: bool = False):
+    """
+    Get the next best quiz for a student based on their performance
+    Can generate new quiz with AI if needed
+    """
+    from quiz_generator_ai import AIQuizGenerator, AdaptiveQuizSelector
+    
+    try:
+        # Get student history
+        quiz_history = await db.progress.find(
+            {"user_id": user_id},
+            {"_id": 0}
+        ).sort("timestamp", -1).to_list(50)
+        
+        # Get available quizzes
+        available_quizzes = await db.quizzes.find({}, {"_id": 0}).to_list(200)
+        
+        # Setup AI generator if needed
+        ai_generator = None
+        if generate_new and LLM_API_KEY:
+            ai_generator = AIQuizGenerator(api_key=LLM_API_KEY, model="gpt-4o")
+        
+        # Get next quiz
+        next_quiz = await AdaptiveQuizSelector.get_next_quiz_for_student(
+            student_history=quiz_history,
+            available_quizzes=available_quizzes,
+            ai_generator=ai_generator
+        )
+        
+        return {
+            "success": True,
+            "quiz": next_quiz,
+            "ai_generated": next_quiz.get("ai_generated", False)
+        }
+        
+    except Exception as e:
+        logger.error(f"Get next adaptive quiz failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to get next quiz: {str(e)}")
+
+# Progress tracking with mastery levels
+@api_router.get("/mastery-progress/{user_id}")
+async def get_mastery_progress(user_id: str):
+    """
+    Get detailed mastery progress by topic
+    Atom Learning-style mastery tracking
+    """
+    from adaptive_learning import ProgressTracker
+    
+    try:
+        # Get all quiz history
+        quiz_history = await db.progress.find(
+            {"user_id": user_id},
+            {"_id": 0}
+        ).to_list(200)
+        
+        # Group by topic
+        topic_scores = {}
+        
+        for quiz_record in quiz_history:
+            quiz = await db.quizzes.find_one({"id": quiz_record["quiz_id"]}, {"_id": 0})
+            if quiz:
+                topic = quiz.get("title_sq", quiz.get("module_id", "Unknown"))
+                score = quiz_record.get("score", 0)
+                total = quiz_record.get("total", 1)
+                percentage = (score / total) * 100 if total > 0 else 0
+                
+                if topic not in topic_scores:
+                    topic_scores[topic] = []
+                topic_scores[topic].append(percentage)
+        
+        # Calculate mastery for each topic
+        mastery_data = {}
+        for topic, scores in topic_scores.items():
+            mastery_data[topic] = ProgressTracker.calculate_mastery_level(scores)
+        
+        # Overall stats
+        all_scores = [score for scores in topic_scores.values() for score in scores]
+        overall_mastery = ProgressTracker.calculate_mastery_level(all_scores) if all_scores else {"level": 0, "status": "Not Started"}
+        
+        return {
+            "success": True,
+            "user_id": user_id,
+            "overall_mastery": overall_mastery,
+            "topics_mastery": mastery_data,
+            "total_topics": len(topic_scores)
+        }
+        
+    except Exception as e:
+        logger.error(f"Mastery progress failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to get mastery progress: {str(e)}")
+
+# Reward system endpoints
+@api_router.get("/rewards/{user_id}")
+async def get_user_rewards(user_id: str):
+    """
+    Get user's coins and available rewards
+    Gamification system like Atom Learning
+    """
+    from adaptive_learning import RewardSystem
+    
+    try:
+        # Get or create user rewards record
+        user_rewards = await db.user_rewards.find_one({"user_id": user_id}, {"_id": 0})
+        
+        if not user_rewards:
+            user_rewards = {
+                "user_id": user_id,
+                "total_coins": 0,
+                "purchased_rewards": [],
+                "streak_days": 0
+            }
+            await db.user_rewards.insert_one(user_rewards)
+        
+        # Get available rewards
+        available_rewards = RewardSystem.get_available_rewards()
+        
+        return {
+            "success": True,
+            "user_id": user_id,
+            "total_coins": user_rewards.get("total_coins", 0),
+            "streak_days": user_rewards.get("streak_days", 0),
+            "purchased_rewards": user_rewards.get("purchased_rewards", []),
+            "available_rewards": available_rewards
+        }
+        
+    except Exception as e:
+        logger.error(f"Get rewards failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to get rewards: {str(e)}")
+
+@api_router.post("/rewards/{user_id}/add-coins")
+async def add_coins_for_action(user_id: str, action: str, score: Optional[int] = None):
+    """
+    Add coins for completing actions
+    """
+    from adaptive_learning import RewardSystem
+    
+    try:
+        coins_earned = RewardSystem.calculate_coins_earned(action, score)
+        
+        # Update user rewards
+        result = await db.user_rewards.update_one(
+            {"user_id": user_id},
+            {
+                "$inc": {"total_coins": coins_earned},
+                "$setOnInsert": {"user_id": user_id, "purchased_rewards": [], "streak_days": 0}
+            },
+            upsert=True
+        )
+        
+        return {
+            "success": True,
+            "user_id": user_id,
+            "action": action,
+            "coins_earned": coins_earned
+        }
+        
+    except Exception as e:
+        logger.error(f"Add coins failed: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to add coins: {str(e)}")
+
 # Include school system routes
 try:
     from routes_school import router as school_router
