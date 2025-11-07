@@ -58,7 +58,7 @@ export default function LandingPage() {
       color: "from-red-600 to-black",
       bgClass: "bg-red-600",
       bgWords: ["Mirëdita", "Familje", "Dashuri", "Shtëpi", "Shqipëri", "Shqiponjë", "Malësi", "Deti", "Liri", "Flamur", "Gjuhë", "Kulturë", "Histori", "Tradita", "Bukuri", "Zemër", "Ëndërr", "Urim", "Gëzuar"],
-      path: "/diaspora/register"
+      path: "/diaspora"
     }
   ];
 
