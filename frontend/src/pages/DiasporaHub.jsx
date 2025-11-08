@@ -85,7 +85,37 @@ export default function DiasporaHub() {
       thumbnail: "⚔️",
       duration: "15 min",
       views: "25.8K",
-      description: "Jeta dhe lufta e Skënderbeut kundër Perandorisë Osmane"
+      description: "Jeta dhe lufta e Skënderbeut kundër Perandorisë Osmane",
+      videoUrl: "https://www.youtube.com/embed/TQ0mzXRvxm8",
+      fullContent: `
+        <h2>Gjergj Kastrioti Skënderbeu (1405-1468)</h2>
+        <p><strong>Heroi Kombëtar i Shqipërisë</strong></p>
+        
+        <h3>🏰 Jeta e Hershme</h3>
+        <p>Gjergj Kastrioti lindi në Krujë rreth vitit 1405. Babai i tij, Gjon Kastrioti, ishte zotërues i principatës së Krujës. Në moshën 9 vjeçare, Skënderbeu u dërgua si peng në Perandorinë Osmane, ku mori arsimim ushtarak dhe u bë një nga komandantët më të dalluar.</p>
+        
+        <h3>⚔️ Kthimi dhe Lufta</h3>
+        <p>Në vitin 1443, Skënderbeu u kthye në Shqipëri dhe organizoi rezistencën kundër Osmanëve. Ai pushtoi kështjellën e Krujës dhe mblodhi princat shqiptarë në Lezhë (1444) për të luftuar së bashku.</p>
+        
+        <h3>🛡️ 25 Vjet Rezistencë</h3>
+        <ul>
+          <li>Udhëhoqi 25 beteja të mëdha - fitoi 24 prej tyre</li>
+          <li>Mbroi Evropën nga pushtimi osman</li>
+          <li>Papa e quajti "Atleti i Krishtit"</li>
+          <li>Mbretërit evropianë e respektonin thellësisht</li>
+        </ul>
+        
+        <h3>🦅 Trashëgimia</h3>
+        <p>Skënderbeu vdiq në 1468 në Lezhë. Pas vdekjes së tij, Kruja ra pas 12 vjet rezistence. Por emri i tij mbeti simbol i lirisë dhe rezistencës për shqiptarët përgjatë shekujve. Flamuri me shqiponjën dykrerëshe që ai përdorte, sot është flamuri kombëtar i Shqipërisë.</p>
+        
+        <h3>📚 Fakte Interesante</h3>
+        <ul>
+          <li>Emri "Skënderbeu" vjen nga turqishtja "İskender Bey" (Zoti Aleksandër)</li>
+          <li>Helma e tij me kokën e dhisë dhe shqiponjën është simbol kombëtar</li>
+          <li>Shakespeare e përmendi në veprën e tij</li>
+          <li>Kështjella e Krujës sot është muze i kushtuar atij</li>
+        </ul>
+      `
     },
     { 
       id: 2, 
