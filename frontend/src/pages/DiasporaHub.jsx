@@ -388,7 +388,41 @@ export default function DiasporaHub() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Button className="w-full" variant={lesson.completed ? "outline" : "default"}>
+                    <Button 
+                      className="w-full" 
+                      variant={lesson.completed ? "outline" : "default"}
+                      onClick={() => {
+                        // Create a demo user for diaspora if not exists
+                        let user = JSON.parse(localStorage.getItem("albot_user") || "{}");
+                        if (!user.id) {
+                          user = {
+                            id: "diaspora-user-" + Date.now(),
+                            name: "Diaspora Student",
+                            age_group: "6-10",
+                            language: "sq"
+                          };
+                          localStorage.setItem("albot_user", JSON.stringify(user));
+                        }
+                        
+                        // Navigate to quiz - map lesson to appropriate quiz module
+                        const moduleMap = {
+                          1: "colors", // Numbers and Colors
+                          2: "colors",
+                          3: "albanian_heroes", // Family (culture related)
+                          4: "albanian_heroes", // Food (culture)
+                          5: "albanian_heroes", // School
+                          6: "albanian_heroes"  // Restaurant
+                        };
+                        
+                        const moduleId = moduleMap[lesson.id] || "colors";
+                        navigate(`/subjects/${user.id}`, { 
+                          state: { 
+                            fromDiaspora: true,
+                            language: selectedLanguage 
+                          } 
+                        });
+                      }}
+                    >
                       {lesson.completed ? "Shiko Përsëri" : "Fillo Mësimin"}
                     </Button>
                   </CardContent>
