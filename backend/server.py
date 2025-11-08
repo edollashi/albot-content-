@@ -440,7 +440,9 @@ async def initialize_all_quizzes():
             "title_sq": quiz_data["title_sq"],
             "title_en": quiz_data["title_en"],
             "difficulty": quiz_data["difficulty"],
-            "questions": quiz_data["questions"]
+            "questions": quiz_data["questions"],
+            "age_group": quiz_data.get("age_group"),  # Copy age_group if exists
+            "grade": quiz_data.get("grade")  # Copy grade if exists
         }
         await db.quizzes.insert_one(quiz_doc)
     
