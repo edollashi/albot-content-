@@ -968,9 +968,14 @@ export default function DiasporaHub() {
                   <CardDescription>Aktivitete për printim</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button className="w-full">
+                  <div className="space-y-2 mb-4">
+                    <p className="text-sm">Aktivitete për mësimin e alfabetit, numrave dhe ngjyrave:</p>
+                    <a href="https://www.youtube.com/results?search_query=flete+pune+shqip+alfabeti" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">✏️ Alfabeti Shqip - Fletë Pune</a>
+                    <a href="https://www.youtube.com/results?search_query=mesimi+ngjyrat+shqip" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">🎨 Ngjyrat dhe Formattë</a>
+                  </div>
+                  <Button className="w-full" onClick={() => window.open('https://www.youtube.com/results?search_query=flete+pune+shqip+femije', '_blank')}>
                     <Download className="w-4 h-4 mr-2" />
-                    Shkarko
+                    Më Shumë Aktivitete
                   </Button>
                 </CardContent>
               </Card>
@@ -978,13 +983,18 @@ export default function DiasporaHub() {
               <Card>
                 <CardHeader>
                   <div className="text-4xl mb-2">🎬</div>
-                  <CardTitle>Video Edukatve</CardTitle>
-                  <CardDescription>Mësime të regjistruara</CardDescription>
+                  <CardTitle>Video Edukative</CardTitle>
+                  <CardDescription>Mësime interaktive video</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button className="w-full">
+                  <div className="space-y-2 mb-4">
+                    <a href="https://www.youtube.com/watch?v=dH3G9bw6Q84" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">📺 Alfabeti i Animuar</a>
+                    <a href="https://www.youtube.com/results?search_query=mesim+shqip+per+femije" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">📺 Mësime të Shqipes</a>
+                    <a href="https://www.youtube.com/results?search_query=histori+per+femije+shqip" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">📺 Historia për Fëmijë</a>
+                  </div>
+                  <Button className="w-full" onClick={() => window.open('https://www.youtube.com/results?search_query=video+edukative+shqip+femije', '_blank')}>
                     <Video className="w-4 h-4 mr-2" />
-                    Shiko
+                    Shiko Më Shumë
                   </Button>
                 </CardContent>
               </Card>
@@ -996,9 +1006,13 @@ export default function DiasporaHub() {
                   <CardDescription>Fjalë me shqiptim</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button className="w-full">
+                  <div className="space-y-2 mb-4">
+                    <a href="https://www.youtube.com/results?search_query=mesimi+gjuha+shqipe+per+femije" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">🗣️ Fjalë të Përditshme</a>
+                    <a href="https://www.youtube.com/results?search_query=shqiptimi+shqip+audio" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">🔊 Shqiptimi i Saktë</a>
+                  </div>
+                  <Button className="w-full" onClick={() => window.open('https://www.youtube.com/results?search_query=fjalor+shqip+audio', '_blank')}>
                     <Music className="w-4 h-4 mr-2" />
-                    Dëgjo
+                    Dëgjo Fjalët
                   </Button>
                 </CardContent>
               </Card>
@@ -1006,13 +1020,14 @@ export default function DiasporaHub() {
               <Card>
                 <CardHeader>
                   <div className="text-4xl mb-2">📱</div>
-                  <CardTitle>App Mobil</CardTitle>
+                  <CardTitle>Platforma ALBOT EDU</CardTitle>
                   <CardDescription>Mëso kudo, kurdoherë</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button className="w-full">
+                  <p className="text-sm mb-4">Përdorni platformën tonë për mësim interaktiv me kuize dhe lojëra!</p>
+                  <Button className="w-full" onClick={() => window.location.href='/'}>
                     <Download className="w-4 h-4 mr-2" />
-                    Shkarko App
+                    Hyr në Platform
                   </Button>
                 </CardContent>
               </Card>
