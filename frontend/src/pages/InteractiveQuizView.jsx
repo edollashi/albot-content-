@@ -1,0 +1,229 @@
+import { useState, useEffect } from "react";
+import { Button } from "../components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
+import { CheckCircle, XCircle, Star, Trophy, Coins } from "lucide-react";
+
+/**
+ * Interactive Quiz Component for Young Children (Ages 3-10)
+ * Features: Visual elements, emoji, animations, rewards
+ */
+export default function InteractiveQuizView({ quiz, onComplete }) {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [score, setScore] = useState(0);
+  const [coins, setCoins] = useState(0);
+  const [confetti, setConfetti] = useState(false);
+
+  const question = quiz?.questions[currentQuestion];
+  const isLastQuestion = currentQuestion === quiz?.questions?.length - 1;
+
+  // Character feedback messages
+  const characterFeedback = {
+    correct: [
+      "🎉 Bravo! Shumë mirë!",
+      "⭐ Perfekt! Vazhdo kështu!",
+      "🌟 Shkëlqyer! Je hero!",
+      "💪 Fantastike! Rreh të gjithë!",
+      "🚀 Uau! Mendje e mprehtë!"
+    ],
+    incorrect: [
+      "🤔 Hmm, provo përsëri!",
+      "💙 Nuk ka gjë! Herën tjetër do ta marrësh!",
+      "🌈 Mësojmë nga gabimet!",
+      "⭐ Mund ta bësh më mirë!",
+      "💪 Provo përsëri, besoj tek ti!"
+    ]
+  };
+
+  const handleAnswer = (answerIndex) => {
+    if (showFeedback) return;
+
+    setSelectedAnswer(answerIndex);
+    setShowFeedback(true);
+
+    const isCorrect = answerIndex === question.correct_answer;
+
+    if (isCorrect) {
+      setScore(score + 1);
+      setCoins(coins + 10);
+      setConfetti(true);
+      
+      // Play success sound (if available)
+      playSound('success');
+      
+      setTimeout(() => setConfetti(false), 2000);
+    } else {
+      playSound('incorrect');
+    }
+
+    // Auto-advance after 2 seconds
+    setTimeout(() => {
+      if (isLastQuestion) {
+        onComplete({ score: score + (isCorrect ? 1 : 0), coins: coins + (isCorrect ? 10 : 0) });
+      } else {
+        setCurrentQuestion(currentQuestion + 1);
+        setSelectedAnswer(null);
+        setShowFeedback(false);
+      }
+    }, 2000);
+  };
+
+  const playSound = (type) => {
+    // Placeholder for sound effects
+    // Can integrate Howler.js later
+    console.log(`Playing sound: ${type}`);
+  };
+
+  const getRandomFeedback = (isCorrect) => {
+    const messages = isCorrect ? characterFeedback.correct : characterFeedback.incorrect;
+    return messages[Math.floor(Math.random() * messages.length)];
+  };
+
+  const getEmojiForSubject = (subject) => {
+    const emojiMap = {
+      'math': '🔢',
+      'albanian': '📖',
+      'science': '🔬',
+      'culture': '🏛️',
+      'technology': '💻'
+    };
+    return emojiMap[subject?.toLowerCase()] || '📚';
+  };
+
+  if (!quiz || !question) {
+    return <div className="text-center p-8">Loading...</div>;
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100 p-4">
+      {confetti && (
+        <div className="fixed inset-0 pointer-events-none flex items-center justify-center z-50">
+          <div className="text-9xl animate-bounce">🎉</div>
+        </div>
+      )}
+
+      {/* Header with progress and rewards */}
+      <div className="max-w-4xl mx-auto mb-6">
+        <div className="flex justify-between items-center bg-white rounded-xl p-4 shadow-lg">
+          <div className="flex items-center gap-4">
+            <div className="text-3xl">{getEmojiForSubject(quiz.module_id)}</div>
+            <div>
+              <div className="font-bold text-gray-800">Pyetja {currentQuestion + 1}/{quiz.questions.length}</div>
+              <div className="text-sm text-gray-500">Rezultati: {score}/{quiz.questions.length}</div>
+            </div>
+          </div>
+          
+          <div className="flex gap-4">
+            <div className="flex items-center gap-2 bg-yellow-100 px-4 py-2 rounded-lg">
+              <Coins className="w-5 h-5 text-yellow-600" />
+              <span className="font-bold text-yellow-600">{coins}</span>
+            </div>
+            <div className="flex items-center gap-2 bg-purple-100 px-4 py-2 rounded-lg">
+              <Trophy className="w-5 h-5 text-purple-600" />
+              <span className="font-bold text-purple-600">{score}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Progress bar */}
+        <div className="mt-3 bg-white rounded-full h-3 overflow-hidden shadow-inner">
+          <div 
+            className="h-full bg-gradient-to-r from-green-400 to-blue-500 transition-all duration-500 flex items-center justify-end pr-1"
+            style={{ width: `${((currentQuestion + 1) / quiz.questions.length) * 100}%` }}
+          >
+            <span className="text-xs">🚀</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Quiz Card */}
+      <Card className="max-w-4xl mx-auto shadow-2xl">
+        <CardHeader className="bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-t-xl">
+          <div className="text-center">
+            <div className="text-6xl mb-2">🤖</div>
+            <CardTitle className="text-2xl">ALBOT</CardTitle>
+            <p className="text-blue-100 mt-2">
+              {showFeedback 
+                ? getRandomFeedback(selectedAnswer === question.correct_answer)
+                : "Lexo pyetjen me kujdes! 👇"
+              }
+            </p>
+          </div>
+        </CardHeader>
+
+        <CardContent className="p-8">
+          {/* Question */}
+          <div className="text-center mb-8">
+            <h3 className="text-2xl font-bold text-gray-800 mb-4">
+              {question.question_sq}
+            </h3>
+          </div>
+
+          {/* Answer Options */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {question.options.map((option, index) => {
+              const isSelected = selectedAnswer === index;
+              const isCorrect = index === question.correct_answer;
+              const showResult = showFeedback && isSelected;
+
+              let buttonClass = "h-auto py-6 text-xl font-semibold transition-all transform hover:scale-105";
+              
+              if (showResult) {
+                buttonClass += isCorrect 
+                  ? " bg-green-500 text-white border-green-600 animate-pulse" 
+                  : " bg-red-500 text-white border-red-600 shake";
+              } else {
+                buttonClass += " bg-white hover:bg-blue-50 border-2 border-gray-300";
+              }
+
+              return (
+                <Button
+                  key={index}
+                  onClick={() => handleAnswer(index)}
+                  disabled={showFeedback}
+                  className={buttonClass}
+                  variant="outline"
+                >
+                  <div className="flex items-center gap-3 w-full justify-center">
+                    <span className="text-4xl">
+                      {showResult ? (isCorrect ? "✅" : "❌") : getOptionEmoji(index)}
+                    </span>
+                    <span>{option}</span>
+                  </div>
+                </Button>
+              );
+            })}
+          </div>
+
+          {/* Explanation (shown after answer) */}
+          {showFeedback && (
+            <div className={`mt-6 p-4 rounded-lg ${
+              selectedAnswer === question.correct_answer 
+                ? "bg-green-50 border-2 border-green-300" 
+                : "bg-blue-50 border-2 border-blue-300"
+            }`}>
+              <div className="flex items-start gap-3">
+                <div className="text-2xl">
+                  {selectedAnswer === question.correct_answer ? "✨" : "💡"}
+                </div>
+                <div>
+                  <p className="font-semibold text-gray-800 mb-1">
+                    {selectedAnswer === question.correct_answer ? "Shpjegimi:" : "Përgjigja e saktë:"}
+                  </p>
+                  <p className="text-gray-700">{question.explanation_sq}</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+// Helper function to get emoji for each option
+function getOptionEmoji(index) {
+  const emojis = ["🅰️", "🅱️", "©️", "🅳"];
+  return emojis[index] || `${index + 1}️⃣`;
+}
