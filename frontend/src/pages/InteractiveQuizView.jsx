@@ -297,22 +297,46 @@ export default function InteractiveQuizView() {
             })}
           </div>
 
-          {/* Explanation (shown after answer) */}
+          {/* Explanation (shown after answer) - Më i madh dhe më i qartë */}
           {showFeedback && (
-            <div className={`mt-6 p-4 rounded-lg ${
+            <div className={`mt-6 p-6 rounded-2xl shadow-lg ${
               selectedAnswer === question.correct_answer 
-                ? "bg-green-50 border-2 border-green-300" 
-                : "bg-blue-50 border-2 border-blue-300"
+                ? "bg-gradient-to-br from-green-50 to-green-100 border-4 border-green-400" 
+                : "bg-gradient-to-br from-blue-50 to-blue-100 border-4 border-blue-400"
             }`}>
-              <div className="flex items-start gap-3">
-                <div className="text-2xl">
-                  {selectedAnswer === question.correct_answer ? "✨" : "💡"}
+              <div className="space-y-4">
+                {/* Icon i madh */}
+                <div className="text-center">
+                  <div className="text-8xl mb-3 animate-pulse">
+                    {selectedAnswer === question.correct_answer ? "🌟" : "🤔"}
+                  </div>
                 </div>
-                <div>
-                  <p className="font-semibold text-gray-800 mb-1">
-                    {selectedAnswer === question.correct_answer ? "Shpjegimi:" : "Përgjigja e saktë:"}
+                
+                {/* Titulli */}
+                <div className="text-center">
+                  <h4 className="text-3xl font-bold mb-2" style={{fontFamily: 'Fredoka'}}>
+                    {selectedAnswer === question.correct_answer ? "SAKTË! 🎉" : "Mëso nga kjo! 💪"}
+                  </h4>
+                </div>
+
+                {/* Shpjegimi me shkrim të madh */}
+                <div className="bg-white rounded-xl p-6 shadow-inner">
+                  <p className="text-xl leading-relaxed text-gray-800" style={{fontFamily: 'Fredoka'}}>
+                    {question.explanation_sq}
                   </p>
-                  <p className="text-gray-700">{question.explanation_sq}</p>
+                </div>
+
+                {/* Butoni "Vazhdo" për kontroll manual */}
+                <div className="text-center pt-4">
+                  <div className="text-sm text-gray-600 mb-2">
+                    Lexo me kujdes! ⏱️ Vazhdon automatikisht pas 4 sekondash
+                  </div>
+                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-gradient-to-r from-blue-500 to-purple-500 animate-progress"
+                      style={{animation: 'progress 4s linear'}}
+                    ></div>
+                  </div>
                 </div>
               </div>
             </div>
