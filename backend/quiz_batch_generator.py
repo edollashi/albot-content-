@@ -220,7 +220,7 @@ async def generate_and_save_quizzes():
                     # Generate quiz with AI
                     quiz_data = await generator.generate_quiz(
                         subject=subject,
-                        grade=representative_grade if isinstance(representative_grade, int) else 0,
+                        grade=representative_grade,
                         topic=topic,
                         difficulty=difficulty,
                         num_questions=num_questions,
@@ -229,10 +229,7 @@ async def generate_and_save_quizzes():
                     
                     # Add age_group and grade fields
                     quiz_data["age_group"] = age_group
-                    if isinstance(representative_grade, int):
-                        quiz_data["grade"] = representative_grade
-                    else:
-                        quiz_data["grade"] = "preschool"
+                    quiz_data["grade"] = representative_grade
                     
                     # Save to database
                     quiz_doc = {
