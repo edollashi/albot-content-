@@ -935,6 +935,102 @@ export default function DiasporaHub() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Content Modal */}
+      {showModal && selectedContent && (
+        <div 
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
+          onClick={() => setShowModal(false)}
+        >
+          <div 
+            className="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="sticky top-0 bg-gradient-to-r from-red-600 to-black text-white p-6 rounded-t-2xl flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <span className="text-6xl">{selectedContent.thumbnail}</span>
+                <div>
+                  <h2 className="text-2xl font-bold mb-1">{selectedContent.title}</h2>
+                  <p className="text-white/80">{selectedContent.description}</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowModal(false)}
+                className="text-white hover:bg-white/10 rounded-full p-2 transition"
+              >
+                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-8">
+              {/* Video Player */}
+              {selectedContent.type === 'video' && selectedContent.videoUrl && (
+                <div className="mb-8">
+                  <div className="aspect-video bg-gray-900 rounded-xl overflow-hidden">
+                    <iframe
+                      width="100%"
+                      height="100%"
+                      src={selectedContent.videoUrl}
+                      title={selectedContent.title}
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                    ></iframe>
+                  </div>
+                </div>
+              )}
+
+              {/* Full Content */}
+              {selectedContent.fullContent && (
+                <div 
+                  className="prose prose-lg max-w-none"
+                  dangerouslySetInnerHTML={{ __html: selectedContent.fullContent }}
+                  style={{
+                    fontSize: '16px',
+                    lineHeight: '1.8'
+                  }}
+                />
+              )}
+
+              {/* Placeholder for content without fullContent */}
+              {!selectedContent.fullContent && !selectedContent.videoUrl && (
+                <div className="text-center py-12">
+                  <div className="text-6xl mb-4">📚</div>
+                  <h3 className="text-2xl font-bold mb-4">Përmbajtja po vjen së shpejti!</h3>
+                  <p className="text-gray-600 mb-6">
+                    Po punojmë për të shtuar video, audio dhe artikuj të detajuar për këtë temë.
+                  </p>
+                  <Button onClick={() => setShowModal(false)}>
+                    Mbyll
+                  </Button>
+                </div>
+              )}
+
+              {/* Actions */}
+              <div className="flex items-center justify-between mt-8 pt-6 border-t">
+                <div className="flex gap-3">
+                  <Button variant="outline" className="flex items-center gap-2">
+                    <Share2 className="w-4 h-4" />
+                    Shpërndaje
+                  </Button>
+                  <Button variant="outline" className="flex items-center gap-2">
+                    <Download className="w-4 h-4" />
+                    Ruaje
+                  </Button>
+                </div>
+                <Button onClick={() => setShowModal(false)}>
+                  Mbyll
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
