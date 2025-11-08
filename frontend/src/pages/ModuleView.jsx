@@ -27,9 +27,15 @@ export default function ModuleView() {
 
   const loadData = async () => {
     try {
+      const userData = JSON.parse(localStorage.getItem("albot_user"));
       const [moduleRes, quizzesRes] = await Promise.all([
         axios.get(`${API}/modules/${moduleId}`),
-        axios.get(`${API}/quizzes`, { params: { module_id: moduleId } })
+        axios.get(`${API}/quizzes`, { 
+          params: { 
+            module_id: moduleId,
+            age_group: userData.age_group  // Pass age_group to filter quizzes
+          } 
+        })
       ]);
       
       setModule(moduleRes.data);
