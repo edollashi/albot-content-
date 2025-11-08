@@ -125,7 +125,7 @@ export default function DiasporaHub() {
       duration: "12 min",
       views: "18.5K",
       description: "Historia e Nënë Terezës nga Shkupi në botë",
-      videoUrl: "https://www.youtube.com/embed/Xfir5rYlL7k",  // Nënë Tereza documentary
+      videoUrl: "https://www.youtube.com/embed/a8d5WMn1Lkg",  // Nënë Tereza: Historia (13 min)
       fullContent: `
         <h2>Nënë Tereza (1910-1997)</h2>
         <p><strong>Shenjta e Kalkutës - Shqiptarja që Ndryshoi Botën</strong></p>
