@@ -404,23 +404,15 @@ export default function DiasporaHub() {
                           localStorage.setItem("albot_user", JSON.stringify(user));
                         }
                         
-                        // Navigate to quiz - map lesson to appropriate quiz module
-                        const moduleMap = {
-                          1: "colors", // Numbers and Colors
-                          2: "colors",
-                          3: "albanian_heroes", // Family (culture related)
-                          4: "albanian_heroes", // Food (culture)
-                          5: "albanian_heroes", // School
-                          6: "albanian_heroes"  // Restaurant
-                        };
-                        
-                        const moduleId = moduleMap[lesson.id] || "colors";
-                        navigate(`/subjects/${user.id}`, { 
-                          state: { 
-                            fromDiaspora: true,
-                            language: selectedLanguage 
-                          } 
-                        });
+                        // Navigate directly to modules for the appropriate quiz
+                        // For diaspora, use cultural/language quizzes
+                        if (lesson.id === 1 || lesson.id === 2) {
+                          // Numbers & Colors - use preschool or basic quizzes
+                          navigate(`/module/colors/${user.id}`);
+                        } else {
+                          // Culture, food, school - use culture quizzes
+                          navigate(`/module/albanian_heroes/${user.id}`);
+                        }
                       }}
                     >
                       {lesson.completed ? "Shiko Përsëri" : "Fillo Mësimin"}
