@@ -36,6 +36,46 @@ export default function DiasporaHub() {
     { code: "sv", name: "Suedisht", flag: "🇸🇪", country: "Suedi" },
   ];
 
+  // Handle greeting submission
+  const handleGreetingSubmit = () => {
+    if (!greetingForm.name || !greetingForm.location || !greetingForm.message) {
+      alert("Ju lutem plotësoni të gjitha fushat!");
+      return;
+    }
+    
+    if (!greetingForm.flag) {
+      alert("Ju lutem zgjidhni flamurin e vendit!");
+      return;
+    }
+
+    setSubmittingGreeting(true);
+    
+    // Add greeting to local state (simulates posting)
+    const newGreeting = {
+      id: Date.now(),
+      name: greetingForm.name,
+      location: greetingForm.location,
+      flag: greetingForm.flag,
+      message: greetingForm.message,
+      date: "Tani"
+    };
+    
+    setGreetings([newGreeting, ...greetings]);
+    
+    // Reset form
+    setGreetingForm({
+      name: "",
+      location: "",
+      flag: "",
+      message: ""
+    });
+    
+    setSubmittingGreeting(false);
+    
+    // Show success message
+    alert("✅ Përshëndetja juaj u postua me sukses! Faleminderit! 🎉");
+  };
+
   const languageLessons = {
     de: [
       { id: 1, title: "Shqip ↔ Gjermanisht: Begrüßungen (Përshëndetje)", level: "Fillestare", icon: "👋", duration: "15 min", from: "Deutsch" },
