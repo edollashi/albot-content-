@@ -194,6 +194,18 @@ export default function InteractiveQuizView() {
 
       {/* Header with progress and rewards */}
       <div className="max-w-4xl mx-auto mb-6">
+        {/* Back Button */}
+        <div className="mb-4">
+          <Button
+            variant="ghost"
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-2 hover:bg-white/50"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span className="font-semibold">Kthehu Mbrapa</span>
+          </Button>
+        </div>
+
         <div className="flex justify-between items-center bg-white rounded-xl p-4 shadow-lg">
           <div className="flex items-center gap-4">
             <div className="text-3xl">{getEmojiForSubject(quiz.module_id)}</div>
