@@ -86,7 +86,7 @@ export default function DiasporaHub() {
       duration: "15 min",
       views: "25.8K",
       description: "Jeta dhe lufta e Skënderbeut kundër Perandorisë Osmane",
-      videoUrl: "https://www.youtube.com/embed/k3Qelvsi_5E",  // Ottoman Wars: Skanderbeg (15 min)
+      videoUrl: "https://www.youtube.com/embed/f5D43xX3Xlo",  // Dokumentar shqip për Skënderbeun
       fullContent: `
         <h2>Gjergj Kastrioti Skënderbeu (1405-1468)</h2>
         <p><strong>Heroi Kombëtar i Shqipërisë</strong></p>
