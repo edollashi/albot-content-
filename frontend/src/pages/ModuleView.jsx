@@ -59,7 +59,12 @@ export default function ModuleView() {
   };
 
   const handleQuizStart = (quizId) => {
-    navigate(`/quiz/${quizId}`);
+    // Use Interactive Quiz for young children (age 3-10)
+    if (user.age_group === "3-5" || user.age_group === "6-10") {
+      navigate(`/interactive-quiz/${quizId}`);
+    } else {
+      navigate(`/quiz/${quizId}`);
+    }
   };
 
   if (!user || loading) return (
