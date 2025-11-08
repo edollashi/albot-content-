@@ -930,9 +930,14 @@ export default function DiasporaHub() {
                   <CardDescription>E-books dhe përralla në shqip</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button className="w-full">
+                  <div className="space-y-2 mb-4">
+                    <a href="https://www.youtube.com/watch?v=dH3G9bw6Q84" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">📖 Përralla Shqiptare për Fëmijë</a>
+                    <a href="https://www.youtube.com/watch?v=vhPjQDZO46Y" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">📖 Tregime Audio për Fëmijë</a>
+                    <a href="https://teksteshqip.com" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">📚 Tekste Shqip - Letërsi</a>
+                  </div>
+                  <Button className="w-full" onClick={() => window.open('https://www.youtube.com/results?search_query=perralla+shqip+per+femije', '_blank')}>
                     <Download className="w-4 h-4 mr-2" />
-                    Shkarko (PDF)
+                    Më Shumë Përralla
                   </Button>
                 </CardContent>
               </Card>
@@ -944,7 +949,12 @@ export default function DiasporaHub() {
                   <CardDescription>Playlist me këngë shqip</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button className="w-full">
+                  <div className="space-y-2 mb-4">
+                    <a href="https://www.youtube.com/watch?v=ycmkF7WYCBU" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">🎵 Këngë Popullore Shqiptare</a>
+                    <a href="https://www.youtube.com/results?search_query=kenge+per+femije+shqip" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">🎵 Këngë Edukative</a>
+                    <a href="https://www.youtube.com/results?search_query=valle+popullore+shqiptare" target="_blank" rel="noopener noreferrer" className="block text-sm text-blue-600 hover:underline">💃 Valle Tradicionale</a>
+                  </div>
+                  <Button className="w-full" onClick={() => window.open('https://www.youtube.com/results?search_query=kenge+per+femije+shqip', '_blank')}>
                     <Play className="w-4 h-4 mr-2" />
                     Dëgjo Tani
                   </Button>
