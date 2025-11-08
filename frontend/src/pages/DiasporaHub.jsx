@@ -219,7 +219,7 @@ export default function DiasporaHub() {
       videoUrl: "https://www.youtube.com/embed/BwMhggSIenU"
     },
     { 
-      id: 10, 
+      id: 9, 
       title: "Veshjet Tradicionale Shqiptare", 
       type: "video", 
       thumbnail: "👗",
@@ -229,7 +229,7 @@ export default function DiasporaHub() {
       videoUrl: "https://www.youtube.com/embed/EzUNBF0F3ug"
     },
     { 
-      id: 11, 
+      id: 10, 
       title: "Festivali i Këngës - Historia", 
       type: "video", 
       thumbnail: "🎤",
