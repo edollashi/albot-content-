@@ -200,16 +200,6 @@ export default function DiasporaHub() {
     },
     { 
       id: 7, 
-      title: "Muzika Tradicionale Shqiptare", 
-      type: "video", 
-      thumbnail: "🎵",
-      duration: "10 min",
-      views: "16.5K",
-      description: "Këngë dhe valle popullore nga e gjithë Shqipëria",
-      videoUrl: "https://www.youtube.com/embed/ycmkF7WYCBU"
-    },
-    { 
-      id: 8, 
       title: "Gatimi: Si të Bësh Byrek", 
       type: "video", 
       thumbnail: "🥧",
@@ -219,7 +209,7 @@ export default function DiasporaHub() {
       videoUrl: "https://www.youtube.com/embed/XyA_dIqc3xw"
     },
     { 
-      id: 9, 
+      id: 8, 
       title: "Kala e Krujës - Kështjella e Skënderbeut", 
       type: "video", 
       thumbnail: "🏰",
