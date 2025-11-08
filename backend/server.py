@@ -233,21 +233,34 @@ async def get_quizzes(
     if theme_id:
         query["theme_id"] = theme_id
     
-    # Filter by age_group
+    # Try filtering by age_group, but if no results, return all for module
     if age_group:
+        age_query = dict(query)  # Copy base query
+        
         # Map age groups to appropriate difficulty/grade
         if age_group == "3-5":
-            query["age_group"] = "3-5"
+            age_query["age_group"] = "3-5"
         elif age_group == "6-10":
-            query["$or"] = [
+            age_query["$or"] = [
                 {"age_group": "6-10"},
                 {"grade": {"$in": [4, 5, 6]}}  # Grades 4-6 appropriate for ages 6-10
             ]
         elif age_group == "11-14":
-            query["grade"] = {"$in": [7, 8, 9]}
+            age_query["grade"] = {"$in": [7, 8, 9]}
         elif age_group == "15-18":
-            query["grade"] = {"$gte": 10}
+            age_query["grade"] = {"$gte": 10}
+        
+        # Try age-filtered query first
+        quizzes = await db.quizzes.find(age_query, {"_id": 0}).to_list(100)
+        
+        # If no results with age filter, fallback to showing all for module
+        if not quizzes and (module_id or theme_id):
+            logger.info(f"No quizzes found for age_group {age_group}, showing all for module")
+            quizzes = await db.quizzes.find(query, {"_id": 0}).to_list(100)
+        
+        return quizzes
     
+    # No age group filtering
     quizzes = await db.quizzes.find(query, {"_id": 0}).to_list(100)
     return quizzes
 
