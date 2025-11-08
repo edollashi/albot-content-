@@ -14,6 +14,8 @@ export default function DiasporaHub() {
 
   // Language Bridge Lessons - Multi-language support
   const [selectedLanguage, setSelectedLanguage] = useState("de"); // German by default
+  const [selectedContent, setSelectedContent] = useState(null);
+  const [showModal, setShowModal] = useState(false);
   
   const availableLanguages = [
     { code: "de", name: "Gjermanisht", flag: "🇩🇪", country: "Gjermani/Zvicër" },
