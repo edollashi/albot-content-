@@ -13,13 +13,17 @@ export default function ModuleView() {
   const [module, setModule] = useState(null);
   const [quizzes, setQuizzes] = useState([]);
   const [loading, setLoading] = useState(true);
+  
+  // Get userId from URL params if present
+  const searchParams = new URLSearchParams(window.location.search);
+  const userIdParam = searchParams.get('userId');
 
   useEffect(() => {
     let userData = localStorage.getItem("albot_user");
     if (!userData) {
       // Create a temporary user if none exists
       const tempUser = {
-        id: userId || "temp-user-" + Date.now(),
+        id: userIdParam || "temp-user-" + Date.now(),
         name: "Guest Student",
         age_group: null, // No age filtering
         language: "sq"
