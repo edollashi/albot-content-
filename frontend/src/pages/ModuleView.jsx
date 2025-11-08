@@ -15,10 +15,17 @@ export default function ModuleView() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const userData = localStorage.getItem("albot_user");
+    let userData = localStorage.getItem("albot_user");
     if (!userData) {
-      navigate("/");
-      return;
+      // Create a temporary user if none exists
+      const tempUser = {
+        id: userId || "temp-user-" + Date.now(),
+        name: "Guest Student",
+        age_group: null, // No age filtering
+        language: "sq"
+      };
+      localStorage.setItem("albot_user", JSON.stringify(tempUser));
+      userData = JSON.stringify(tempUser);
     }
     
     setUser(JSON.parse(userData));
