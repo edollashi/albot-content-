@@ -201,8 +201,34 @@ class WeeklySchedule(BaseModel):
     subject_hours: Dict[str, int]  # {"math": 5, "science": 3, ...}
     total_hours_per_week: int
 
-# Official curriculum hours per subject
+# Official curriculum hours per subject (MASR Standard)
 CURRICULUM_HOURS = {
+    1: {
+        "albanian": 7,
+        "math": 5,
+        "science": 2,
+        "art": 2,
+        "music": 1,
+        "physical_education": 2
+    },
+    2: {
+        "albanian": 7,
+        "math": 5,
+        "science": 2,
+        "english": 2,
+        "art": 2,
+        "music": 1,
+        "physical_education": 2
+    },
+    3: {
+        "albanian": 6,
+        "math": 5,
+        "science": 2,
+        "english": 2,
+        "art": 2,
+        "music": 1,
+        "physical_education": 2
+    },
     4: {
         "math": 5,
         "albanian": 5,
@@ -237,5 +263,73 @@ CURRICULUM_HOURS = {
         "art": 1,
         "physical_education": 2,
         "music": 1
+    },
+    7: {
+        "math": 5,
+        "albanian": 4,
+        "biology": 2,
+        "physics": 2,
+        "chemistry": 2,
+        "history": 2,
+        "geography": 2,
+        "english": 3,
+        "art": 1,
+        "physical_education": 2,
+        "music": 1
+    },
+    8: {
+        "math": 5,
+        "albanian": 4,
+        "biology": 2,
+        "physics": 2,
+        "chemistry": 2,
+        "history": 2,
+        "geography": 2,
+        "english": 3,
+        "physical_education": 2
+    },
+    9: {
+        "math": 5,
+        "albanian": 4,
+        "biology": 2,
+        "physics": 3,
+        "chemistry": 2,
+        "history": 2,
+        "geography": 2,
+        "english": 3,
+        "physical_education": 2
+    },
+    10: {
+        "math": 5,
+        "albanian": 4,
+        "biology": 2,
+        "physics": 3,
+        "chemistry": 3,
+        "history": 2,
+        "english": 3,
+        "physical_education": 2,
+        "philosophy": 1
+    },
+    11: {
+        "math": 5,
+        "albanian": 4,
+        "biology": 2,
+        "physics": 3,
+        "chemistry": 3,
+        "history": 2,
+        "english": 3,
+        "physical_education": 2,
+        "philosophy": 1
+    },
+    12: {
+        "math": 5,
+        "albanian": 4,
+        "biology": 2,
+        "physics": 3,
+        "chemistry": 3,
+        "history": 2,
+        "english": 3,
+        "physical_education": 2,
+        "philosophy": 1
     }
 }
