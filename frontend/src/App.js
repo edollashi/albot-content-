@@ -8,6 +8,7 @@ import StudentRegister from "./pages/StudentRegister";
 import SubjectSelection from "./pages/SubjectSelection";
 import ModuleView from "./pages/ModuleView";
 import QuizView from "./pages/QuizView";
+import InteractiveQuizView from "./pages/InteractiveQuizView";
 import Dashboard from "./pages/Dashboard";
 import TeacherDashboard from "./pages/TeacherDashboard";
 import CurriculumView from "./pages/CurriculumView";
