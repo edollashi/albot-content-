@@ -338,12 +338,49 @@ export default function LandingPage() {
               }
             </p>
             
-            {/* Screenshot Carousel */}
+            {/* Video/Screenshot Section */}
             <div className="relative">
-              <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-8 md:p-12 text-white text-center shadow-2xl">
-                <div className="text-9xl mb-4">📱</div>
-                <h4 className="text-2xl font-bold mb-2">{screenshots[currentScreenshot][`title_${language}`]}</h4>
-                <p className="text-blue-100">{screenshots[currentScreenshot][`desc_${language}`]}</p>
+              {/* Actual Video Embed or Screenshot Carousel */}
+              <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl overflow-hidden shadow-2xl">
+                {/* Video Placeholder - Can be replaced with actual demo video */}
+                <div className="aspect-video bg-gradient-to-br from-blue-600 to-purple-700 flex flex-col items-center justify-center text-white p-8">
+                  <div className="text-8xl mb-6">🎬</div>
+                  <h4 className="text-3xl font-bold mb-3">
+                    {language === "sq" ? "Demo Video së Shpejti!" : "Demo Video Coming Soon!"}
+                  </h4>
+                  <p className="text-blue-100 text-lg mb-6">
+                    {language === "sq" 
+                      ? "Ndërkohë, eksploroni veçoritë e platformës duke klikuar butonin më poshtë"
+                      : "Meanwhile, explore the platform features by clicking the button below"
+                    }
+                  </p>
+                  <Button 
+                    size="lg" 
+                    className="bg-white text-blue-600 hover:bg-blue-50"
+                    onClick={() => navigate('/student/register')}
+                  >
+                    <Play className="w-5 h-5 mr-2" />
+                    {language === "sq" ? "Fillo Tani" : "Start Now"}
+                  </Button>
+                </div>
+              </div>
+              
+              {/* Screenshot Carousel Below */}
+              <div className="mt-8">
+                <h5 className="text-xl font-semibold text-center mb-4 text-gray-700">
+                  {language === "sq" ? "Shijoni disa nga veçoritë" : "Check out some features"}
+                </h5>
+                <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200">
+                  <div className="text-6xl mb-3 text-center">
+                    {currentScreenshot === 0 ? "📚" : currentScreenshot === 1 ? "🎯" : "📊"}
+                  </div>
+                  <h6 className="text-lg font-bold text-center mb-2 text-gray-900">
+                    {screenshots[currentScreenshot][`title_${language}`]}
+                  </h6>
+                  <p className="text-center text-gray-600">
+                    {screenshots[currentScreenshot][`desc_${language}`]}
+                  </p>
+                </div>
               </div>
               
               {/* Navigation */}
