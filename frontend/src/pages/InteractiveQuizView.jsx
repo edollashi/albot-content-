@@ -1,19 +1,42 @@
 import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { API } from "../App";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-import { CheckCircle, XCircle, Star, Trophy, Coins } from "lucide-react";
+import { CheckCircle, XCircle, Star, Trophy, Coins, ArrowLeft, Home } from "lucide-react";
 
 /**
  * Interactive Quiz Component for Young Children (Ages 3-10)
  * Features: Visual elements, emoji, animations, rewards
  */
-export default function InteractiveQuizView({ quiz, onComplete }) {
+export default function InteractiveQuizView() {
+  const { quizId } = useParams();
+  const navigate = useNavigate();
+  const [quiz, setQuiz] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [score, setScore] = useState(0);
   const [coins, setCoins] = useState(0);
   const [confetti, setConfetti] = useState(false);
+  const [quizCompleted, setQuizCompleted] = useState(false);
+
+  useEffect(() => {
+    loadQuiz();
+  }, [quizId]);
+
+  const loadQuiz = async () => {
+    try {
+      const response = await axios.get(`${API}/quizzes/${quizId}`);
+      setQuiz(response.data);
+      setLoading(false);
+    } catch (error) {
+      console.error("Error loading quiz:", error);
+      setLoading(false);
+    }
+  };
 
   const question = quiz?.questions[currentQuestion];
   const isLastQuestion = currentQuestion === quiz?.questions?.length - 1;
