@@ -38,6 +38,7 @@ function App() {
           <Route path="/subjects" element={<SubjectSelection />} />
           <Route path="/module/:moduleId" element={<ModuleView />} />
           <Route path="/quiz/:quizId" element={<QuizView />} />
+          <Route path="/interactive-quiz/:quizId" element={<InteractiveQuizView />} />
           <Route path="/dashboard/:userId" element={<Dashboard />} />
           
           {/* Teacher Routes */}
