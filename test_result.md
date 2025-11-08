@@ -103,13 +103,20 @@
 #====================================================================================================
 
 user_problem_statement: |
-  Implement advanced features for ALBOT EDU platform:
-  1. AI-powered quiz generation system using GPT-4o with Emergent LLM key
-  2. Adaptive learning features inspired by Atom Learning
-  3. Multi-language support for DiasporaHub (already implemented - German, Italian, French, Greek, Swedish)
-  4. Continuous quiz generation based on student performance
-  5. Mastery tracking and personalized recommendations
-  6. Gamification with coins and rewards system
+  COMPREHENSIVE QUIZ AUDIT AND SYSTEMATIC GENERATION for ALBOT EDU platform:
+  1. Generate complete set of age-appropriate quizzes for ALL age groups (3-5, 6-10, 11-14, 15-18)
+  2. Use AI generation (GPT-4o) to create missing quizzes systematically
+  3. Ensure proper age_group and grade fields are set on all quizzes
+  4. Fix quiz filtering logic to show only age-appropriate content
+  5. Create 10-15 quizzes per subject per age group
+  6. Verify DiasporaHub has complete quiz content
+  
+  Previous features (already implemented):
+  - AI-powered quiz generation system using GPT-4o with Emergent LLM key
+  - Adaptive learning features inspired by Atom Learning
+  - Multi-language support for DiasporaHub
+  - Mastery tracking and personalized recommendations
+  - Gamification with coins and rewards system
 
 backend:
   - task: "AI Quiz Generation API endpoint"
