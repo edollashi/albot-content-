@@ -414,12 +414,20 @@ export default function DiasporaHub() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {culturalContent.map(content => (
-                  <Card key={content.id} className="hover:shadow-lg transition cursor-pointer">
+                  <Card 
+                    key={content.id} 
+                    className="hover:shadow-lg transition cursor-pointer"
+                    onClick={() => {
+                      setSelectedContent(content);
+                      setShowModal(true);
+                    }}
+                  >
                     <CardContent className="pt-6">
                       <div className="flex gap-4">
                         <div className="text-6xl">{content.thumbnail}</div>
                         <div className="flex-1">
                           <h3 className="font-bold text-lg mb-2">{content.title}</h3>
+                          <p className="text-sm text-gray-600 mb-2">{content.description}</p>
                           <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
                             <span className="flex items-center gap-1">
                               {content.type === 'video' ? <Video className="w-3 h-3" /> : 
