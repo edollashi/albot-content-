@@ -192,7 +192,7 @@ async def generate_and_save_quizzes():
     
     # Map age groups to grades for better curriculum alignment
     age_to_grade_map = {
-        "3-5": "preschool",
+        "3-5": 0,  # Preschool represented as 0
         "6-10": 4,  # Representative grade
         "11-14": 8,  # Representative grade
         "15-18": 11  # Representative grade
