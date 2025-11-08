@@ -31,9 +31,11 @@ from quizzes_culture_tech_diaspora import (
     TECH_QUIZZES,
     DIASPORA_QUIZZES
 )
+from quizzes_preschool import PRESCHOOL_QUIZZES
 
 # Combine all quizzes
 ALL_QUIZZES = (
+    PRESCHOOL_QUIZZES +
     MATH_GRADE4_UNIT1_QUIZZES +
     MATH_GRADE4_UNIT1_ADDITIONAL +
     MATH_GRADE4_UNIT2_QUIZZES +
