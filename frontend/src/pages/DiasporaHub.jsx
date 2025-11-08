@@ -165,37 +165,61 @@ export default function DiasporaHub() {
       thumbnail: "🇦🇱",
       duration: "10 min",
       views: "14.2K",
-      description: "28 Nëntor 1912 - Shpallja e Pavarësisë"
+      description: "28 Nëntor 1912 - Shpallja e Pavarësisë",
+      videoUrl: "https://www.youtube.com/embed/sUDbXSTj8qI"
     },
     { 
       id: 4, 
       title: "Naim Frashëri - Poeti Kombëtar", 
-      type: "article", 
+      type: "video", 
       thumbnail: "📖",
-      duration: "8 min lexim",
+      duration: "8 min",
       views: "12.7K",
-      description: "Veprat dhe poezitë e Naim Frashërit"
+      description: "Veprat dhe poezitë e Naim Frashërit",
+      videoUrl: "https://www.youtube.com/embed/9aJtx477CWc"
     },
     { 
       id: 5, 
-      title: "Muzika Tradicionale Shqiptare", 
-      type: "audio", 
-      thumbnail: "🎵",
-      duration: "8 min",
-      views: "16.5K",
-      description: "Këngë dhe valle popullore nga e gjithë Shqipëria"
+      title: "Fan Noli - Nje Figure e Madhe", 
+      type: "video", 
+      thumbnail: "🎓",
+      duration: "12 min",
+      views: "9.8K",
+      description: "Politikani, shkrimtari dhe Kryeministri i parë demokrat",
+      videoUrl: "https://www.youtube.com/embed/UdOsNXTa2dg"
     },
     { 
       id: 6, 
+      title: "Pjeter Bogdani - Nena Shqipe", 
+      type: "video", 
+      thumbnail: "✍️",
+      duration: "8 min",
+      views: "7.2K",
+      description: "Shkrimtari dhe teologu i shquar",
+      videoUrl: "https://www.youtube.com/embed/GVwkEd2p9No"
+    },
+    { 
+      id: 7, 
+      title: "Muzika Tradicionale Shqiptare", 
+      type: "video", 
+      thumbnail: "🎵",
+      duration: "10 min",
+      views: "16.5K",
+      description: "Këngë dhe valle popullore nga e gjithë Shqipëria",
+      videoUrl: "https://www.youtube.com/embed/ycmkF7WYCBU"
+    },
+    { 
+      id: 8, 
       title: "Gatimi: Si të Bësh Byrek", 
       type: "video", 
       thumbnail: "🥧",
       duration: "15 min",
       views: "28.1K",
-      description: "Receta tradicionale shqiptare për byrek me spinaq"
+      description: "Receta tradicionale shqiptare për byrek me spinaq",
+      videoUrl: "https://www.youtube.com/embed/XyA_dIqc3xw"
     },
     { 
-      id: 7, 
+      id: 9, 
       title: "Kala e Krujës - Kështjella e Skënderbeut", 
       type: "video", 
       thumbnail: "🏰",
