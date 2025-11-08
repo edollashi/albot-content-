@@ -256,9 +256,9 @@ export default function LandingPage() {
               size="lg"
               variant="outline"
               className="h-14 px-8 text-lg border-2"
-              onClick={() => document.getElementById('video-section').scrollIntoView({behavior: 'smooth'})}
+              onClick={() => navigate('/student/register')}
             >
-              {language === "sq" ? "Shiko Video" : "Watch Video"}
+              {language === "sq" ? "Fillo Tani" : "Start Now"}
             </Button>
           </div>
 
