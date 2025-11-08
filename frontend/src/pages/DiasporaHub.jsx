@@ -17,6 +17,16 @@ export default function DiasporaHub() {
   const [selectedContent, setSelectedContent] = useState(null);
   const [showModal, setShowModal] = useState(false);
   
+  // Greeting form state
+  const [greetingForm, setGreetingForm] = useState({
+    name: "",
+    location: "",
+    flag: "",
+    message: ""
+  });
+  const [greetings, setGreetings] = useState([]);
+  const [submittingGreeting, setSubmittingGreeting] = useState(false);
+  
   const availableLanguages = [
     { code: "de", name: "Gjermanisht", flag: "🇩🇪", country: "Gjermani/Zvicër" },
     { code: "en", name: "Anglisht", flag: "🇬🇧", country: "UK/USA" },
