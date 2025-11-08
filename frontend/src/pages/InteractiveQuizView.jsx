@@ -83,7 +83,7 @@ export default function InteractiveQuizView() {
     // Auto-advance after 2 seconds
     setTimeout(() => {
       if (isLastQuestion) {
-        onComplete({ score: score + (isCorrect ? 1 : 0), coins: coins + (isCorrect ? 10 : 0) });
+        setQuizCompleted(true);
       } else {
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer(null);
