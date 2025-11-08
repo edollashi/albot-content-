@@ -805,6 +805,8 @@ export default function DiasporaHub() {
                     <input
                       type="text"
                       placeholder="p.sh. Elira"
+                      value={greetingForm.name}
+                      onChange={(e) => setGreetingForm({...greetingForm, name: e.target.value})}
                       className="w-full px-4 py-2 border-2 border-red-200 rounded-lg focus:border-red-500 focus:outline-none"
                     />
                   </div>
@@ -813,16 +815,20 @@ export default function DiasporaHub() {
                     <input
                       type="text"
                       placeholder="p.sh. Cyrih, Zvicër"
+                      value={greetingForm.location}
+                      onChange={(e) => setGreetingForm({...greetingForm, location: e.target.value})}
                       className="w-full px-4 py-2 border-2 border-red-200 rounded-lg focus:border-red-500 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold mb-2">Flamuri i Vendit</label>
+                    <label className="block text-sm font-semibold mb-2">Flamuri i Vendit {greetingForm.flag && `(Zgjedhur: ${greetingForm.flag})`}</label>
                     <div className="grid grid-cols-8 gap-2">
                       {["🇨🇭", "🇩🇪", "🇮🇹", "🇫🇷", "🇬🇧", "🇺🇸", "🇨🇦", "🇦🇺", "🇸🇪", "🇳🇴", "🇬🇷", "🇧🇪", "🇦🇹", "🇳🇱", "🇪🇸", "🇵🇹"].map(flag => (
                         <button
                           key={flag}
-                          className="text-4xl hover:scale-125 transition p-2 hover:bg-red-100 rounded-lg"
+                          type="button"
+                          onClick={() => setGreetingForm({...greetingForm, flag: flag})}
+                          className={`text-4xl hover:scale-125 transition p-2 hover:bg-red-100 rounded-lg ${greetingForm.flag === flag ? 'bg-red-200 ring-2 ring-red-500' : ''}`}
                         >
                           {flag}
                         </button>
@@ -833,13 +839,19 @@ export default function DiasporaHub() {
                     <label className="block text-sm font-semibold mb-2">Mesazhi Juaj në Shqip 🇦🇱</label>
                     <textarea
                       placeholder="p.sh. Përshëndetje nga Zvicra! Unë mësova shqip dhe jam shumë krenar/e! Të lumtë të gjithë që mësojnë gjuhën tonë të bukur! 🇦🇱❤️"
+                      value={greetingForm.message}
+                      onChange={(e) => setGreetingForm({...greetingForm, message: e.target.value})}
                       className="w-full px-4 py-3 border-2 border-red-200 rounded-lg focus:border-red-500 focus:outline-none"
                       rows="4"
                     />
                   </div>
-                  <Button className="w-full py-6 text-lg bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900">
+                  <Button 
+                    className="w-full py-6 text-lg bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900"
+                    onClick={handleGreetingSubmit}
+                    disabled={submittingGreeting}
+                  >
                     <Sparkles className="w-5 h-5 mr-2" />
-                    Posto Përshëndetjen! 🎉
+                    {submittingGreeting ? "Duke postuar..." : "Posto Përshëndetjen! 🎉"}
                   </Button>
                 </div>
               </CardContent>
