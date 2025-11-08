@@ -11,7 +11,7 @@ import {
   CheckCircle, XCircle, Clock, Zap, Brain
 } from "lucide-react";
 
-const BACKEND_URL = "https://curriculum-hub-5.preview.emergentagent.com";
+const BACKEND_URL = "https://adaptive-learn-14.preview.emergentagent.com";
 
 export default function ProgressAnalytics() {
   const navigate = useNavigate();
