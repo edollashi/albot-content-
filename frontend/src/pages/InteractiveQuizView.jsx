@@ -80,7 +80,7 @@ export default function InteractiveQuizView() {
       playSound('incorrect');
     }
 
-    // Auto-advance after 2 seconds
+    // Auto-advance after 4 seconds (më shumë kohë për të lexuar shpjegimin)
     setTimeout(() => {
       if (isLastQuestion) {
         setQuizCompleted(true);
@@ -89,7 +89,7 @@ export default function InteractiveQuizView() {
         setSelectedAnswer(null);
         setShowFeedback(false);
       }
-    }, 2000);
+    }, 4000); // Ndryshuar nga 2000 në 4000ms
   };
 
   const playSound = (type) => {
