@@ -500,8 +500,8 @@ export default function LandingPage() {
             </h3>
             <p className="text-center text-gray-600 mb-12">
               {language === "sq" 
-                ? "Bazuar në programin e Ministrisë së Arsimit dhe Sportit"
-                : "Based on the Ministry of Education and Sports program"
+                ? "Bazuar në programin e Ministrisë së Arsimit, Sportit dhe Rinisë (MASR)"
+                : "Based on the Ministry of Education, Sports and Youth (MASR) program"
               }
             </p>
             
