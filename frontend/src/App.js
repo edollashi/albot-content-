@@ -69,6 +69,9 @@ function App() {
           <Route path="/analytics" element={<ProgressAnalytics />} />
           <Route path="/progress" element={<ProgressAnalytics />} />
           
+          {/* Teacher Assignments */}
+          <Route path="/teacher/assignments" element={<TeacherAssignments />} />
+          
           {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
           
