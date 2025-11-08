@@ -99,7 +99,7 @@ export default function AtomStyleDashboard() {
 
   const recentAchievements = [
     { icon: "🏆", title: "Perfect Score", description: "100% në Kulturë", date: "Sot" },
-    { icon: "🔥", title: "12 Day Streak", description: "Vazhdoje kështu!", date: "Sot" },
+    { icon: "🔥", title: "12 Ditë Radhazi", description: "Vazhdoje kështu!", date: "Sot" },
     { icon: "⭐", title: "Mastered Topic", description: "Numrat e Mëdhenj", date: "Dje" },
     { icon: "🎯", title: "Weekly Goal", description: "4/5 kuize", date: "Këtë javë" }
   ];
