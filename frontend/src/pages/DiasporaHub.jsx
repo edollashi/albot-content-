@@ -408,10 +408,10 @@ export default function DiasporaHub() {
                         // For diaspora, use cultural/language quizzes
                         if (lesson.id === 1 || lesson.id === 2) {
                           // Numbers & Colors - use preschool or basic quizzes
-                          navigate(`/module/colors/${user.id}`);
+                          navigate(`/module/colors?userId=${user.id}`);
                         } else {
                           // Culture, food, school - use culture quizzes
-                          navigate(`/module/albanian_heroes/${user.id}`);
+                          navigate(`/module/albanian_heroes?userId=${user.id}`);
                         }
                       }}
                     >
