@@ -84,7 +84,7 @@ class Quiz(BaseModel):
     questions: List[Question]
     difficulty: str  # "easy", "medium", "hard"
     age_group: Optional[str] = None  # "3-5", "6-10", "11-14", "15-18"
-    grade: Optional[int] = None  # Grade level or 0 for preschool
+    grade: Optional[Union[int, str]] = None  # Grade level, int or "preschool"
 
 class QuizSubmission(BaseModel):
     user_id: str
