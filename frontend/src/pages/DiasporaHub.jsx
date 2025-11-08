@@ -225,7 +225,28 @@ export default function DiasporaHub() {
       thumbnail: "🏰",
       duration: "10 min",
       views: "15.3K",
-      description: "Udhëtim virtual në kështjellën historike të Krujës"
+      description: "Udhëtim virtual në kështjellën historike të Krujës",
+      videoUrl: "https://www.youtube.com/embed/BwMhggSIenU"
+    },
+    { 
+      id: 10, 
+      title: "Veshjet Tradicionale Shqiptare", 
+      type: "video", 
+      thumbnail: "👗",
+      duration: "12 min",
+      views: "11.2K",
+      description: "Kostume tradicionale nga të gjitha rajonet",
+      videoUrl: "https://www.youtube.com/embed/EzUNBF0F3ug"
+    },
+    { 
+      id: 11, 
+      title: "Festivali i Këngës - Historia", 
+      type: "video", 
+      thumbnail: "🎤",
+      duration: "14 min",
+      views: "19.7K",
+      description: "Festivali më i madh muzikor në Shqipëri",
+      videoUrl: "https://www.youtube.com/embed/ZYAELERjaUg"
     },
     { 
       id: 8, 
