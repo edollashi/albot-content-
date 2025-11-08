@@ -222,12 +222,32 @@ async def get_module(module_id: str):
 
 # Quiz routes
 @api_router.get("/quizzes", response_model=List[Quiz])
-async def get_quizzes(module_id: Optional[str] = None, theme_id: Optional[str] = None):
+async def get_quizzes(
+    module_id: Optional[str] = None, 
+    theme_id: Optional[str] = None,
+    age_group: Optional[str] = None
+):
     query = {}
     if module_id:
         query["module_id"] = module_id
     if theme_id:
         query["theme_id"] = theme_id
+    
+    # Filter by age_group
+    if age_group:
+        # Map age groups to appropriate difficulty/grade
+        if age_group == "3-5":
+            query["age_group"] = "3-5"
+        elif age_group == "6-10":
+            query["$or"] = [
+                {"age_group": "6-10"},
+                {"grade": {"$in": [4, 5, 6]}}  # Grades 4-6 appropriate for ages 6-10
+            ]
+        elif age_group == "11-14":
+            query["grade"] = {"$in": [7, 8, 9]}
+        elif age_group == "15-18":
+            query["grade"] = {"$gte": 10}
+    
     quizzes = await db.quizzes.find(query, {"_id": 0}).to_list(100)
     return quizzes
 
