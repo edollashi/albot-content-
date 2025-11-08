@@ -237,52 +237,75 @@ export default function DiasporaHub() {
       views: "19.7K",
       description: "Festivali më i madh muzikor në Shqipëri",
       videoUrl: "https://www.youtube.com/embed/ZYAELERjaUg"
+    }
+  ];
+
+  // Traditional Costumes by Region with descriptions
+  const traditionalCostumes = [
+    {
+      id: 1,
+      region: "Tirana",
+      name: "Veshja e Tiranës",
+      description: "Karakterizohet nga ngjyra të ndritshme dhe qëndisje me fije ari. Xhubleta e bardhë me motive lulesh.",
+      imageUrl: "https://images.unsplash.com/photo-1583556923722-4b0b8243c0e9?w=400",
+      emoji: "🌸"
     },
-    { 
-      id: 8, 
-      title: "Veshjet Tradicionale Shqiptare", 
-      type: "article", 
-      thumbnail: "👗",
-      duration: "6 min lexim",
-      views: "11.2K",
-      description: "Historia dhe bukuria e kostumeve popullore"
+    {
+      id: 2,
+      region: "Shkodra",
+      name: "Veshja e Shkodrës",
+      description: "E famshme për kapelen e lartë (plisi) dhe xhaketa me motiv gjeometrikë. Ngjyra kryesore: e zezë dhe e kuqe.",
+      imageUrl: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400",
+      emoji: "⛰️"
     },
-    { 
-      id: 9, 
-      title: "Festivali i Këngës - Histori", 
-      type: "video", 
-      thumbnail: "🎤",
-      duration: "12 min",
-      views: "17.8K",
-      description: "60 vjet Festivali i Këngës në RTSH"
+    {
+      id: 3,
+      region: "Gjirokastra",
+      name: "Veshja e Gjirokastërtit",
+      description: "Veshje e pasur me qëndisje të holla dhe fustanella e bardhë. E njohur për elegancën dhe stilin klasik.",
+      imageUrl: "https://images.unsplash.com/photo-1595429342077-6d2ef3a9a6c0?w=400",
+      emoji: "🏰"
     },
-    { 
-      id: 10, 
-      title: "Pjeter Bogdani - Shkrimtari i Parë", 
-      type: "article", 
-      thumbnail: "✍️",
-      duration: "7 min lexim",
-      views: "9.5K",
-      description: "Kontributi i Bogdanit në letërsinë shqipe"
+    {
+      id: 4,
+      region: "Korça",
+      name: "Veshja e Korçës",
+      description: "Karakterizohet nga shami me ngjyra të gjalla dhe jelek me qëndisje. Influenca ballkanike.",
+      imageUrl: "https://images.unsplash.com/photo-1609709295948-17d77bd48f23?w=400",
+      emoji: "🎨"
     },
-    { 
-      id: 11, 
-      title: "Fano Noli - Politikani dhe Peshkopi", 
-      type: "article", 
-      thumbnail: "📜",
-      duration: "9 min lexim",
-      views: "10.8K",
-      description: "Jeta dhe vepra e Fan Nolit"
+    {
+      id: 5,
+      region: "Durrësi",
+      name: "Veshja e Durrësit",
+      description: "Veshje bregdetare me ngjyra të lehta - blu dhe e bardhë. E thjeshtë por elegante.",
+      imageUrl: "https://images.unsplash.com/photo-1587402092301-725e37c70fd8?w=400",
+      emoji: "🌊"
     },
-    { 
-      id: 12, 
-      title: "Festivalet Shqiptare Përgjatë Vitit", 
-      type: "article", 
-      thumbnail: "🎉",
-      duration: "5 min lexim",
-      views: "13.4K",
-      description: "Kalendari i festave dhe riteve tradicionale"
+    {
+      id: 6,
+      region: "Vlora",
+      name: "Veshja e Vlorës",
+      description: "E ngjashme me atë të Durrësit por me më shumë qëndisje. Simbolizon lidhjen me detin.",
+      imageUrl: "https://images.unsplash.com/photo-1595429342077-6d2ef3a9a6c0?w=400",
+      emoji: "⚓"
     },
+    {
+      id: 7,
+      region: "Dibra",
+      name: "Veshja e Dibrës",
+      description: "Veshje malore me ngjyra të errëta dhe të pasura. Qëndisje të trasha me motive gjeometrike.",
+      imageUrl: "https://images.unsplash.com/photo-1583556923722-4b0b8243c0e9?w=400",
+      emoji: "🏔️"
+    },
+    {
+      id: 8,
+      region: "Lushnja",
+      name: "Veshja e Myzeqesë",
+      description: "Veshje fshati me ngjyra tokësore. E thjeshtë dhe funksionale për punë bujqësore.",
+      imageUrl: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400",
+      emoji: "🌾"
+    }
   ];
 
   const communityEvents = [
