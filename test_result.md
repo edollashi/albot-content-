@@ -119,6 +119,18 @@ user_problem_statement: |
   - Gamification with coins and rewards system
 
 backend:
+  - task: "Quiz Age-Group Filtering"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Fixed Quiz model to include age_group and grade fields. Updated field types to accept both int and string for grade (to support 'preschool' and numeric grades). Age filtering now works correctly: 3-5 (26 quizzes), 6-10 (36 quizzes), 11-14 (5 quizzes), 15-18 (5 quizzes)."
+
   - task: "Batch Quiz Generation System"
     implemented: true
     working: "NA"
