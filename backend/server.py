@@ -253,8 +253,8 @@ async def get_quizzes(
         # Try age-filtered query first
         quizzes = await db.quizzes.find(age_query, {"_id": 0}).to_list(100)
         
-        # If no results with age filter, fallback to showing all for module
-        if not quizzes and (module_id or theme_id):
+        # For age 3-5, NEVER fallback to harder quizzes - only show age-appropriate ones
+        if not quizzes and age_group != "3-5" and (module_id or theme_id):
             logger.info(f"No quizzes found for age_group {age_group}, showing all for module")
             quizzes = await db.quizzes.find(query, {"_id": 0}).to_list(100)
         
