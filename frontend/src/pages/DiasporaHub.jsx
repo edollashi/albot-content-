@@ -535,6 +535,53 @@ export default function DiasporaHub() {
                   </Card>
                 ))}
               </div>
+
+              {/* Traditional Costumes Section */}
+              <div className="mt-12">
+                <Card className="bg-gradient-to-r from-purple-600 to-pink-600 text-white mb-6">
+                  <CardContent className="pt-6">
+                    <div className="flex items-center gap-4">
+                      <div className="text-6xl">👗</div>
+                      <div>
+                        <h3 className="text-2xl font-bold mb-2">Veshjet Tradicionale Shqiptare</h3>
+                        <p className="text-purple-100">Zbuloni bukurinë dhe diversitetin e kostumeve nga çdo krahinë e Shqipërisë</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {traditionalCostumes.map(costume => (
+                    <Card 
+                      key={costume.id} 
+                      className="hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden"
+                    >
+                      <div className="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200">
+                        <img 
+                          src={costume.imageUrl} 
+                          alt={costume.name}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.target.src = 'https://images.unsplash.com/photo-1583556923722-4b0b8243c0e9?w=400';
+                          }}
+                        />
+                        <div className="absolute top-2 right-2 bg-white rounded-full w-12 h-12 flex items-center justify-center text-2xl shadow-lg">
+                          {costume.emoji}
+                        </div>
+                      </div>
+                      <CardContent className="pt-4">
+                        <div className="mb-2">
+                          <span className="text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-1 rounded-full">
+                            {costume.region}
+                          </span>
+                        </div>
+                        <h4 className="font-bold text-lg mb-2">{costume.name}</h4>
+                        <p className="text-sm text-gray-600">{costume.description}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
             </div>
           </TabsContent>
 
