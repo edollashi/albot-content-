@@ -15,6 +15,14 @@ export default function TeacherDashboard() {
   const [students, setStudents] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
+  
+  // Modal state for creating class
+  const [showCreateClassModal, setShowCreateClassModal] = useState(false);
+  const [newClass, setNewClass] = useState({
+    grade: "",
+    section: "",
+    academicYear: "2024-2025"
+  });
 
   useEffect(() => {
     // Check if teacher is logged in
