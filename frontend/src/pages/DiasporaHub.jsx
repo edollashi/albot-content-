@@ -398,8 +398,8 @@ export default function DiasporaHub() {
                           user = {
                             id: "diaspora-user-" + Date.now(),
                             name: "Diaspora Student",
-                            age_group: "6-10",
-                            language: "sq"
+                            age_group: null, // No age group filtering for diaspora
+                            language: selectedLanguage || "sq"
                           };
                           localStorage.setItem("albot_user", JSON.stringify(user));
                         }
