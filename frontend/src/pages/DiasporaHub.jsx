@@ -407,10 +407,10 @@ export default function DiasporaHub() {
                         // Navigate directly to modules for the appropriate quiz
                         // For diaspora, use cultural/language quizzes
                         if (lesson.id === 1 || lesson.id === 2) {
-                          // Numbers & Colors - use preschool or basic quizzes
-                          navigate(`/module/colors?userId=${user.id}`);
+                          // Numbers & Colors - use numbers module
+                          navigate(`/module/numbers?userId=${user.id}`);
                         } else {
-                          // Culture, food, school - use culture quizzes
+                          // Culture, food, school - use albanian heroes quizzes
                           navigate(`/module/albanian_heroes?userId=${user.id}`);
                         }
                       }}
