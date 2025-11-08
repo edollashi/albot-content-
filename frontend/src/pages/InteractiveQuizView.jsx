@@ -114,7 +114,73 @@ export default function InteractiveQuizView() {
     return emojiMap[subject?.toLowerCase()] || '📚';
   };
 
-  if (!quiz || !question) {
+  if (!quiz || loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-6xl mb-4 animate-bounce">📚</div>
+          <div className="text-xl font-semibold text-gray-700">Duke ngarkuar...</div>
+        </div>
+      </div>
+    );
+  }
+
+  // Completion Screen
+  if (quizCompleted) {
+    const percentage = Math.round((score / quiz.questions.length) * 100);
+    const message = percentage >= 80 ? "🎉 Fantastike!" : percentage >= 60 ? "👍 Shumë mirë!" : "💪 Vazhdo të mësosh!";
+    
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100 p-4 flex items-center justify-center">
+        <Card className="max-w-2xl w-full shadow-2xl">
+          <CardContent className="pt-8 pb-8 text-center">
+            <div className="text-9xl mb-6 animate-bounce">🎊</div>
+            <h2 className="text-4xl font-bold mb-4 text-purple-600">{message}</h2>
+            <p className="text-2xl text-gray-700 mb-8">Mbarove kuizin!</p>
+            
+            <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="bg-yellow-50 rounded-xl p-6 border-2 border-yellow-200">
+                <div className="text-5xl mb-2">🪙</div>
+                <div className="text-3xl font-bold text-yellow-600">{coins}</div>
+                <div className="text-sm text-gray-600">Monedha</div>
+              </div>
+              <div className="bg-green-50 rounded-xl p-6 border-2 border-green-200">
+                <div className="text-5xl mb-2">✅</div>
+                <div className="text-3xl font-bold text-green-600">{score}/{quiz.questions.length}</div>
+                <div className="text-sm text-gray-600">Të sakta</div>
+              </div>
+              <div className="bg-purple-50 rounded-xl p-6 border-2 border-purple-200">
+                <div className="text-5xl mb-2">📊</div>
+                <div className="text-3xl font-bold text-purple-600">{percentage}%</div>
+                <div className="text-sm text-gray-600">Përqindje</div>
+              </div>
+            </div>
+
+            <div className="flex gap-4 justify-center">
+              <Button 
+                size="lg"
+                onClick={() => navigate('/subjects')}
+                className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-8"
+              >
+                <Home className="w-5 h-5 mr-2" />
+                Kthehu në Lëndë
+              </Button>
+              <Button 
+                size="lg"
+                variant="outline"
+                onClick={() => window.location.reload()}
+                className="px-8"
+              >
+                Përsërit Kuizin
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (!question) {
     return <div className="text-center p-8">Loading...</div>;
   }
 
