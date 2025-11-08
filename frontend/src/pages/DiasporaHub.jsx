@@ -124,7 +124,39 @@ export default function DiasporaHub() {
       thumbnail: "👼",
       duration: "12 min",
       views: "18.5K",
-      description: "Historia e Nënë Terezës nga Shkupi në botë"
+      description: "Historia e Nënë Terezës nga Shkupi në botë",
+      videoUrl: "https://www.youtube.com/embed/D_MrFJLljWw",
+      fullContent: `
+        <h2>Nënë Tereza (1910-1997)</h2>
+        <p><strong>Shenjta e Kalkutës - Shqiptarja që Ndryshoi Botën</strong></p>
+        
+        <h3>👶 Fillimi</h3>
+        <p>Lindur si Anjezë Gonxhe Bojaxhiu në Shkup më 26 gusht 1910, në një familje shqiptare. Që në fëmijëri tregoi dashuri të madhe për të varfrit dhe të sëmurët.</p>
+        
+        <h3>🙏 Thirrja</h3>
+        <p>Në moshën 18 vjeçare u bë murgeshë dhe shkoi në Indi. Në vitin 1948 mori lejen për të jetuar jashtë manastirit dhe për t'u shërbyer të varfërve në rrugët e Kalkutës.</p>
+        
+        <h3>💙 Vepra</h3>
+        <ul>
+          <li>Themeloi Misionaret e Bamirësisë (1950)</li>
+          <li>Hapi shtëpi për të sëmurët, jetimët dhe të vdekurit</li>
+          <li>Punoi me lebroze dhe njerëzit e braktisur</li>
+          <li>Organizata e saj tani ka mbi 4,500 motra në 133 vende</li>
+        </ul>
+        
+        <h3>🏆 Nderime</h3>
+        <ul>
+          <li>Çmimi Nobel për Paqe (1979)</li>
+          <li>Medalja e Lirisë së SHBA (1985)</li>
+          <li>Shpallur Shenjte nga Papa Françesku (2016)</li>
+          <li>Konsiderohet një nga gratë më të mëdha të shekullit 20</li>
+        </ul>
+        
+        <h3>💭 Fjalë të Saj</h3>
+        <p><em>"Jo të gjithë mund të bëjmë gjëra të mëdha, por të gjithë mund të bëjmë gjëra të vogla me dashuri të madhe."</em></p>
+        
+        <p><em>"Fryti i dashurisë është shërbimi, fryti i shërbimit është paqja."</em></p>
+      `
     },
     { 
       id: 3, 
