@@ -78,35 +78,111 @@ export default function DiasporaHub() {
   const culturalContent = [
     { 
       id: 1, 
-      title: "Historiku i Skënderbeut", 
+      title: "Gjergj Kastrioti Skënderbeu - Heroi Kombëtar", 
       type: "video", 
-      thumbnail: "🏰",
-      duration: "12 min",
-      views: "15.2K"
+      thumbnail: "⚔️",
+      duration: "15 min",
+      views: "25.8K",
+      description: "Jeta dhe lufta e Skënderbeut kundër Perandorisë Osmane"
     },
     { 
       id: 2, 
+      title: "Nënë Tereza - Engjëlli i Mirësisë", 
+      type: "video", 
+      thumbnail: "👼",
+      duration: "12 min",
+      views: "18.5K",
+      description: "Historia e Nënë Terezës nga Shkupi në botë"
+    },
+    { 
+      id: 3, 
+      title: "Ismail Qemali dhe Pavarësia", 
+      type: "video", 
+      thumbnail: "🇦🇱",
+      duration: "10 min",
+      views: "14.2K",
+      description: "28 Nëntor 1912 - Shpallja e Pavarësisë"
+    },
+    { 
+      id: 4, 
+      title: "Naim Frashëri - Poeti Kombëtar", 
+      type: "article", 
+      thumbnail: "📖",
+      duration: "8 min lexim",
+      views: "12.7K",
+      description: "Veprat dhe poezitë e Naim Frashërit"
+    },
+    { 
+      id: 5, 
       title: "Muzika Tradicionale Shqiptare", 
       type: "audio", 
       thumbnail: "🎵",
       duration: "8 min",
-      views: "8.5K"
+      views: "16.5K",
+      description: "Këngë dhe valle popullore nga e gjithë Shqipëria"
     },
     { 
-      id: 3, 
+      id: 6, 
       title: "Gatimi: Si të Bësh Byrek", 
       type: "video", 
       thumbnail: "🥧",
       duration: "15 min",
-      views: "22.1K"
+      views: "28.1K",
+      description: "Receta tradicionale shqiptare për byrek me spinaq"
     },
     { 
-      id: 4, 
-      title: "Festivalet Shqiptare", 
+      id: 7, 
+      title: "Kala e Krujës - Kështjella e Skënderbeut", 
+      type: "video", 
+      thumbnail: "🏰",
+      duration: "10 min",
+      views: "15.3K",
+      description: "Udhëtim virtual në kështjellën historike të Krujës"
+    },
+    { 
+      id: 8, 
+      title: "Veshjet Tradicionale Shqiptare", 
+      type: "article", 
+      thumbnail: "👗",
+      duration: "6 min lexim",
+      views: "11.2K",
+      description: "Historia dhe bukuria e kostumeve popullore"
+    },
+    { 
+      id: 9, 
+      title: "Festivali i Këngës - Histori", 
+      type: "video", 
+      thumbnail: "🎤",
+      duration: "12 min",
+      views: "17.8K",
+      description: "60 vjet Festivali i Këngës në RTSH"
+    },
+    { 
+      id: 10, 
+      title: "Pjeter Bogdani - Shkrimtari i Parë", 
+      type: "article", 
+      thumbnail: "✍️",
+      duration: "7 min lexim",
+      views: "9.5K",
+      description: "Kontributi i Bogdanit në letërsinë shqipe"
+    },
+    { 
+      id: 11, 
+      title: "Fano Noli - Politikani dhe Peshkopi", 
+      type: "article", 
+      thumbnail: "📜",
+      duration: "9 min lexim",
+      views: "10.8K",
+      description: "Jeta dhe vepra e Fan Nolit"
+    },
+    { 
+      id: 12, 
+      title: "Festivalet Shqiptare Përgjatë Vitit", 
       type: "article", 
       thumbnail: "🎉",
       duration: "5 min lexim",
-      views: "12.3K"
+      views: "13.4K",
+      description: "Kalendari i festave dhe riteve tradicionale"
     },
   ];
 
