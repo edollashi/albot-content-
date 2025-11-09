@@ -124,6 +124,7 @@ export default function TimesTableRockStars() {
             <p className="text-2xl text-white/90">Mëso tabelën e shumëzimit duke u argëtuar!</p>
           </div>
 
+          {/* Mode Selection Cards */}
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <Card className="bg-gradient-to-br from-green-400 to-green-600 border-4 border-white shadow-2xl hover:scale-105 transition cursor-pointer" onClick={() => setGameMode('practice')}>
               <CardHeader>
