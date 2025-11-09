@@ -19,6 +19,12 @@ export default function SubjectQuizzes() {
     const userData = localStorage.getItem("albot_user");
     if (userData) {
       const parsedUser = JSON.parse(userData);
+      // Ensure age_group is set
+      if (!parsedUser.age_group) {
+        parsedUser.age_group = "6-10";
+        parsedUser.grade = parsedUser.grade || 4;
+        localStorage.setItem("albot_user", JSON.stringify(parsedUser));
+      }
       setUser(parsedUser);
       loadQuizzes(parsedUser.age_group);
     } else {
@@ -28,7 +34,8 @@ export default function SubjectQuizzes() {
         name: "Demo User",
         age_group: "6-10",
         language: "sq",
-        role: "student"
+        role: "student",
+        grade: 4
       };
       localStorage.setItem("albot_user", JSON.stringify(demoUser));
       setUser(demoUser);
