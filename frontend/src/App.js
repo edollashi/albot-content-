@@ -80,9 +80,6 @@ function App() {
           {/* Avatar Shop */}
           <Route path="/avatar-shop" element={<AvatarShop />} />
           
-          {/* AI Quiz Creator */}
-          <Route path="/ai-quiz-creator" element={<AIQuizCreator />} />
-          
           {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
           
