@@ -21,6 +21,18 @@ export default function SubjectQuizzes() {
       const parsedUser = JSON.parse(userData);
       setUser(parsedUser);
       loadQuizzes(parsedUser.age_group);
+    } else {
+      // Create demo user if none exists
+      const demoUser = {
+        id: "demo-user-" + Date.now(),
+        name: "Demo User",
+        age_group: "6-10",
+        language: "sq",
+        role: "student"
+      };
+      localStorage.setItem("albot_user", JSON.stringify(demoUser));
+      setUser(demoUser);
+      loadQuizzes(demoUser.age_group);
     }
   }, [subjectId]);
 
