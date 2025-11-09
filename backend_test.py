@@ -1212,6 +1212,7 @@ def test_new_school_apis():
         
         response = requests.get(
             f"{BACKEND_URL}/school/notifications",
+            params={"recipient_id": "parent-demo", "recipient_type": "parent"},
             timeout=15
         )
         
