@@ -312,20 +312,42 @@ export default function TimesTableRockStars() {
           </div>
 
           {/* Question Card */}
-          <Card className="bg-white shadow-2xl mb-8">
+          <Card className={`shadow-2xl mb-8 transition-all duration-300 ${
+            feedback === 'correct' ? 'bg-green-500 scale-105' : 
+            feedback === 'wrong' ? 'bg-red-500 scale-105' : 
+            'bg-white'
+          }`}>
             <CardContent className="pt-12 pb-12 text-center">
-              <div className="text-9xl font-black text-purple-600 mb-8">
-                {currentQuestion.num1} × {currentQuestion.num2} = ?
-              </div>
-              <input
-                type="number"
-                value={answer}
-                onChange={(e) => setAnswer(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && checkAnswer()}
-                className="text-6xl font-black text-center w-64 border-4 border-purple-600 rounded-2xl p-4 focus:outline-none focus:ring-4 focus:ring-yellow-400"
-                autoFocus
-                placeholder="?"
-              />
+              {/* Feedback Animation */}
+              {feedback && (
+                <div className="text-9xl mb-4 animate-bounce">
+                  {feedback === 'correct' ? '✅' : '❌'}
+                </div>
+              )}
+              
+              {feedback && feedback === 'wrong' && (
+                <div className="text-4xl font-black text-white mb-4">
+                  Përgjigja e saktë: {currentQuestion.answer}
+                </div>
+              )}
+              
+              {!feedback && (
+                <>
+                  <div className="text-9xl font-black text-purple-600 mb-8">
+                    {currentQuestion.num1} × {currentQuestion.num2} = ?
+                  </div>
+                  <input
+                    type="number"
+                    value={answer}
+                    onChange={(e) => setAnswer(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && checkAnswer()}
+                    className="text-6xl font-black text-center w-64 border-4 border-purple-600 rounded-2xl p-4 focus:outline-none focus:ring-4 focus:ring-yellow-400"
+                    autoFocus
+                    placeholder="?"
+                    disabled={feedback !== null}
+                  />
+                </>
+              )}
             </CardContent>
           </Card>
 
