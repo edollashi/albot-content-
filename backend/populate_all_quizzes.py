@@ -55,8 +55,16 @@ async def populate_quizzes():
     ]
     
     for module_name, module, default_age_group in quiz_modules:
-        if hasattr(module, 'QUIZZES'):
-            quizzes = module.QUIZZES
+        # Try different attribute names
+        quizzes = None
+        for attr in ['QUIZZES', 'PRESCHOOL_QUIZZES', 'MATH_QUIZZES', 'SCIENCE_QUIZZES', 
+                     'ALBANIAN_QUIZZES', 'GRADE5_6_QUIZZES', 'ADDITIONAL_QUIZZES',
+                     'QUICK_50_QUIZZES', 'CULTURE_TECH_DIASPORA_QUIZZES', 'DIASPORA_LESSONS_QUIZZES']:
+            if hasattr(module, attr):
+                quizzes = getattr(module, attr)
+                break
+        
+        if quizzes:
             print(f"   Loading {len(quizzes)} quizzes from {module_name}")
             
             for quiz in quizzes:
