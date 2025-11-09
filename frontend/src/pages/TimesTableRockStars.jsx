@@ -50,6 +50,9 @@ export default function TimesTableRockStars() {
     setScore(0);
     setStreak(0);
     setQuestionsAnswered(0);
+    setCorrectAnswers(0);
+    setWrongAnswers(0);
+    setFeedback(null);
     setTimeLeft(mode === 'test' ? 60 : mode === 'challenge' ? 120 : 300);
     
     // Generate first question immediately from selected tables
