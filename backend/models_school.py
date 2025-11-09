@@ -402,7 +402,7 @@ class AvatarItem(BaseModel):
     name_sq: str  # "Këmishë e Kuqe"
     name_en: str  # "Red Shirt"
     category: str  # "body", "hair", "face", "accessory", "background"
-    image_url: str  # URL or emoji
+    image_url: Optional[str] = None  # URL or emoji
     cost: int  # Sa monedha kushton
     rarity: str = "common"  # "common", "rare", "epic", "legendary"
     description_sq: Optional[str] = None
