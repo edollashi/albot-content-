@@ -86,9 +86,10 @@ export default function TimesTableRockStars() {
     }
     setAnswer('');
     
-    // Generate next question
-    if (selectedTable) {
-      const num1 = selectedTable;
+    // Generate next question from selected tables
+    if (selectedTables && selectedTables.length > 0) {
+      const randomTable = selectedTables[Math.floor(Math.random() * selectedTables.length)];
+      const num1 = randomTable;
       const num2 = Math.floor(Math.random() * 12) + 1;
       setCurrentQuestion({ num1, num2, answer: num1 * num2 });
     }
