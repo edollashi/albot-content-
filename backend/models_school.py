@@ -443,3 +443,117 @@ class CoinsTransaction(BaseModel):
     description: str
     quiz_score: Optional[int] = None
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+# ============ ATTENDANCE MODELS ============
+
+class Attendance(BaseModel):
+    """Mungesat - Student attendance tracking"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    student_id: str
+    class_id: str
+    teacher_id: str
+    date: str  # "2025-01-15" format
+    attendance_type: str  # "daily" for 3-5 age, "hourly" for 5-18 age
+    period: Optional[int] = None  # 1-5 for hourly attendance, None for daily
+    subject_id: Optional[str] = None  # Only for hourly attendance
+    status: str  # "present", "absent", "late", "excused"
+    notes: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_by: str  # Teacher ID who marked attendance
+
+class AttendanceCreate(BaseModel):
+    student_id: str
+    class_id: str
+    teacher_id: str
+    date: str
+    attendance_type: str
+    period: Optional[int] = None
+    subject_id: Optional[str] = None
+    status: str
+    notes: Optional[str] = None
+
+
+# ============ GRADE MODELS ============
+
+class Grade(BaseModel):
+    """Notat - Student grades (1-10 scale)"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    student_id: str
+    class_id: str
+    teacher_id: str
+    subject_id: str
+    quiz_id: Optional[str] = None  # If grade is for a quiz
+    grade_value: int  # 1-10
+    grade_type: str  # "quiz", "test", "homework", "participation", "midterm", "final"
+    description: Optional[str] = None  # "Kuizi i parë - Thyesat"
+    date: str  # "2025-01-15"
+    semester: int  # 1 or 2
+    notes: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_by: str  # Teacher ID who gave the grade
+
+class GradeCreate(BaseModel):
+    student_id: str
+    class_id: str
+    teacher_id: str
+    subject_id: str
+    quiz_id: Optional[str] = None
+    grade_value: int  # 1-10
+    grade_type: str
+    description: Optional[str] = None
+    date: str
+    semester: int
+    notes: Optional[str] = None
+
+
+# ============ NOTIFICATION MODELS ============
+
+class Notification(BaseModel):
+    """Njoftimet - Notifications for parents"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    recipient_id: str  # Parent ID
+    recipient_type: str = "parent"  # "parent", "teacher", "student"
+    sender_id: Optional[str] = None  # Teacher/System ID
+    notification_type: str  # "absence", "grade", "message", "announcement", "reminder"
+    title_sq: str
+    title_en: str
+    message_sq: str
+    message_en: str
+    student_id: Optional[str] = None  # Related student
+    related_id: Optional[str] = None  # ID of attendance/grade/message
+    read: bool = False
+    priority: str = "normal"  # "low", "normal", "high", "urgent"
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class NotificationCreate(BaseModel):
+    recipient_id: str
+    recipient_type: str = "parent"
+    sender_id: Optional[str] = None
+    notification_type: str
+    title_sq: str
+    title_en: str
+    message_sq: str
+    message_en: str
+    student_id: Optional[str] = None
+    related_id: Optional[str] = None
+    priority: str = "normal"
+
+
+# ============ DICTIONARY MODELS ============
+
+class DictionaryEntry(BaseModel):
+    """Fjalori Shqip - Albanian Dictionary"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    word: str  # Fjala
+    definition: str  # Përkufizimi
+    synonyms: List[str] = []  # Sinonime
+    antonyms: List[str] = []  # Antonime
+    examples: List[str] = []  # Shembuj në fjali
+    etymology: Optional[str] = None  # Etimologjia/prejardhja
+    part_of_speech: Optional[str] = None  # "emër", "folje", "mbiemër", "ndajfolje"
+    pronunciation: Optional[str] = None  # Si shqiptohet
