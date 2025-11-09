@@ -386,11 +386,19 @@ export default function ParentDashboard() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  <Button className="w-full" variant="outline">
+                  <Button 
+                    className="w-full" 
+                    variant="outline"
+                    onClick={() => setShowMessageModal(true)}
+                  >
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Mesazh për Mësuesin
                   </Button>
-                  <Button className="w-full" variant="outline">
+                  <Button 
+                    className="w-full" 
+                    variant="outline"
+                    onClick={() => setShowAppointmentModal(true)}
+                  >
                     <Calendar className="w-4 h-4 mr-2" />
                     Kërko Takim
                   </Button>
