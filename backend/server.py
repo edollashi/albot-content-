@@ -285,22 +285,6 @@ async def get_quizzes(
     quizzes = await db.quizzes.find(query, {"_id": 0}).to_list(100)
     return quizzes
 
-@api_router.get("/debug-quizzes")
-async def debug_quizzes(subject_id: Optional[str] = None):
-    """Debug endpoint to check quiz querying"""
-    query = {}
-    if subject_id:
-        query["subject_id"] = subject_id
-    
-    count = await db.quizzes.count_documents(query)
-    quizzes = await db.quizzes.find(query, {"_id": 0, "title_sq": 1, "subject_id": 1, "quiz_id": 1}).to_list(10)
-    
-    return {
-        "query": query,
-        "count": count,
-        "sample_quizzes": quizzes
-    }
-
 @api_router.get("/quizzes/{quiz_id}", response_model=Quiz)
 async def get_quiz_by_id(quiz_id: str):
     """Get a single quiz by ID"""
