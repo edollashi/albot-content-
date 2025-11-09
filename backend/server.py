@@ -63,7 +63,7 @@ class Module(BaseModel):
     name_en: str
     description_sq: str
     description_en: str
-    themes: List[Dict[str, str]]
+    themes: List[Dict[str, str]] = []  # Made optional with default empty list
     order: int
 
 class Question(BaseModel):
