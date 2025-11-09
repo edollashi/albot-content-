@@ -475,9 +475,7 @@ async def initialize_all_quizzes():
         "albanian_heroes": {"subject_id": "culture", "name_sq": "Heronjtë Shqiptarë", "name_en": "Albanian Heroes", "description_sq": "Mëso për heronjtë tanë kombëtarë", "description_en": "Learn about our national heroes", "order": 1},
         "traditions": {"subject_id": "culture", "name_sq": "Traditat", "name_en": "Traditions", "description_sq": "Festivalet dhe zakonet tona", "description_en": "Our festivals and customs", "order": 2},
         # Tech modules
-        "coding_basics": {"subject_id": "tech", "name_sq": "Bazat e Programimit", "name_en": "Coding Basics", "description_sq": "Hyrje në botën e programimit", "description_en": "Introduction to programming world", "order": 1},
-        # Diaspora modules
-        "albanian_language": {"subject_id": "diaspora", "name_sq": "Gjuha Shqipe", "name_en": "Albanian Language", "description_sq": "Mëso shqip me dashuri", "description_en": "Learn Albanian with love", "order": 1}
+        "coding_basics": {"subject_id": "tech", "name_sq": "Bazat e Programimit", "name_en": "Coding Basics", "description_sq": "Hyrje në botën e programimit", "description_en": "Introduction to programming world", "order": 1}
     }
     
     # Add modules
