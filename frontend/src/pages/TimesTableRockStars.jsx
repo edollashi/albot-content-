@@ -329,13 +329,13 @@ export default function TimesTableRockStars() {
           <p className="text-xl text-gray-600 mb-8">Streak më i mirë: {streak}🔥</p>
           <div className="flex gap-4 justify-center">
             <Button
-              onClick={() => startGame(gameMode, selectedTable)}
+              onClick={() => { setGameStarted(false); }}
               className="h-16 text-2xl font-black bg-blue-500 hover:bg-blue-600 px-8"
             >
               Luaj Përsëri
             </Button>
             <Button
-              onClick={() => { setGameMode(null); setSelectedTable(null); }}
+              onClick={() => { setGameMode(null); setSelectedTables([]); }}
               variant="outline"
               className="h-16 text-2xl font-black px-8"
             >
