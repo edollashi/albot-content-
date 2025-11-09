@@ -384,19 +384,40 @@ export default function TimesTableRockStars() {
   }
 
   // Results Screen
-  const coinsEarned = questionsAnswered * 5;
+  const coinsEarned = correctAnswers * 5;
+  const totalQuestions = correctAnswers + wrongAnswers;
+  const accuracy = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
   
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-600 via-blue-600 to-purple-600 p-6 flex items-center justify-center">
-      <Card className="max-w-2xl w-full bg-white shadow-2xl">
+      <Card className="max-w-3xl w-full bg-white shadow-2xl">
         <CardHeader className="text-center">
           <div className="text-9xl mb-4">🏆</div>
           <CardTitle className="text-5xl font-black text-purple-600">Rezultati Final!</CardTitle>
         </CardHeader>
         <CardContent className="text-center">
-          <div className="text-8xl font-black text-yellow-600 mb-4">{score}</div>
-          <p className="text-2xl mb-2">Pyetje të sakta: {questionsAnswered}</p>
-          <p className="text-xl text-gray-600 mb-4">Streak më i mirë: {streak}🔥</p>
+          <div className="text-8xl font-black text-yellow-600 mb-6">{score}</div>
+          
+          {/* Stats Grid */}
+          <div className="grid grid-cols-3 gap-4 mb-6 max-w-lg mx-auto">
+            <div className="bg-green-100 rounded-xl p-4 border-2 border-green-500">
+              <div className="text-4xl mb-2">✅</div>
+              <div className="text-3xl font-black text-green-600">{correctAnswers}</div>
+              <div className="text-sm font-bold text-green-700">Të Sakta</div>
+            </div>
+            <div className="bg-red-100 rounded-xl p-4 border-2 border-red-500">
+              <div className="text-4xl mb-2">❌</div>
+              <div className="text-3xl font-black text-red-600">{wrongAnswers}</div>
+              <div className="text-sm font-bold text-red-700">Gabime</div>
+            </div>
+            <div className="bg-blue-100 rounded-xl p-4 border-2 border-blue-500">
+              <div className="text-4xl mb-2">📊</div>
+              <div className="text-3xl font-black text-blue-600">{accuracy}%</div>
+              <div className="text-sm font-bold text-blue-700">Saktësia</div>
+            </div>
+          </div>
+          
+          <p className="text-xl text-gray-600 mb-6">Streak më i mirë: {streak}🔥</p>
           
           {/* Coins Earned */}
           <div className="bg-gradient-to-r from-yellow-400 to-orange-400 rounded-2xl p-6 mb-8 shadow-xl">
@@ -404,7 +425,11 @@ export default function TimesTableRockStars() {
             <div className="text-3xl font-black text-white mb-2">
               +{coinsEarned} Monedha!
             </div>
-            <p className="text-white/90">Shkëlqyer! Vazhdo kështu!</p>
+            <p className="text-white/90">
+              {accuracy >= 90 ? "Perfekt! Je një yll! ⭐" : 
+               accuracy >= 70 ? "Shkëlqyer! Vazhdo kështu! 🎉" : 
+               "Mirë! Vazhdo të praktikosh! 💪"}
+            </p>
           </div>
           
           <div className="flex gap-4 justify-center">
