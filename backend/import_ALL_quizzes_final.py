@@ -198,11 +198,11 @@ async def import_all():
     # Insert
     if clean_quizzes:
         await db.quizzes.insert_many(clean_quizzes)
-        print(f"\n🎉 SUCCESS! {len(all_quizzes)} KUIZE NË TOTAL!")
+        print(f"\n🎉 SUCCESS! {len(clean_quizzes)} KUIZE NË TOTAL!")
         
         # Stats
         age_groups = {}
-        for q in all_quizzes:
+        for q in clean_quizzes:
             age = q.get('age_group', 'unknown')
             age_groups[age] = age_groups.get(age, 0) + 1
         
