@@ -17,6 +17,7 @@ from models_school import (
     TimetableEntry, TimetableEntryCreate,
     Message, MessageCreate,
     Appointment, AppointmentCreate, AppointmentUpdate,
+    AvatarItem, UserAvatar, AvatarItemPurchase, AvatarItemEquip, CoinsTransaction,
     CURRICULUM_HOURS
 )
 
