@@ -48,6 +48,10 @@ function App() {
           <Route path="/times-table-rock-stars" element={<TimesTableRockStars />} />
           <Route path="/dashboard/:userId" element={<Dashboard />} />
           
+          {/* Lesson Routes (MyMaths-style) */}
+          <Route path="/lessons" element={<LessonList />} />
+          <Route path="/lesson/:lessonId" element={<LessonViewer />} />
+          
           {/* Teacher Routes */}
           <Route path="/teacher/login" element={<TeacherDashboard />} />
           <Route path="/teacher" element={<TeacherDashboard />} />
