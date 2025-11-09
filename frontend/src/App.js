@@ -23,6 +23,8 @@ import ProgressAnalytics from "./pages/ProgressAnalytics";
 import TeacherAssignments from "./pages/TeacherAssignments";
 import AvatarShop from "./pages/AvatarShop";
 import SubjectQuizzes from "./pages/SubjectQuizzes";
+import LessonViewer from "./pages/LessonViewer";
+import LessonList from "./pages/LessonList";
 import { Toaster } from "./components/ui/sonner";
 
 const BACKEND_URL = "https://techquiz-fix.preview.emergentagent.com";
