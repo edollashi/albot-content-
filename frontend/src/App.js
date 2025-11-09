@@ -23,7 +23,7 @@ import ProgressAnalytics from "./pages/ProgressAnalytics";
 import TeacherAssignments from "./pages/TeacherAssignments";
 import { Toaster } from "./components/ui/sonner";
 
-const BACKEND_URL = "https://adaptive-learn-14.preview.emergentagent.com";
+const BACKEND_URL = "https://learn-albanian-3.preview.emergentagent.com";
 export const API = `${BACKEND_URL}/api`;
 
 function App() {

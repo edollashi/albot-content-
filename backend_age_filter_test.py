@@ -8,7 +8,7 @@ import json
 import re
 
 # Backend URL
-BACKEND_URL = "https://adaptive-learn-14.preview.emergentagent.com/api"
+BACKEND_URL = "https://learn-albanian-3.preview.emergentagent.com/api"
 
 # Test user
 TEST_USER_ID = "test-user-123"
