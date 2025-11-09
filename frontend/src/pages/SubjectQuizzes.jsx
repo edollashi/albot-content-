@@ -53,7 +53,13 @@ export default function SubjectQuizzes() {
     setLoading(false);
   };
 
-  const handleQuizStart = (quizId) => {
+  const handleQuizStart = (quiz) => {
+    const quizId = quiz.quiz_id || quiz.id;
+    if (!quizId) {
+      toast.error("Kuiz ID është i pavlefshëm!");
+      return;
+    }
+    
     // Use Interactive Quiz for young children
     if (user.age_group === "3-5" || user.age_group === "6-10") {
       navigate(`/interactive-quiz/${quizId}`);
