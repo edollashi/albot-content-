@@ -184,6 +184,11 @@ async def import_all():
     all_quizzes.extend(dias_lessons)
     print(f"   ✅ {len(dias_lessons)} kuize")
     
+    # Remove _id if exists (to avoid duplicates)
+    for q in all_quizzes:
+        if '_id' in q:
+            del q['_id']
+    
     # Insert
     if all_quizzes:
         await db.quizzes.insert_many(all_quizzes)
