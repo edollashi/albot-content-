@@ -78,6 +78,82 @@ export default function ParentDashboard() {
     { subject: "Kulturë", progress: 95, icon: "🎭", color: "bg-orange-500" },
   ];
 
+  // Handle sending message to teacher
+  const handleSendMessage = async () => {
+    if (!messageSubject.trim() || !messageContent.trim()) {
+      toast.error("Ju lutem plotësoni të gjitha fushat!");
+      return;
+    }
+
+    setSendingMessage(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/school/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sender_id: "parent-demo-1",
+          sender_type: "parent",
+          receiver_id: "teacher-demo-1",
+          receiver_type: "teacher",
+          student_id: selectedChild.id,
+          subject: messageSubject,
+          message: messageContent
+        })
+      });
+
+      if (response.ok) {
+        toast.success("Mesazhi u dërgua me sukses! 📨");
+        setShowMessageModal(false);
+        setMessageSubject("");
+        setMessageContent("");
+      } else {
+        toast.error("Gabim në dërgimin e mesazhit");
+      }
+    } catch (error) {
+      console.error("Error sending message:", error);
+      toast.error("Gabim në dërgimin e mesazhit");
+    }
+    setSendingMessage(false);
+  };
+
+  // Handle requesting appointment
+  const handleRequestAppointment = async () => {
+    if (!appointmentDate || !appointmentTime || !appointmentReason.trim()) {
+      toast.error("Ju lutem plotësoni të gjitha fushat!");
+      return;
+    }
+
+    setCreatingAppointment(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/school/appointments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          parent_id: "parent-demo-1",
+          teacher_id: "teacher-demo-1",
+          student_id: selectedChild.id,
+          requested_date: new Date(appointmentDate).toISOString(),
+          requested_time: appointmentTime,
+          reason: appointmentReason
+        })
+      });
+
+      if (response.ok) {
+        toast.success("Kërkesa për takim u dërgua me sukses! 📅");
+        setShowAppointmentModal(false);
+        setAppointmentDate("");
+        setAppointmentTime("10:00-11:00");
+        setAppointmentReason("");
+      } else {
+        toast.error("Gabim në krijimin e takimit");
+      }
+    } catch (error) {
+      console.error("Error creating appointment:", error);
+      toast.error("Gabim në krijimin e takimit");
+    }
+    setCreatingAppointment(false);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
       {/* Header */}
