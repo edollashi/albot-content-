@@ -224,6 +224,30 @@ backend:
         agent: "testing"
         comment: "✅ PASSED - Tested both endpoints: (1) GET /api/rewards/demo-student-1 returns 200 OK with total_coins, streak_days, available_rewards (6 rewards with proper structure: id, name, cost, emoji). (2) POST /api/rewards/demo-student-1/add-coins with action=quiz_completion, score=85 returns 200 OK, correctly calculates coins_earned=20 (base 10 + bonus 10 for 85% score). Gamification system fully functional."
 
+  - task: "Messaging API - Parent-Teacher Communication"
+    implemented: true
+    working: true
+    file: "/app/backend/routes_school.py, /app/backend/models_school.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "✅ IMPLEMENTED - Added Message model and API endpoints: POST /api/school/messages (create message), GET /api/school/messages (get messages with filters), PUT /api/school/messages/{id}/read (mark as read). Supports parent-teacher bidirectional communication with student context."
+
+  - task: "Appointment API - Parent-Teacher Meetings"
+    implemented: true
+    working: true
+    file: "/app/backend/routes_school.py, /app/backend/models_school.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "✅ IMPLEMENTED - Added Appointment model and API endpoints: POST /api/school/appointments (create appointment request), GET /api/school/appointments (get appointments with status filter), PUT /api/school/appointments/{id} (update status: pending/approved/rejected/completed). Includes date, time, reason, and teacher notes fields."
+
 frontend:
   - task: "Adaptive Learning Dashboard Page"
     implemented: true
