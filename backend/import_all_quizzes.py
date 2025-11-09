@@ -72,19 +72,78 @@ async def import_quizzes():
     all_quizzes.extend(albanian)
     print(f"   ✅ Added {len(albanian)} Albanian quizzes")
     
-    # Add more variety for 6-10 age group (create simple variations)
-    print("\n➕ ADDING EXTRA QUIZZES:")
+    # ========== GRADE 5-6 (11-14 years) ==========
+    print("\n📚 GRADE 5-6 (11-14 years):")
     
-    # Duplicate some math quizzes for practice
-    extra_math = []
-    for i, quiz in enumerate(math_unit1[:3]):  # Take first 3
-        new_quiz = quiz.copy()
-        new_quiz['quiz_id'] = f"{quiz['quiz_id']}_practice_{i+1}"
-        new_quiz['title_sq'] = f"{quiz['title_sq']} - Stërvitje {i+1}"
-        new_quiz['title_en'] = f"{quiz['title_en']} - Practice {i+1}"
-        extra_math.append(new_quiz)
-    all_quizzes.extend(extra_math)
-    print(f"   ✅ Added {len(extra_math)} extra practice quizzes")
+    # Math Grade 5
+    if hasattr(quizzes_grade5_6, 'MATH_GRADE5_QUIZZES'):
+        math5 = quizzes_grade5_6.MATH_GRADE5_QUIZZES
+        for quiz in math5:
+            quiz['age_group'] = '11-14'
+            quiz['grade'] = 5
+        all_quizzes.extend(math5)
+        print(f"   ✅ Added {len(math5)} Grade 5 math quizzes")
+    
+    # Science Grade 5-6
+    if hasattr(quizzes_grade5_6, 'SCIENCE_GRADE5_6_QUIZZES'):
+        science56 = quizzes_grade5_6.SCIENCE_GRADE5_6_QUIZZES
+        for quiz in science56:
+            quiz['age_group'] = '11-14'
+            quiz['grade'] = 5
+        all_quizzes.extend(science56)
+        print(f"   ✅ Added {len(science56)} Grade 5-6 science quizzes")
+    
+    # Albanian Grade 5-6
+    if hasattr(quizzes_grade5_6, 'ALBANIAN_GRADE5_6_QUIZZES'):
+        alb56 = quizzes_grade5_6.ALBANIAN_GRADE5_6_QUIZZES
+        for quiz in alb56:
+            quiz['age_group'] = '11-14'
+            quiz['grade'] = 5
+        all_quizzes.extend(alb56)
+        print(f"   ✅ Added {len(alb56)} Grade 5-6 Albanian quizzes")
+    
+    # ========== ADDITIONAL QUIZZES (mixed ages) ==========
+    print("\n➕ ADDITIONAL QUIZZES:")
+    
+    if hasattr(quizzes_additional, 'ADDITIONAL_MATH_QUIZZES'):
+        add_math = quizzes_additional.ADDITIONAL_MATH_QUIZZES
+        for quiz in add_math:
+            if 'age_group' not in quiz or not quiz['age_group']:
+                quiz['age_group'] = '6-10'
+            if 'grade' not in quiz or not quiz['grade']:
+                quiz['grade'] = 4
+        all_quizzes.extend(add_math)
+        print(f"   ✅ Added {len(add_math)} additional math quizzes")
+    
+    # ========== QUICK 50 QUIZZES (6-10 years) ==========
+    print("\n⚡ QUICK 50 QUIZZES (6-10 years):")
+    
+    if hasattr(quizzes_quick_50, 'QUICK_MATH_QUIZZES'):
+        quick_math = quizzes_quick_50.QUICK_MATH_QUIZZES[:10]  # Take first 10
+        for quiz in quick_math:
+            quiz['age_group'] = '6-10'
+            quiz['grade'] = 4
+        all_quizzes.extend(quick_math)
+        print(f"   ✅ Added {len(quick_math)} quick math quizzes")
+    
+    # ========== CULTURE & DIASPORA (15-18 years) ==========
+    print("\n🌍 CULTURE & DIASPORA (15-18 years):")
+    
+    if hasattr(quizzes_culture_tech_diaspora, 'CULTURE_QUIZZES'):
+        culture = quizzes_culture_tech_diaspora.CULTURE_QUIZZES
+        for quiz in culture:
+            quiz['age_group'] = '15-18'
+            quiz['grade'] = 11
+        all_quizzes.extend(culture)
+        print(f"   ✅ Added {len(culture)} culture quizzes")
+    
+    if hasattr(quizzes_culture_tech_diaspora, 'TECHNOLOGY_QUIZZES'):
+        tech = quizzes_culture_tech_diaspora.TECHNOLOGY_QUIZZES
+        for quiz in tech:
+            quiz['age_group'] = '15-18'
+            quiz['grade'] = 11
+        all_quizzes.extend(tech)
+        print(f"   ✅ Added {len(tech)} technology quizzes")
     
     # Insert all
     if all_quizzes:
