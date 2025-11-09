@@ -1142,7 +1142,7 @@ def test_new_school_apis():
             data = response.json()
             print_success("✅ Grades API accessible")
             
-            if "id" in data and "grade" in data:
+            if "id" in data and "grade_value" in data:
                 print_success("✅ Grade record created with proper structure")
                 print_info(f"Grade ID: {data.get('id')}")
                 print_info(f"Grade: {data.get('grade')}")
