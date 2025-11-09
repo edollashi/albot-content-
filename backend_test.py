@@ -1145,7 +1145,7 @@ def test_new_school_apis():
             if "id" in data and "grade_value" in data:
                 print_success("✅ Grade record created with proper structure")
                 print_info(f"Grade ID: {data.get('id')}")
-                print_info(f"Grade: {data.get('grade')}")
+                print_info(f"Grade: {data.get('grade_value')}")
             else:
                 print_error("❌ Grade record missing required fields")
                 return False
