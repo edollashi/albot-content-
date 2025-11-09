@@ -277,13 +277,6 @@ async def get_quiz_by_id(quiz_id: str):
         raise HTTPException(status_code=404, detail="Quiz not found")
     return quiz
 
-@api_router.get("/quizzes/{quiz_id}", response_model=Quiz)
-async def get_quiz(quiz_id: str):
-    quiz = await db.quizzes.find_one({"id": quiz_id}, {"_id": 0})
-    if not quiz:
-        raise HTTPException(status_code=404, detail="Quiz not found")
-    return quiz
-
 # Submit quiz
 @api_router.post("/quizzes/submit")
 async def submit_quiz(submission: QuizSubmission):
