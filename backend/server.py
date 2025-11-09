@@ -76,7 +76,8 @@ class Question(BaseModel):
 
 class Quiz(BaseModel):
     model_config = ConfigDict(extra="ignore")
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    quiz_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    id: Optional[str] = None  # For backwards compatibility
     module_id: str
     theme_id: str
     title_sq: str
@@ -85,6 +86,7 @@ class Quiz(BaseModel):
     difficulty: str  # "easy", "medium", "hard"
     age_group: Optional[str] = None  # "3-5", "6-10", "11-14", "15-18"
     grade: Optional[Union[int, str]] = None  # Grade level, int or "preschool"
+    subject_id: Optional[str] = None  # Subject classification
 
 class QuizSubmission(BaseModel):
     user_id: str
