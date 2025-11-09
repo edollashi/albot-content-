@@ -155,6 +155,25 @@ export default function SubjectSelection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {/* AI Quiz Creator - Special Card */}
+            <div
+              onClick={() => navigate("/ai-quiz-creator")}
+              className="bg-gradient-to-br from-purple-600 via-pink-600 to-blue-600 rounded-3xl shadow-2xl hover:shadow-3xl p-8 cursor-pointer transform hover:-translate-y-2 transition-all animate-fadeIn border-4 border-white"
+            >
+              <div className="text-center">
+                <div className="text-6xl mb-4">🤖✨</div>
+                <h3 className="text-2xl font-black text-white mb-2" style={{fontFamily: 'Fredoka'}}>
+                  KUIZ ME AI
+                </h3>
+                <p className="text-white/90 text-sm font-semibold mb-3">
+                  {user.language === "sq" ? "Krijo kuiz të personalizuar për çdo temë!" : "Create custom quiz for any topic!"}
+                </p>
+                <div className="mt-4 bg-white/20 rounded-full py-2 px-4 inline-block">
+                  <span className="text-white font-bold">✨ AI POWERED</span>
+                </div>
+              </div>
+            </div>
+
             {/* Times Table Rock Stars - Special Card */}
             <div
               data-testid="timestable-card"
