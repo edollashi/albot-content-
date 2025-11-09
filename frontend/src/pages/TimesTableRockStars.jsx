@@ -29,26 +29,49 @@ export default function TimesTableRockStars() {
   }, [timeLeft, gameStarted]);
 
   const generateQuestion = () => {
-    if (!selectedTable) return;
-    const num1 = selectedTable;
+    if (!selectedTables || selectedTables.length === 0) return;
+    // Pick a random table from selected tables
+    const randomTable = selectedTables[Math.floor(Math.random() * selectedTables.length)];
+    const num1 = randomTable;
     const num2 = Math.floor(Math.random() * 12) + 1;
     setCurrentQuestion({ num1, num2, answer: num1 * num2 });
   };
 
-  const startGame = (mode, table) => {
+  const startGame = (mode) => {
+    if (selectedTables.length === 0) {
+      alert('Zgjidh të paktën një tabelë!');
+      return;
+    }
+    
     setGameMode(mode);
-    setSelectedTable(table);
     setScore(0);
     setStreak(0);
     setQuestionsAnswered(0);
     setTimeLeft(mode === 'test' ? 60 : mode === 'challenge' ? 120 : 300);
     
-    // Generate first question immediately
-    const num1 = table;
+    // Generate first question immediately from selected tables
+    const randomTable = selectedTables[Math.floor(Math.random() * selectedTables.length)];
+    const num1 = randomTable;
     const num2 = Math.floor(Math.random() * 12) + 1;
     setCurrentQuestion({ num1, num2, answer: num1 * num2 });
     
     setGameStarted(true);
+  };
+
+  const toggleTableSelection = (table) => {
+    if (selectedTables.includes(table)) {
+      setSelectedTables(selectedTables.filter(t => t !== table));
+    } else {
+      setSelectedTables([...selectedTables, table]);
+    }
+  };
+
+  const selectAllTables = () => {
+    setSelectedTables([...tables]);
+  };
+
+  const clearSelection = () => {
+    setSelectedTables([]);
   };
 
   const checkAnswer = () => {
