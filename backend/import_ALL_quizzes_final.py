@@ -38,8 +38,10 @@ async def import_all():
     
     # ========== PRESCHOOL (3-5) ==========
     print("📚 PRESCHOOL (3-5 vjeç):")
-    pre = quizzes_preschool.PRESCHOOL_QUIZZES
+    pre = copy.deepcopy(quizzes_preschool.PRESCHOOL_QUIZZES)
     for q in pre:
+        if '_id' in q:
+            del q['_id']
         q['age_group'] = '3-5'
         q['grade'] = 0
     all_quizzes.extend(pre)
