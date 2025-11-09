@@ -20,6 +20,10 @@ import quizzes_preschool
 import quizzes_math_grade4
 import quizzes_science_grade4
 import quizzes_albanian_grade4
+import quizzes_grade5_6
+import quizzes_additional
+import quizzes_quick_50
+import quizzes_culture_tech_diaspora
 
 async def import_quizzes():
     """Import all quizzes from Python files"""
