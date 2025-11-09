@@ -18,8 +18,13 @@ from models_school import (
     Message, MessageCreate,
     Appointment, AppointmentCreate, AppointmentUpdate,
     AvatarItem, UserAvatar, AvatarItemPurchase, AvatarItemEquip, CoinsTransaction,
+    Attendance, AttendanceCreate,
+    Grade, GradeCreate,
+    Notification, NotificationCreate,
+    DictionaryEntry,
     CURRICULUM_HOURS
 )
+import uuid
 
 # MongoDB connection (imported from main server)
 mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
