@@ -422,10 +422,13 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Messaging API - Parent-Teacher Communication"
-    - "Appointment API - Parent-Teacher Meetings"
-    - "Assignment System Verification"
-  stuck_tasks: []
+    - "Avatar Shop System"
+    - "Dashboard - Coins & Shop Integration"
+    - "Quiz Completion - Coins Reward"
+  stuck_tasks:
+    - "Avatar Shop System"
+    - "Dashboard - Coins & Shop Integration"
+    - "Quiz Completion - Coins Reward"
   test_all: false
   test_priority: "high_first"
 
