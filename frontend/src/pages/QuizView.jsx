@@ -133,6 +133,33 @@ export default function QuizView() {
       setResult(response.data);
       setShowResult(true);
       
+      // Award coins based on score
+      const score = response.data.score;
+      const total = response.data.total;
+      const percentage = response.data.percentage;
+      
+      // Calculate coins: base 10 + bonus for high scores
+      let coinsEarned = 10;
+      if (percentage >= 90) coinsEarned = 30;
+      else if (percentage >= 80) coinsEarned = 25;
+      else if (percentage >= 70) coinsEarned = 20;
+      else if (percentage >= 60) coinsEarned = 15;
+      
+      // Award coins via API
+      try {
+        const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learn-albanian-3.preview.emergentagent.com";
+        await fetch(`${BACKEND_URL}/api/school/avatar/${user.id}/add-coins?amount=${coinsEarned}&source=quiz_completion&description=Kuiz i plotësuar: ${quiz.title_sq}&quiz_score=${percentage}`, {
+          method: "POST"
+        });
+        
+        // Show coins notification
+        setTimeout(() => {
+          toast.success(`🎉 Fitove ${coinsEarned} monedha! 🪙`);
+        }, 1000);
+      } catch (coinError) {
+        console.error("Error awarding coins:", coinError);
+      }
+      
       // Trigger confetti for good scores
       if (response.data.percentage >= 80) {
         confetti({
