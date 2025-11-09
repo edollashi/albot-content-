@@ -26,7 +26,18 @@ export default function SubjectSelection() {
   useEffect(() => {
     const userData = localStorage.getItem("albot_user");
     if (!userData) {
-      navigate("/");
+      // Create demo user for testing
+      const demoUser = {
+        id: "demo-user-" + Date.now(),
+        name: "Demo User",
+        age_group: "6-10",
+        language: "sq",
+        role: "student"
+      };
+      localStorage.setItem("albot_user", JSON.stringify(demoUser));
+      setUser(demoUser);
+      loadSubjects(demoUser.age_group);
+      toast.info("Duke përdorur modalitetin demo - Regjistrohu për të ruajtur progresin!");
       return;
     }
     
