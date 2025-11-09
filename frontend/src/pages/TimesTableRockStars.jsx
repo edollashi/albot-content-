@@ -7,7 +7,7 @@ import { Trophy, Star, Zap, Target, Clock, ArrowLeft } from 'lucide-react';
 export default function TimesTableRockStars() {
   const navigate = useNavigate();
   const [gameMode, setGameMode] = useState(null); // 'practice', 'challenge', 'test'
-  const [selectedTable, setSelectedTable] = useState(null);
+  const [selectedTables, setSelectedTables] = useState([]); // Changed to array for multiple selection
   const [currentQuestion, setCurrentQuestion] = useState(null);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(60);
