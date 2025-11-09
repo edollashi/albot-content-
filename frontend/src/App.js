@@ -25,7 +25,7 @@ import AvatarShop from "./pages/AvatarShop";
 import SubjectQuizzes from "./pages/SubjectQuizzes";
 import { Toaster } from "./components/ui/sonner";
 
-const BACKEND_URL = "https://learn-albanian-3.preview.emergentagent.com";
+const BACKEND_URL = "https://techquiz-fix.preview.emergentagent.com";
 export const API = `${BACKEND_URL}/api`;
 
 function App() {

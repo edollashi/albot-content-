@@ -9,7 +9,7 @@ import os
 from datetime import datetime
 
 # Load backend URL from environment
-BACKEND_URL = "https://learn-albanian-3.preview.emergentagent.com/api"
+BACKEND_URL = "https://techquiz-fix.preview.emergentagent.com/api"
 
 # Test user
 TEST_USER_ID = "demo-student-1"

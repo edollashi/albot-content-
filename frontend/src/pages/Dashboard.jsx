@@ -6,7 +6,7 @@ import { Button } from "../components/ui/button";
 import { ArrowLeft, Trophy, Star, Award, TrendingUp, Brain, Zap, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learn-albanian-3.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://techquiz-fix.preview.emergentagent.com";
 
 export default function Dashboard() {
   const { userId } = useParams();
