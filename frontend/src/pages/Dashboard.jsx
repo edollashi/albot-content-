@@ -31,6 +31,13 @@ export default function Dashboard() {
     try {
       const response = await axios.get(`${API}/progress/${userId}`);
       setProgressData(response.data);
+      
+      // Load avatar data
+      const avatarRes = await fetch(`${BACKEND_URL}/api/school/avatar/${userId}`);
+      if (avatarRes.ok) {
+        const avatarData = await avatarRes.json();
+        setAvatar(avatarData);
+      }
     } catch (error) {
       console.error(error);
       toast.error("Loading error");
