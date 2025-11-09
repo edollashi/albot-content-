@@ -284,29 +284,40 @@ export default function TimesTableRockStars() {
       <div className="min-h-screen bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 p-6">
         <div className="max-w-4xl mx-auto">
           {/* Stats Header */}
-          <div className="grid grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-5 gap-3 mb-8">
             <Card className="bg-white/90">
-              <CardContent className="pt-4 text-center">
-                <Clock className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-                <div className="text-3xl font-black">{timeLeft}s</div>
+              <CardContent className="pt-3 text-center">
+                <Clock className="w-6 h-6 mx-auto mb-1 text-blue-600" />
+                <div className="text-2xl font-black">{timeLeft}s</div>
+                <div className="text-xs text-gray-600">Koha</div>
               </CardContent>
             </Card>
             <Card className="bg-white/90">
-              <CardContent className="pt-4 text-center">
-                <Trophy className="w-8 h-8 mx-auto mb-2 text-yellow-600" />
-                <div className="text-3xl font-black">{score}</div>
+              <CardContent className="pt-3 text-center">
+                <Trophy className="w-6 h-6 mx-auto mb-1 text-yellow-600" />
+                <div className="text-2xl font-black">{score}</div>
+                <div className="text-xs text-gray-600">Pikët</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-green-100 border-2 border-green-500">
+              <CardContent className="pt-3 text-center">
+                <div className="text-3xl mb-1">✅</div>
+                <div className="text-2xl font-black text-green-600">{correctAnswers}</div>
+                <div className="text-xs text-green-700 font-bold">Saktë</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-red-100 border-2 border-red-500">
+              <CardContent className="pt-3 text-center">
+                <div className="text-3xl mb-1">❌</div>
+                <div className="text-2xl font-black text-red-600">{wrongAnswers}</div>
+                <div className="text-xs text-red-700 font-bold">Gabim</div>
               </CardContent>
             </Card>
             <Card className="bg-white/90">
-              <CardContent className="pt-4 text-center">
-                <Zap className="w-8 h-8 mx-auto mb-2 text-orange-600" />
-                <div className="text-3xl font-black">{streak}🔥</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-white/90">
-              <CardContent className="pt-4 text-center">
-                <Target className="w-8 h-8 mx-auto mb-2 text-green-600" />
-                <div className="text-3xl font-black">{questionsAnswered}</div>
+              <CardContent className="pt-3 text-center">
+                <Zap className="w-6 h-6 mx-auto mb-1 text-orange-600" />
+                <div className="text-2xl font-black">{streak}🔥</div>
+                <div className="text-xs text-gray-600">Streak</div>
               </CardContent>
             </Card>
           </div>
