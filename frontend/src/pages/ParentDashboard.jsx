@@ -44,6 +44,19 @@ export default function ParentDashboard() {
   ]);
 
   const [selectedChild, setSelectedChild] = useState(children[0]);
+  
+  // Messaging state
+  const [showMessageModal, setShowMessageModal] = useState(false);
+  const [messageSubject, setMessageSubject] = useState("");
+  const [messageContent, setMessageContent] = useState("");
+  const [sendingMessage, setSendingMessage] = useState(false);
+  
+  // Appointment state
+  const [showAppointmentModal, setShowAppointmentModal] = useState(false);
+  const [appointmentDate, setAppointmentDate] = useState("");
+  const [appointmentTime, setAppointmentTime] = useState("10:00-11:00");
+  const [appointmentReason, setAppointmentReason] = useState("");
+  const [creatingAppointment, setCreatingAppointment] = useState(false);
 
   const recentActivities = [
     { date: "2024-11-07", subject: "Matematikë", quiz: "Thyesat", score: 95, icon: "🔢" },
