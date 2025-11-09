@@ -918,6 +918,34 @@ def test_tech_quiz_system():
         return False
 
 
+def run_tech_quiz_tests():
+    """Run only the Technology & Coding quiz tests"""
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBOT EDU - Technology & Coding Quiz Testing{RESET}")
+    print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    result = test_tech_quiz_system()
+    
+    # Print summary
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}TECH QUIZ TEST SUMMARY{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    if result:
+        print(f"{GREEN}✓ Technology & Coding Quiz System: PASSED{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+        print(f"{GREEN}TECH QUIZ TEST PASSED! ✅{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+    else:
+        print(f"{RED}✗ Technology & Coding Quiz System: FAILED{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+        print(f"{RED}TECH QUIZ TEST FAILED! ❌{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+    
+    return result
+
+
 def run_all_tests():
     """Run all backend tests"""
     print(f"\n{BLUE}{'='*80}{RESET}")
@@ -927,6 +955,9 @@ def run_all_tests():
     print(f"{BLUE}{'='*80}{RESET}")
     
     results = {}
+    
+    # Run tech quiz test first (priority)
+    results["Technology & Coding Quiz System"] = test_tech_quiz_system()
     
     # Run existing tests
     results["AI Quiz Generation"] = test_ai_quiz_generation()
