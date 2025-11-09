@@ -444,23 +444,343 @@ def test_add_coins():
         return False
 
 
+def test_messaging_system():
+    """Test Messaging System endpoints"""
+    print_test_header("Messaging System - School Communication")
+    
+    try:
+        # Test data as specified in review request
+        message_data = {
+            "sender_id": "parent-demo",
+            "sender_type": "parent",
+            "receiver_id": "teacher-demo", 
+            "receiver_type": "teacher",
+            "student_id": "student-demo",
+            "subject": "Test Subject",
+            "message": "Test message content"
+        }
+        
+        print_info("Testing POST /api/school/messages - Create message")
+        
+        # Create message
+        response = requests.post(
+            f"{BACKEND_URL}/school/messages",
+            json=message_data,
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            data = response.json()
+            print_success("Message creation endpoint accessible")
+            
+            # Validate response structure
+            required_fields = ["id", "created_at", "read"]
+            missing_fields = [f for f in required_fields if f not in data]
+            
+            if not missing_fields:
+                print_success("Message has all required fields")
+                print_info(f"Message ID: {data.get('id')}")
+                print_info(f"Read status: {data.get('read')}")
+                message_id = data.get('id')
+            else:
+                print_error(f"Message missing fields: {missing_fields}")
+                return False
+            
+            # Test GET messages
+            print_info("Testing GET /api/school/messages - Get messages for parent")
+            
+            response = requests.get(
+                f"{BACKEND_URL}/school/messages",
+                params={"user_id": "parent-demo", "user_type": "parent"},
+                timeout=15
+            )
+            
+            if response.status_code == 200:
+                messages = response.json()
+                print_success("Get messages endpoint accessible")
+                
+                if isinstance(messages, list):
+                    print_success(f"Retrieved {len(messages)} messages")
+                else:
+                    print_error("Messages response is not a list")
+                    return False
+            else:
+                print_error(f"Get messages failed: {response.status_code}")
+                return False
+            
+            # Test mark as read
+            if message_id:
+                print_info(f"Testing PUT /api/school/messages/{message_id}/read - Mark as read")
+                
+                response = requests.put(
+                    f"{BACKEND_URL}/school/messages/{message_id}/read",
+                    timeout=15
+                )
+                
+                if response.status_code == 200:
+                    result = response.json()
+                    if result.get("success"):
+                        print_success("Mark as read endpoint working")
+                    else:
+                        print_error("Mark as read failed")
+                        return False
+                else:
+                    print_error(f"Mark as read failed: {response.status_code}")
+                    return False
+            
+            print_success("✅ Messaging System test PASSED")
+            return True
+            
+        else:
+            print_error(f"Message creation failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+            
+    except Exception as e:
+        print_error(f"Messaging test failed with exception: {str(e)}")
+        return False
+
+
+def test_appointment_system():
+    """Test Appointment System endpoints"""
+    print_test_header("Appointment System - Parent-Teacher Meetings")
+    
+    try:
+        # Test data as specified in review request
+        appointment_data = {
+            "parent_id": "parent-demo",
+            "teacher_id": "teacher-demo",
+            "student_id": "student-demo",
+            "requested_date": "2024-11-20T10:00:00Z",
+            "requested_time": "10:00-11:00",
+            "reason": "Discuss grades"
+        }
+        
+        print_info("Testing POST /api/school/appointments - Create appointment")
+        
+        # Create appointment
+        response = requests.post(
+            f"{BACKEND_URL}/school/appointments",
+            json=appointment_data,
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            data = response.json()
+            print_success("Appointment creation endpoint accessible")
+            
+            # Validate response structure
+            required_fields = ["id", "status", "created_at"]
+            missing_fields = [f for f in required_fields if f not in data]
+            
+            if not missing_fields:
+                print_success("Appointment has all required fields")
+                print_info(f"Appointment ID: {data.get('id')}")
+                print_info(f"Status: {data.get('status')}")
+                
+                if data.get('status') == 'pending':
+                    print_success("Appointment status correctly set to 'pending'")
+                else:
+                    print_warning(f"Expected status 'pending', got '{data.get('status')}'")
+                
+                appointment_id = data.get('id')
+            else:
+                print_error(f"Appointment missing fields: {missing_fields}")
+                return False
+            
+            # Test GET appointments for parent
+            print_info("Testing GET /api/school/appointments - Get parent appointments")
+            
+            response = requests.get(
+                f"{BACKEND_URL}/school/appointments",
+                params={"user_id": "parent-demo", "user_type": "parent"},
+                timeout=15
+            )
+            
+            if response.status_code == 200:
+                appointments = response.json()
+                print_success("Get parent appointments endpoint accessible")
+                
+                if isinstance(appointments, list):
+                    print_success(f"Retrieved {len(appointments)} appointments for parent")
+                else:
+                    print_error("Appointments response is not a list")
+                    return False
+            else:
+                print_error(f"Get parent appointments failed: {response.status_code}")
+                return False
+            
+            # Test GET appointments for teacher with status filter
+            print_info("Testing GET /api/school/appointments - Get teacher pending appointments")
+            
+            response = requests.get(
+                f"{BACKEND_URL}/school/appointments",
+                params={"user_id": "teacher-demo", "user_type": "teacher", "status": "pending"},
+                timeout=15
+            )
+            
+            if response.status_code == 200:
+                appointments = response.json()
+                print_success("Get teacher appointments endpoint accessible")
+                
+                if isinstance(appointments, list):
+                    print_success(f"Retrieved {len(appointments)} pending appointments for teacher")
+                else:
+                    print_error("Teacher appointments response is not a list")
+                    return False
+            else:
+                print_error(f"Get teacher appointments failed: {response.status_code}")
+                return False
+            
+            # Test update appointment status
+            if appointment_id:
+                print_info(f"Testing PUT /api/school/appointments/{appointment_id} - Update status")
+                
+                update_data = {
+                    "status": "approved",
+                    "teacher_notes": "Approved",
+                    "location": "Room 101"
+                }
+                
+                response = requests.put(
+                    f"{BACKEND_URL}/school/appointments/{appointment_id}",
+                    json=update_data,
+                    timeout=15
+                )
+                
+                if response.status_code == 200:
+                    updated_appointment = response.json()
+                    if updated_appointment.get("status") == "approved":
+                        print_success("Appointment status update working")
+                        print_info(f"Updated status: {updated_appointment.get('status')}")
+                        print_info(f"Teacher notes: {updated_appointment.get('teacher_notes')}")
+                        print_info(f"Location: {updated_appointment.get('location')}")
+                    else:
+                        print_error("Appointment status not updated correctly")
+                        return False
+                else:
+                    print_error(f"Appointment update failed: {response.status_code}")
+                    return False
+            
+            print_success("✅ Appointment System test PASSED")
+            return True
+            
+        else:
+            print_error(f"Appointment creation failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+            
+    except Exception as e:
+        print_error(f"Appointment test failed with exception: {str(e)}")
+        return False
+
+
+def test_assignment_system():
+    """Test Assignment System endpoints"""
+    print_test_header("Assignment System - Teacher Assignments")
+    
+    try:
+        # First test getting classes
+        print_info("Testing GET /api/school/classes - Get classes for school")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/school/classes",
+            params={"school_id": "test-school-1"},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            classes = response.json()
+            print_success("Get classes endpoint accessible")
+            
+            if isinstance(classes, list):
+                print_success(f"Retrieved {len(classes)} classes")
+            else:
+                print_error("Classes response is not a list")
+                return False
+        else:
+            print_error(f"Get classes failed: {response.status_code}")
+            return False
+        
+        # Test creating assignment
+        print_info("Testing POST /api/school/assignments - Create assignment")
+        
+        assignment_data = {
+            "teacher_id": "teacher-demo",
+            "class_id": "test-class-4a",
+            "quiz_ids": ["quiz-test-1"],
+            "title_sq": "Detyra Javore",
+            "title_en": "Weekly Assignment",
+            "due_date": "2024-11-20T23:59:59Z"
+        }
+        
+        response = requests.post(
+            f"{BACKEND_URL}/school/assignments",
+            json=assignment_data,
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            data = response.json()
+            print_success("Assignment creation endpoint accessible")
+            
+            # Validate response structure
+            required_fields = ["id", "teacher_id", "class_id", "quiz_ids", "title_sq", "title_en"]
+            missing_fields = [f for f in required_fields if f not in data]
+            
+            if not missing_fields:
+                print_success("Assignment has all required fields")
+                print_info(f"Assignment ID: {data.get('id')}")
+                print_info(f"Title (SQ): {data.get('title_sq')}")
+                print_info(f"Title (EN): {data.get('title_en')}")
+                print_info(f"Quiz IDs: {data.get('quiz_ids')}")
+            else:
+                print_error(f"Assignment missing fields: {missing_fields}")
+                return False
+            
+            print_success("✅ Assignment System test PASSED")
+            return True
+            
+        else:
+            print_error(f"Assignment creation failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+            
+    except Exception as e:
+        print_error(f"Assignment test failed with exception: {str(e)}")
+        return False
+
+
 def run_all_tests():
     """Run all backend tests"""
     print(f"\n{BLUE}{'='*80}{RESET}")
-    print(f"{BLUE}ALBOT EDU - Advanced Features Backend Testing{RESET}")
+    print(f"{BLUE}ALBOT EDU - Backend Testing (Advanced + School Features){RESET}")
     print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
     print(f"{BLUE}Test User: {TEST_USER_ID}{RESET}")
     print(f"{BLUE}{'='*80}{RESET}")
     
     results = {}
     
-    # Run all tests
+    # Run existing tests
     results["AI Quiz Generation"] = test_ai_quiz_generation()
     results["Adaptive Recommendations"] = test_adaptive_recommendations()
     results["Next Adaptive Quiz"] = test_next_adaptive_quiz()
     results["Mastery Progress"] = test_mastery_progress()
     results["Rewards System"] = test_rewards_system()
     results["Add Coins"] = test_add_coins()
+    
+    # Run new school system tests
+    results["Messaging System"] = test_messaging_system()
+    results["Appointment System"] = test_appointment_system()
+    results["Assignment System"] = test_assignment_system()
     
     # Print summary
     print(f"\n{BLUE}{'='*80}{RESET}")
