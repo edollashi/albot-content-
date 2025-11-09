@@ -657,16 +657,6 @@ async def initialize_data():
             "age_groups": ["6-10", "11-14", "15-18"],
             "icon": "laptop",
             "order": 5
-        },
-        {
-            "id": "diaspora",
-            "name_sq": "Diaspora - Gjuha Shqipe me Dashuri",
-            "name_en": "Diaspora - Albanian with Love",
-            "description_sq": "Ruaj gjuhën dhe kulturën shqiptare",
-            "description_en": "Preserve Albanian language and culture",
-            "age_groups": ["3-5", "6-10", "11-14", "15-18"],
-            "icon": "heart",
-            "order": 6
         }
     ]
     
