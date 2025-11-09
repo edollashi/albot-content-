@@ -1001,4 +1001,8 @@ def run_all_tests():
 
 
 if __name__ == "__main__":
-    results = run_all_tests()
+    # Run tech quiz tests specifically as requested
+    tech_result = run_tech_quiz_tests()
+    
+    # Optionally run all tests for comprehensive coverage
+    # results = run_all_tests()
