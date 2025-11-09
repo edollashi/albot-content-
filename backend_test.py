@@ -1085,9 +1085,10 @@ def test_new_school_apis():
         attendance_data = {
             "student_id": "demo-student-1",
             "class_id": "test-class-4a",
+            "teacher_id": "teacher-demo",
             "date": "2024-11-15",
-            "status": "present",
-            "teacher_id": "teacher-demo"
+            "attendance_type": "daily",  # Required field
+            "status": "present"
         }
         
         response = requests.post(
