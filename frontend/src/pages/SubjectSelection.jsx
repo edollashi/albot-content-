@@ -60,20 +60,8 @@ export default function SubjectSelection() {
   };
 
   const handleSubjectClick = async (subjectId) => {
-    try {
-      const response = await axios.get(`${API}/modules`, {
-        params: { subject_id: subjectId }
-      });
-      
-      if (response.data.length === 0) {
-        toast.info(user?.language === "sq" ? "Së shpejti!" : "Coming soon!");
-        return;
-      }
-      
-      navigate(`/module/${response.data[0].id}`, { state: { subject: subjectId } });
-    } catch (error) {
-      console.error(error);
-    }
+    // Navigate directly to subject quizzes page (shows ALL quizzes for that subject)
+    navigate(`/subject/${subjectId}/quizzes`);
   };
 
   const filteredSubjects = subjects.filter(s => {
