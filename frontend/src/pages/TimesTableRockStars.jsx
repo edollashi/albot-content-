@@ -95,8 +95,26 @@ export default function TimesTableRockStars() {
     }
   };
 
-  const endGame = () => {
+  const endGame = async () => {
     setGameStarted(false);
+    
+    // Award coins based on performance
+    const coinsPerQuestion = 5;
+    const coinsEarned = questionsAnswered * coinsPerQuestion;
+    
+    // Award coins if user is logged in
+    const userData = localStorage.getItem("albot_user");
+    if (userData && coinsEarned > 0) {
+      try {
+        const user = JSON.parse(userData);
+        const BACKEND_URL = "https://learn-albanian-3.preview.emergentagent.com";
+        await fetch(`${BACKEND_URL}/api/school/avatar/${user.id}/add-coins?amount=${coinsEarned}&source=times_table&description=Times Table Rock Stars: ${questionsAnswered} pyetje të sakta&quiz_score=${score}`, {
+          method: "POST"
+        });
+      } catch (error) {
+        console.error("Error awarding coins:", error);
+      }
+    }
   };
 
   // Main Menu
