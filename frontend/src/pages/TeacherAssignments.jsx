@@ -78,31 +78,52 @@ export default function TeacherAssignments() {
     }
 
     try {
-      // In real app, this would POST to backend
-      const newAssignment = {
-        id: `assignment-${Date.now()}`,
-        title: formData.title,
-        description: formData.description,
-        quiz_id: formData.quiz_id,
-        class_id: formData.class_id,
-        due_date: formData.due_date,
-        created_at: new Date().toISOString(),
-        status: "active"
-      };
-
-      // Add to state
-      setAssignments([newAssignment, ...assignments]);
-      
-      toast.success("Detyra u caktua me sukses! 🎉");
-      setShowCreateForm(false);
-      setFormData({
-        title: "",
-        description: "",
-        quiz_id: "",
-        class_id: "",
-        due_date: "",
-        age_group: ""
+      // POST to backend API
+      const response = await fetch(`${BACKEND_URL}/api/school/assignments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          teacher_id: teacher.id,
+          class_id: formData.class_id,
+          quiz_ids: [formData.quiz_id],
+          title_sq: formData.title,
+          title_en: formData.title,
+          description_sq: formData.description || "",
+          description_en: formData.description || "",
+          due_date: new Date(formData.due_date).toISOString()
+        })
       });
+
+      if (response.ok) {
+        const newAssignment = await response.json();
+        
+        // Get class name for display
+        const selectedClass = classes.find(c => c.id === formData.class_id);
+        const selectedQuiz = availableQuizzes.find(q => (q.id || q.quiz_id) === formData.quiz_id);
+        
+        // Add to state with display data
+        setAssignments([{
+          ...newAssignment,
+          quiz_name: selectedQuiz?.title_sq || "Kuiz",
+          class_name: selectedClass ? `Klasa ${selectedClass.grade}${selectedClass.section}` : "Klasa",
+          status: "active",
+          completed: 0,
+          total: selectedClass?.student_count || 0
+        }, ...assignments]);
+        
+        toast.success("Detyra u caktua me sukses! 🎉");
+        setShowCreateForm(false);
+        setFormData({
+          title: "",
+          description: "",
+          quiz_id: "",
+          class_id: "",
+          due_date: "",
+          age_group: ""
+        });
+      } else {
+        toast.error("Gabim në krijimin e detyrës");
+      }
     } catch (error) {
       console.error("Error creating assignment:", error);
       toast.error("Gabim në krijimin e detyrës");
