@@ -21,10 +21,12 @@ import quizzes_tech_expanded  # NEW: Expanded tech quizzes
 async def import_all_final():
     # Get MONGO_URL from environment
     mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
-    db_name = os.environ.get('DB_NAME', 'school_system')
+    db_name = os.environ.get('DB_NAME', 'albot_edu')  # Use correct database name
     
     client = AsyncIOMotorClient(mongo_url)
     db = client[db_name]
+    
+    print(f"📦 Using database: {db_name}")
     
     print("🎯 FINAL IMPORT - ALL QUIZZES with expanded tech content...")
     
