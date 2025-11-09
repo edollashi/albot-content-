@@ -77,6 +77,9 @@ function App() {
           {/* Teacher Assignments */}
           <Route path="/teacher/assignments" element={<TeacherAssignments />} />
           
+          {/* Avatar Shop */}
+          <Route path="/avatar-shop" element={<AvatarShop />} />
+          
           {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
           
