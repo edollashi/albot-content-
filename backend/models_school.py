@@ -557,3 +557,74 @@ class DictionaryEntry(BaseModel):
     etymology: Optional[str] = None  # Etimologjia/prejardhja
     part_of_speech: Optional[str] = None  # "emër", "folje", "mbiemër", "ndajfolje"
     pronunciation: Optional[str] = None  # Si shqiptohet
+
+
+# ============ LESSON MODELS (MyMaths-style) ============
+
+class LessonSlide(BaseModel):
+    """Single slide in a lesson"""
+    model_config = ConfigDict(extra="ignore")
+    slide_number: int  # 1, 2, 3...
+    slide_type: str  # "teaching", "example", "question", "practice"
+    title_sq: Optional[str] = None
+    title_en: Optional[str] = None
+    content_sq: str  # Main content/explanation
+    content_en: str
+    image_url: Optional[str] = None  # Visual aid (dominoes, number line, etc.)
+    audio_url: Optional[str] = None  # Audio explanation (play button)
+    
+    # For question slides
+    question_type: Optional[str] = None  # "fill_blank", "multiple_choice", "drag_drop", "sequence"
+    question_sq: Optional[str] = None
+    question_en: Optional[str] = None
+    options: List[str] = []  # For multiple choice
+    correct_answer: Optional[str] = None  # The correct answer
+    explanation_sq: Optional[str] = None  # Why this is correct
+    explanation_en: Optional[str] = None
+    
+    # Interactive elements
+    interactive_data: Optional[Dict] = None  # JSON for dominoes, number lines, etc.
+
+class Lesson(BaseModel):
+    """Mësimi - Interactive Lesson (MyMaths style)"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    lesson_id: str  # Unique identifier like "math_2b_doubles"
+    subject_id: str  # "math", "albanian", "science"
+    grade: int  # 1-12
+    chapter_number: str  # "2B", "3A", etc.
+    
+    # Titles
+    title_sq: str  # "Dyfishat"
+    title_en: str  # "Doubles"
+    
+    # Objectives
+    objectives_sq: List[str]  # ["Të njohë numrat çiftë", "Të përdorë dominoes"]
+    objectives_en: List[str]
+    
+    # Lesson content
+    slides: List[LessonSlide]  # 8-12 slides per lesson
+    total_questions: int  # How many practice questions
+    
+    # Metadata
+    difficulty: str = "easy"  # "easy", "medium", "hard"
+    estimated_time: int = 20  # Minutes
+    requires_calculator: bool = False  # "No calc" mode
+    
+    # Tracking
+    order: int = 1  # Order within chapter
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class LessonProgress(BaseModel):
+    """Progresi i mësimit për një student"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    lesson_id: str
+    current_slide: int = 1  # Which slide they're on
+    completed_slides: List[int] = []  # Which slides they've completed
+    answers: Dict[str, str] = {}  # {"slide_5": "answer", ...}
+    score: Optional[int] = None  # Final score if completed
+    completed: bool = False
+    started_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    completed_at: Optional[datetime] = None
