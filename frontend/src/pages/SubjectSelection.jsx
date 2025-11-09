@@ -143,6 +143,25 @@ export default function SubjectSelection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {/* MyMaths-Style Lessons - NEW FEATURE */}
+            <div
+              onClick={() => navigate(`/lessons?subject=math&grade=${user.grade || 2}`)}
+              className="bg-gradient-to-br from-green-500 via-teal-500 to-cyan-500 rounded-3xl shadow-2xl hover:shadow-3xl p-8 cursor-pointer transform hover:-translate-y-2 transition-all animate-fadeIn border-4 border-white"
+            >
+              <div className="text-center">
+                <div className="text-6xl mb-4">📚</div>
+                <h3 className="text-2xl font-black text-white mb-2" style={{fontFamily: 'Fredoka'}}>
+                  MËSIMET<br/>INTERAKTIVE
+                </h3>
+                <p className="text-white/90 text-sm font-semibold">
+                  {user.language === "sq" ? "Mëso hap-pas-hapi si në MyMaths!" : "Learn step-by-step like MyMaths!"}
+                </p>
+                <div className="mt-4 bg-white/30 rounded-full py-2 px-4 inline-block">
+                  <span className="text-white font-bold">✨ E RE!</span>
+                </div>
+              </div>
+            </div>
+
             {/* Times Table Rock Stars - Special Card */}
             <div
               data-testid="timestable-card"
