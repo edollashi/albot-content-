@@ -391,3 +391,55 @@ class AppointmentUpdate(BaseModel):
     status: str  # "approved", "rejected", "completed"
     teacher_notes: Optional[str] = None
     location: Optional[str] = None
+
+
+# ============ AVATAR & GAMIFICATION MODELS ============
+
+class AvatarItem(BaseModel):
+    """Artikuj për avatarë - rroba, aksesorë, dekorime"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name_sq: str  # "Këmishë e Kuqe"
+    name_en: str  # "Red Shirt"
+    category: str  # "body", "hair", "face", "accessory", "background"
+    image_url: str  # URL or emoji
+    cost: int  # Sa monedha kushton
+    rarity: str = "common"  # "common", "rare", "epic", "legendary"
+    description_sq: Optional[str] = None
+    description_en: Optional[str] = None
+    emoji: Optional[str] = None  # Emoji representation
+
+class UserAvatar(BaseModel):
+    """Avatari i përdoruesit"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    total_coins: int = 0  # Total monedha të fituara
+    coins_spent: int = 0  # Monedha të shpenzuara
+    available_coins: int = 0  # Monedha të disponueshme
+    owned_items: List[str] = []  # Lista e ID-ve të artikujve në pronësi
+    equipped_items: Dict[str, str] = {}  # {"body": "item-id", "hair": "item-id", ...}
+    level: int = 1
+    experience_points: int = 0
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class AvatarItemPurchase(BaseModel):
+    user_id: str
+    item_id: str
+
+class AvatarItemEquip(BaseModel):
+    user_id: str
+    item_id: str
+    category: str  # Which slot to equip to
+
+class CoinsTransaction(BaseModel):
+    """Transaksion monedhe"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    amount: int  # Positive for earning, negative for spending
+    source: str  # "quiz_completion", "times_table", "daily_bonus", "shop_purchase"
+    description: str
+    quiz_score: Optional[int] = None
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
