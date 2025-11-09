@@ -329,3 +329,114 @@ async def get_class_stats(class_id: str):
         "average_score": round(average_percentage, 1),
         "total_quizzes_completed": total_quizzes
     }
+
+
+# ============ MESSAGING ROUTES ============
+
+@router.post("/messages", response_model=Message)
+async def create_message(message: MessageCreate):
+    """Dërgo një mesazh të ri"""
+    message_obj = Message(**message.model_dump())
+    doc = message_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.messages.insert_one(doc)
+    return message_obj
+
+@router.get("/messages", response_model=List[Message])
+async def get_messages(
+    user_id: str,
+    user_type: str,  # "parent" or "teacher"
+    unread_only: bool = False
+):
+    """Merr mesazhet për një përdorues"""
+    query = {
+        "$or": [
+            {"sender_id": user_id, "sender_type": user_type},
+            {"receiver_id": user_id, "receiver_type": user_type}
+        ]
+    }
+    if unread_only:
+        query["read"] = False
+        query["receiver_id"] = user_id
+    
+    messages = await db.messages.find(query, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    for msg in messages:
+        if isinstance(msg.get('created_at'), str):
+            msg['created_at'] = datetime.fromisoformat(msg['created_at'])
+    return messages
+
+@router.put("/messages/{message_id}/read")
+async def mark_message_read(message_id: str):
+    """Shëno mesazhin si të lexuar"""
+    result = await db.messages.update_one(
+        {"id": message_id},
+        {"$set": {"read": True}}
+    )
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Message not found")
+    return {"success": True, "message": "Message marked as read"}
+
+
+# ============ APPOINTMENT ROUTES ============
+
+@router.post("/appointments", response_model=Appointment)
+async def create_appointment(appointment: AppointmentCreate):
+    """Krijo një kërkesë takimi"""
+    appt_obj = Appointment(**appointment.model_dump())
+    doc = appt_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    doc['updated_at'] = doc['updated_at'].isoformat()
+    doc['requested_date'] = doc['requested_date'].isoformat()
+    await db.appointments.insert_one(doc)
+    return appt_obj
+
+@router.get("/appointments", response_model=List[Appointment])
+async def get_appointments(
+    user_id: str,
+    user_type: str,  # "parent" or "teacher"
+    status: Optional[str] = None
+):
+    """Merr takimet për një përdorues"""
+    if user_type == "parent":
+        query = {"parent_id": user_id}
+    elif user_type == "teacher":
+        query = {"teacher_id": user_id}
+    else:
+        raise HTTPException(status_code=400, detail="Invalid user_type")
+    
+    if status:
+        query["status"] = status
+    
+    appointments = await db.appointments.find(query, {"_id": 0}).sort("requested_date", 1).to_list(1000)
+    for appt in appointments:
+        if isinstance(appt.get('created_at'), str):
+            appt['created_at'] = datetime.fromisoformat(appt['created_at'])
+        if isinstance(appt.get('updated_at'), str):
+            appt['updated_at'] = datetime.fromisoformat(appt['updated_at'])
+        if isinstance(appt.get('requested_date'), str):
+            appt['requested_date'] = datetime.fromisoformat(appt['requested_date'])
+    return appointments
+
+@router.put("/appointments/{appointment_id}", response_model=Appointment)
+async def update_appointment(appointment_id: str, update: AppointmentUpdate):
+    """Përditëso statusin e një takimi"""
+    update_data = update.model_dump(exclude_unset=True)
+    update_data['updated_at'] = datetime.now(timezone.utc).isoformat()
+    
+    result = await db.appointments.update_one(
+        {"id": appointment_id},
+        {"$set": update_data}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+    
+    appointment = await db.appointments.find_one({"id": appointment_id}, {"_id": 0})
+    if isinstance(appointment.get('created_at'), str):
+        appointment['created_at'] = datetime.fromisoformat(appointment['created_at'])
+    if isinstance(appointment.get('updated_at'), str):
+        appointment['updated_at'] = datetime.fromisoformat(appointment['updated_at'])
+    if isinstance(appointment.get('requested_date'), str):
+        appointment['requested_date'] = datetime.fromisoformat(appointment['requested_date'])
+    
+    return Appointment(**appointment)
