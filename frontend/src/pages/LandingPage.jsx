@@ -278,6 +278,33 @@ export default function LandingPage() {
           </div>
         </div>
 
+        {/* AI Quiz Creator CTA */}
+        <div className="max-w-4xl mx-auto mb-16">
+          <Card className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 border-0 shadow-2xl overflow-hidden">
+            <CardContent className="p-8 md:p-12 text-center text-white">
+              <div className="text-7xl mb-4">🤖✨</div>
+              <h2 className="text-4xl md:text-5xl font-black mb-4" style={{fontFamily: 'Fredoka'}}>
+                {language === "sq" ? "Krijo Kuizin Tënd me AI!" : "Create Your Quiz with AI!"}
+              </h2>
+              <p className="text-xl mb-8 text-white/90">
+                {language === "sq" 
+                  ? "Inteligjenca Artificiale krijon kuize të personalizuara për çdo temë dhe nivel!" 
+                  : "Artificial Intelligence creates personalized quizzes for any topic and level!"}
+              </p>
+              <Button
+                onClick={() => navigate('/ai-quiz-creator')}
+                className="h-16 px-12 text-2xl font-black bg-white text-purple-600 hover:bg-gray-100 shadow-xl"
+              >
+                <Sparkles className="w-6 h-6 mr-3" />
+                {language === "sq" ? "Provo Tani Falas!" : "Try Now for Free!"}
+              </Button>
+              <p className="text-sm mt-4 text-white/80">
+                {language === "sq" ? "✨ Pa regjistrim të nevojshëm" : "✨ No registration required"}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Role Selection Cards */}
         <div className="max-w-6xl mx-auto">
           <h3 className="text-2xl font-bold text-center mb-8 text-gray-900" style={{fontFamily: 'Fredoka'}}>
