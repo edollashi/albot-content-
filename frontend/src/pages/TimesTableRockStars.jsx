@@ -174,7 +174,7 @@ export default function TimesTableRockStars() {
   }
 
   // Game Screen
-  if (gameStarted) {
+  if (gameStarted && currentQuestion) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 p-6">
         <div className="max-w-4xl mx-auto">
@@ -210,7 +210,7 @@ export default function TimesTableRockStars() {
           <Card className="bg-white shadow-2xl mb-8">
             <CardContent className="pt-12 pb-12 text-center">
               <div className="text-9xl font-black text-purple-600 mb-8">
-                {currentQuestion?.num1} × {currentQuestion?.num2} = ?
+                {currentQuestion.num1} × {currentQuestion.num2} = ?
               </div>
               <input
                 type="number"
@@ -227,7 +227,8 @@ export default function TimesTableRockStars() {
           <div className="flex gap-4 justify-center">
             <Button
               onClick={checkAnswer}
-              className="h-20 text-3xl font-black bg-green-500 hover:bg-green-600 px-12"
+              disabled={!answer}
+              className="h-20 text-3xl font-black bg-green-500 hover:bg-green-600 px-12 disabled:opacity-50"
             >
               ✓ Kontrollo
             </Button>
