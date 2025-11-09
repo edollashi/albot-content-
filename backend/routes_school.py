@@ -441,3 +441,179 @@ async def update_appointment(appointment_id: str, update: AppointmentUpdate):
         appointment['requested_date'] = datetime.fromisoformat(appointment['requested_date'])
     
     return Appointment(**appointment)
+
+
+# ============ AVATAR & SHOP ROUTES ============
+
+@router.get("/shop/items", response_model=List[AvatarItem])
+async def get_shop_items(category: Optional[str] = None):
+    """Merr artikujt e dyqanit"""
+    query = {}
+    if category:
+        query["category"] = category
+    items = await db.avatar_items.find(query, {"_id": 0}).to_list(1000)
+    return items
+
+@router.get("/avatar/{user_id}", response_model=UserAvatar)
+async def get_user_avatar(user_id: str):
+    """Merr avatarin e përdoruesit"""
+    avatar = await db.user_avatars.find_one({"user_id": user_id}, {"_id": 0})
+    if not avatar:
+        # Create default avatar
+        default_avatar = UserAvatar(user_id=user_id)
+        doc = default_avatar.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        doc['updated_at'] = doc['updated_at'].isoformat()
+        await db.user_avatars.insert_one(doc)
+        return default_avatar
+    
+    if isinstance(avatar.get('created_at'), str):
+        avatar['created_at'] = datetime.fromisoformat(avatar['created_at'])
+    if isinstance(avatar.get('updated_at'), str):
+        avatar['updated_at'] = datetime.fromisoformat(avatar['updated_at'])
+    return UserAvatar(**avatar)
+
+@router.post("/avatar/{user_id}/add-coins")
+async def add_coins_to_avatar(user_id: str, amount: int, source: str, description: str, quiz_score: Optional[int] = None):
+    """Shto monedha në avatarin e përdoruesit"""
+    # Get or create avatar
+    avatar = await db.user_avatars.find_one({"user_id": user_id}, {"_id": 0})
+    if not avatar:
+        default_avatar = UserAvatar(user_id=user_id)
+        doc = default_avatar.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        doc['updated_at'] = doc['updated_at'].isoformat()
+        await db.user_avatars.insert_one(doc)
+        avatar = doc
+    
+    # Update coins
+    new_total = avatar.get('total_coins', 0) + amount
+    new_available = avatar.get('available_coins', 0) + amount
+    
+    await db.user_avatars.update_one(
+        {"user_id": user_id},
+        {
+            "$set": {
+                "total_coins": new_total,
+                "available_coins": new_available,
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            }
+        }
+    )
+    
+    # Record transaction
+    transaction = CoinsTransaction(
+        user_id=user_id,
+        amount=amount,
+        source=source,
+        description=description,
+        quiz_score=quiz_score
+    )
+    trans_doc = transaction.model_dump()
+    trans_doc['timestamp'] = trans_doc['timestamp'].isoformat()
+    await db.coins_transactions.insert_one(trans_doc)
+    
+    return {
+        "success": True,
+        "new_total": new_total,
+        "new_available": new_available,
+        "coins_added": amount
+    }
+
+@router.post("/avatar/purchase")
+async def purchase_avatar_item(purchase: AvatarItemPurchase):
+    """Bli një artikull për avatarin"""
+    # Get avatar
+    avatar = await db.user_avatars.find_one({"user_id": purchase.user_id}, {"_id": 0})
+    if not avatar:
+        raise HTTPException(status_code=404, detail="Avatar not found")
+    
+    # Get item
+    item = await db.avatar_items.find_one({"id": purchase.item_id}, {"_id": 0})
+    if not item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    
+    # Check if already owned
+    if purchase.item_id in avatar.get('owned_items', []):
+        raise HTTPException(status_code=400, detail="Item already owned")
+    
+    # Check coins
+    available_coins = avatar.get('available_coins', 0)
+    if available_coins < item['cost']:
+        raise HTTPException(status_code=400, detail="Not enough coins")
+    
+    # Purchase
+    new_available = available_coins - item['cost']
+    new_spent = avatar.get('coins_spent', 0) + item['cost']
+    new_owned = avatar.get('owned_items', []) + [purchase.item_id]
+    
+    await db.user_avatars.update_one(
+        {"user_id": purchase.user_id},
+        {
+            "$set": {
+                "available_coins": new_available,
+                "coins_spent": new_spent,
+                "owned_items": new_owned,
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            }
+        }
+    )
+    
+    # Record transaction
+    transaction = CoinsTransaction(
+        user_id=purchase.user_id,
+        amount=-item['cost'],
+        source="shop_purchase",
+        description=f"Purchased {item.get('name_sq', item.get('name_en'))}"
+    )
+    trans_doc = transaction.model_dump()
+    trans_doc['timestamp'] = trans_doc['timestamp'].isoformat()
+    await db.coins_transactions.insert_one(trans_doc)
+    
+    return {
+        "success": True,
+        "item_purchased": item,
+        "remaining_coins": new_available
+    }
+
+@router.post("/avatar/equip")
+async def equip_avatar_item(equip: AvatarItemEquip):
+    """Vish një artikull në avatar"""
+    # Get avatar
+    avatar = await db.user_avatars.find_one({"user_id": equip.user_id}, {"_id": 0})
+    if not avatar:
+        raise HTTPException(status_code=404, detail="Avatar not found")
+    
+    # Check if owned
+    if equip.item_id not in avatar.get('owned_items', []):
+        raise HTTPException(status_code=400, detail="Item not owned")
+    
+    # Equip
+    equipped_items = avatar.get('equipped_items', {})
+    equipped_items[equip.category] = equip.item_id
+    
+    await db.user_avatars.update_one(
+        {"user_id": equip.user_id},
+        {
+            "$set": {
+                "equipped_items": equipped_items,
+                "updated_at": datetime.now(timezone.utc).isoformat()
+            }
+        }
+    )
+    
+    return {"success": True, "equipped_items": equipped_items}
+
+@router.get("/avatar/{user_id}/transactions", response_model=List[CoinsTransaction])
+async def get_coins_history(user_id: str, limit: int = 50):
+    """Merr historinë e monedhave"""
+    transactions = await db.coins_transactions.find(
+        {"user_id": user_id},
+        {"_id": 0}
+    ).sort("timestamp", -1).to_list(limit)
+    
+    for trans in transactions:
+        if isinstance(trans.get('timestamp'), str):
+            trans['timestamp'] = datetime.fromisoformat(trans['timestamp'])
+    
+    return transactions
