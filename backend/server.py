@@ -240,6 +240,9 @@ async def get_quizzes(
     if subject_id:
         query["subject_id"] = subject_id
     
+    logger.info(f"GET /quizzes - Params: module_id={module_id}, theme_id={theme_id}, subject_id={subject_id}, age_group={age_group}")
+    logger.info(f"Base query: {query}")
+    
     # Try filtering by age_group, but if no results, return all for module
     if age_group:
         # Build age filter
@@ -271,8 +274,12 @@ async def get_quizzes(
         else:
             age_query = query
         
+        logger.info(f"Age query: {age_query}")
+        
         # Try age-filtered query first
         quizzes = await db.quizzes.find(age_query, {"_id": 0}).to_list(100)
+        
+        logger.info(f"Found {len(quizzes)} quizzes with age filter")
         
         # For age 3-5, NEVER fallback to harder quizzes - only show age-appropriate ones
         if not quizzes and age_group != "3-5" and (module_id or theme_id):
@@ -282,7 +289,9 @@ async def get_quizzes(
         return quizzes
     
     # No age group filtering
+    logger.info(f"No age group, using query: {query}")
     quizzes = await db.quizzes.find(query, {"_id": 0}).to_list(100)
+    logger.info(f"Found {len(quizzes)} quizzes")
     return quizzes
 
 @api_router.get("/quizzes/{quiz_id}", response_model=Quiz)
