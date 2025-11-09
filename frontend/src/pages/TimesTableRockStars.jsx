@@ -38,15 +38,22 @@ export default function TimesTableRockStars() {
   const startGame = (mode, table) => {
     setGameMode(mode);
     setSelectedTable(table);
-    setGameStarted(true);
     setScore(0);
     setStreak(0);
     setQuestionsAnswered(0);
     setTimeLeft(mode === 'test' ? 60 : mode === 'challenge' ? 120 : 300);
-    generateQuestion();
+    
+    // Generate first question immediately
+    const num1 = table;
+    const num2 = Math.floor(Math.random() * 12) + 1;
+    setCurrentQuestion({ num1, num2, answer: num1 * num2 });
+    
+    setGameStarted(true);
   };
 
   const checkAnswer = () => {
+    if (!currentQuestion || !answer) return; // Safety check
+    
     if (parseInt(answer) === currentQuestion.answer) {
       setScore(score + 10 + (streak * 2));
       setStreak(streak + 1);
@@ -55,7 +62,13 @@ export default function TimesTableRockStars() {
       setStreak(0);
     }
     setAnswer('');
-    generateQuestion();
+    
+    // Generate next question
+    if (selectedTable) {
+      const num1 = selectedTable;
+      const num2 = Math.floor(Math.random() * 12) + 1;
+      setCurrentQuestion({ num1, num2, answer: num1 * num2 });
+    }
   };
 
   const endGame = () => {
