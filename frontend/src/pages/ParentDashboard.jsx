@@ -6,8 +6,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs"
 import { 
   User, Trophy, TrendingUp, Calendar, BookOpen, 
   CheckCircle, Clock, Star, Award, MessageCircle,
-  BarChart3, Target, Brain
+  BarChart3, Target, Brain, Send
 } from "lucide-react";
+import { toast } from "sonner";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learn-albanian-3.preview.emergentagent.com";
 
 export default function ParentDashboard() {
   const navigate = useNavigate();
