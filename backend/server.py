@@ -225,7 +225,7 @@ async def get_module(module_id: str):
     return module
 
 # Quiz routes
-@api_router.get("/quizzes")
+@api_router.get("/quizzes", response_model=List[Quiz])
 async def get_quizzes(
     module_id: Optional[str] = None, 
     theme_id: Optional[str] = None,
