@@ -227,6 +227,7 @@ async def get_module(module_id: str):
 async def get_quizzes(
     module_id: Optional[str] = None, 
     theme_id: Optional[str] = None,
+    subject_id: Optional[str] = None,
     age_group: Optional[str] = None
 ):
     query = {}
@@ -234,6 +235,8 @@ async def get_quizzes(
         query["module_id"] = module_id
     if theme_id:
         query["theme_id"] = theme_id
+    if subject_id:
+        query["subject_id"] = subject_id
     
     # Try filtering by age_group, but if no results, return all for module
     if age_group:
