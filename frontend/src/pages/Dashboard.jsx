@@ -254,6 +254,14 @@ export default function Dashboard() {
               >
                 🎸 Times Table Rock Stars
               </Button>
+              
+              {/* Mësimet Button */}
+              <Button
+                onClick={() => navigate(`/lessons?subject=math&grade=${user.grade || 2}`)}
+                className="mt-4 bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white px-8 py-6 text-lg rounded-xl font-bold"
+              >
+                📚 Mësimet (MyMaths Style)
+              </Button>
             </div>
           )}
         </div>
