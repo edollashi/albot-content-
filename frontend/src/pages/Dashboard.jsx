@@ -218,6 +218,14 @@ export default function Dashboard() {
               >
                 {user.language === "sq" ? "Fillo Mësimin" : "Start Learning"}
               </Button>
+              
+              {/* Times Table Rock Stars Button */}
+              <Button
+                onClick={() => navigate("/times-table-rock-stars")}
+                className="mt-4 bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white px-8 py-6 text-lg rounded-xl font-black"
+              >
+                🎸 Times Table Rock Stars
+              </Button>
             </div>
           )}
         </div>
