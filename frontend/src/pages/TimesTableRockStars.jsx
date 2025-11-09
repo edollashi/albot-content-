@@ -165,33 +165,78 @@ export default function TimesTableRockStars() {
   }
 
   // Table Selection
-  if (gameMode && !selectedTable) {
+  if (gameMode && !gameStarted) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 p-6">
         <div className="max-w-6xl mx-auto">
           <Button
             variant="ghost"
-            onClick={() => setGameMode(null)}
+            onClick={() => { setGameMode(null); setSelectedTables([]); }}
             className="mb-6 text-white hover:bg-white/20"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Kthehu
           </Button>
 
-          <h2 className="text-5xl font-black text-white text-center mb-8">
-            Zgjidh Tabelën
-          </h2>
+          <div className="text-center mb-8">
+            <h2 className="text-5xl font-black text-white mb-4">
+              Zgjidh Tabelat 🎯
+            </h2>
+            <p className="text-2xl text-white/90 mb-4">
+              Kliko për të zgjedhur shumë tabela njëkohësisht!
+            </p>
+            <div className="text-3xl text-yellow-300 font-bold">
+              {selectedTables.length > 0 
+                ? `${selectedTables.length} tabelë të zgjedhura: ${selectedTables.sort((a,b) => a-b).join(', ')}×` 
+                : 'Nuk është zgjedhur asnjë tabelë'}
+            </div>
+          </div>
 
-          <div className="grid grid-cols-4 md:grid-cols-6 gap-4">
+          {/* Quick Select Buttons */}
+          <div className="flex gap-4 justify-center mb-6">
+            <Button
+              onClick={selectAllTables}
+              className="bg-green-500 hover:bg-green-600 text-white px-8 py-4 text-lg font-bold"
+            >
+              ✓ Zgjidh Të Gjitha
+            </Button>
+            <Button
+              onClick={clearSelection}
+              className="bg-red-500 hover:bg-red-600 text-white px-8 py-4 text-lg font-bold"
+            >
+              ✕ Pastro
+            </Button>
+          </div>
+
+          {/* Table Grid */}
+          <div className="grid grid-cols-4 md:grid-cols-6 gap-4 mb-8">
             {tables.map(table => (
               <Button
                 key={table}
-                onClick={() => startGame(gameMode, table)}
-                className="h-24 text-4xl font-black bg-white hover:bg-yellow-300 text-purple-600 shadow-lg hover:scale-110 transition"
+                onClick={() => toggleTableSelection(table)}
+                className={`h-24 text-4xl font-black shadow-lg hover:scale-110 transition ${
+                  selectedTables.includes(table)
+                    ? 'bg-yellow-300 text-purple-600 border-4 border-white'
+                    : 'bg-white text-purple-600 hover:bg-gray-100'
+                }`}
               >
                 {table}×
               </Button>
             ))}
+          </div>
+
+          {/* Start Game Button */}
+          <div className="text-center">
+            <Button
+              onClick={() => startGame(gameMode)}
+              disabled={selectedTables.length === 0}
+              className="h-20 px-16 text-3xl font-black bg-gradient-to-r from-green-400 to-blue-500 hover:from-green-500 hover:to-blue-600 text-white shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              🚀 Fillo Lojën!
+            </Button>
+            {selectedTables.length === 0 && (
+              <p className="text-white text-xl mt-4">⬆️ Zgjidh të paktën një tabelë për të filluar</p>
+            )}
           </div>
         </div>
       </div>
