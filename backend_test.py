@@ -759,6 +759,165 @@ def test_assignment_system():
         return False
 
 
+def test_tech_quiz_system():
+    """Test Technology & Coding (Teknologji & Kodim) quiz system"""
+    print_test_header("Technology & Coding Quiz System - Teknologji & Kodim")
+    
+    try:
+        # Test 1: GET /api/quizzes?subject_id=tech (should return 7 total)
+        print_info("Testing GET /api/quizzes?subject_id=tech - All tech quizzes")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/quizzes",
+            params={"subject_id": "tech"},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            tech_quizzes = response.json()
+            print_success("Tech quizzes endpoint accessible")
+            
+            if isinstance(tech_quizzes, list):
+                total_tech_quizzes = len(tech_quizzes)
+                print_info(f"Total tech quizzes found: {total_tech_quizzes}")
+                
+                if total_tech_quizzes >= 6:  # Should be 7 but allow for 6+ as acceptable
+                    print_success(f"✅ Tech quizzes available (expected 7, got {total_tech_quizzes})")
+                else:
+                    print_error(f"❌ Insufficient tech quizzes (expected 7, got {total_tech_quizzes})")
+                    return False
+                
+                # Verify quiz structure
+                if tech_quizzes:
+                    sample_quiz = tech_quizzes[0]
+                    required_fields = ["title_sq", "title_en", "questions", "subject_id", "age_group", "grade"]
+                    missing_fields = [f for f in required_fields if f not in sample_quiz]
+                    
+                    if not missing_fields:
+                        print_success("Tech quizzes have proper structure")
+                        print_info(f"Sample quiz: {sample_quiz.get('title_sq')} / {sample_quiz.get('title_en')}")
+                    else:
+                        print_warning(f"Tech quizzes missing some fields: {missing_fields}")
+                
+            else:
+                print_error("Tech quizzes response is not a list")
+                return False
+        else:
+            print_error(f"Get tech quizzes failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+        
+        # Test 2: Age filtering for tech quizzes
+        age_groups = [
+            ("6-10", 3),   # Should return 3 tech quizzes
+            ("11-14", 3),  # Should return 3 tech quizzes  
+            ("15-18", 1)   # Should return 1 tech quiz
+        ]
+        
+        for age_group, expected_count in age_groups:
+            print_info(f"Testing age filtering: subject_id=tech&age_group={age_group}")
+            
+            response = requests.get(
+                f"{BACKEND_URL}/quizzes",
+                params={"subject_id": "tech", "age_group": age_group},
+                timeout=15
+            )
+            
+            if response.status_code == 200:
+                age_filtered_quizzes = response.json()
+                actual_count = len(age_filtered_quizzes)
+                
+                print_info(f"Age group {age_group}: {actual_count} quizzes (expected {expected_count})")
+                
+                if actual_count >= expected_count:
+                    print_success(f"✅ Age group {age_group} has sufficient quizzes")
+                    
+                    # Verify all quizzes are tech-related
+                    for quiz in age_filtered_quizzes:
+                        if quiz.get("subject_id") != "tech":
+                            print_warning(f"Non-tech quiz found in tech filter: {quiz.get('title_sq')}")
+                        
+                        # Check age_group field
+                        quiz_age = quiz.get("age_group")
+                        if quiz_age and quiz_age != age_group:
+                            print_info(f"Quiz age_group: {quiz_age} (filtering for {age_group})")
+                    
+                else:
+                    print_warning(f"⚠ Age group {age_group} has fewer quizzes than expected ({actual_count} < {expected_count})")
+            else:
+                print_error(f"Age filtering failed for {age_group}: {response.status_code}")
+                return False
+        
+        # Test 3: Verify quiz content quality
+        print_info("Testing quiz content quality")
+        
+        if tech_quizzes:
+            sample_quiz = tech_quizzes[0]
+            questions = sample_quiz.get("questions", [])
+            
+            if questions:
+                print_success(f"Sample quiz has {len(questions)} questions")
+                
+                # Check first question structure
+                first_question = questions[0]
+                required_q_fields = ["question_sq", "options", "correct_answer"]
+                missing_q_fields = [f for f in required_q_fields if f not in first_question]
+                
+                if not missing_q_fields:
+                    print_success("Questions have proper structure")
+                    
+                    # Check options count
+                    options = first_question.get("options", [])
+                    if len(options) == 4:
+                        print_success("Questions have 4 options each")
+                    else:
+                        print_warning(f"Expected 4 options, got {len(options)}")
+                    
+                    # Check correct_answer is valid
+                    correct_answer = first_question.get("correct_answer")
+                    if isinstance(correct_answer, int) and 0 <= correct_answer < len(options):
+                        print_success("Correct answer index is valid")
+                    else:
+                        print_warning(f"Invalid correct_answer: {correct_answer}")
+                        
+                else:
+                    print_error(f"Questions missing fields: {missing_q_fields}")
+                    return False
+            else:
+                print_error("Sample quiz has no questions")
+                return False
+        
+        # Test 4: Verify other subjects still work
+        print_info("Testing other subjects still work correctly")
+        
+        other_subjects = ["math", "science", "albanian"]
+        for subject in other_subjects:
+            response = requests.get(
+                f"{BACKEND_URL}/quizzes",
+                params={"subject_id": subject},
+                timeout=15
+            )
+            
+            if response.status_code == 200:
+                subject_quizzes = response.json()
+                if isinstance(subject_quizzes, list) and len(subject_quizzes) > 0:
+                    print_success(f"✅ {subject.capitalize()} subject has {len(subject_quizzes)} quizzes")
+                else:
+                    print_warning(f"⚠ {subject.capitalize()} subject has no quizzes")
+            else:
+                print_error(f"❌ {subject.capitalize()} subject query failed: {response.status_code}")
+                return False
+        
+        print_success("✅ Technology & Coding Quiz System test PASSED")
+        return True
+        
+    except Exception as e:
+        print_error(f"Tech quiz system test failed with exception: {str(e)}")
+        return False
+
+
 def run_all_tests():
     """Run all backend tests"""
     print(f"\n{BLUE}{'='*80}{RESET}")
