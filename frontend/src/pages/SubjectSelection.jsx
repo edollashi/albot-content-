@@ -183,7 +183,7 @@ export default function SubjectSelection() {
               <div className="text-center">
                 <div className="text-6xl mb-4 animate-bounce">🎸</div>
                 <h3 className="text-2xl font-black text-white mb-2" style={{fontFamily: 'Fredoka'}}>
-                  TIMES TABLE<br/>ROCK STARS
+                  TABELA E<br/>SHUMËZIMIT
                 </h3>
                 <p className="text-yellow-100 text-sm font-semibold">
                   {user.language === "sq" ? "Mëso tabelën e shumëzimit duke u argëtuar!" : "Learn multiplication tables with fun!"}
