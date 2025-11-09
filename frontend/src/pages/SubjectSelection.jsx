@@ -144,6 +144,26 @@ export default function SubjectSelection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {/* Times Table Rock Stars - Special Card */}
+            <div
+              data-testid="timestable-card"
+              onClick={() => navigate("/times-table-rock-stars")}
+              className="bg-gradient-to-br from-pink-500 via-red-500 to-orange-500 rounded-3xl shadow-2xl hover:shadow-3xl p-8 cursor-pointer transform hover:-translate-y-2 transition-all animate-fadeIn border-4 border-yellow-300"
+            >
+              <div className="text-center">
+                <div className="text-6xl mb-4 animate-bounce">🎸</div>
+                <h3 className="text-2xl font-black text-white mb-2" style={{fontFamily: 'Fredoka'}}>
+                  TIMES TABLE<br/>ROCK STARS
+                </h3>
+                <p className="text-yellow-100 text-sm font-semibold">
+                  {user.language === "sq" ? "Mëso tabelën e shumëzimit duke u argëtuar!" : "Learn multiplication tables with fun!"}
+                </p>
+                <div className="mt-4 bg-white/20 rounded-full py-2 px-4 inline-block">
+                  <span className="text-white font-bold">🔥 LOJË E RE!</span>
+                </div>
+              </div>
+            </div>
+
             {filteredSubjects.map((subject, index) => {
               const Icon = iconMap[subject.icon] || BookOpen;
               const gradients = [
