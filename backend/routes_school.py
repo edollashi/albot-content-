@@ -617,3 +617,305 @@ async def get_coins_history(user_id: str, limit: int = 50):
             trans['timestamp'] = datetime.fromisoformat(trans['timestamp'])
     
     return transactions
+
+
+# ============ ATTENDANCE (MUNGESAT) ROUTES ============
+
+@router.post("/attendance")
+async def create_attendance(attendance: AttendanceCreate):
+    """Shëno mungesë/prezencë të studentit"""
+    attendance_dict = attendance.model_dump()
+    attendance_dict['id'] = str(uuid.uuid4())
+    attendance_dict['created_at'] = datetime.now(timezone.utc).isoformat()
+    
+    # Insert into database
+    await db.attendance.insert_one(attendance_dict)
+    
+    # If student is absent, send notification to parent
+    if attendance_dict['status'] == 'absent':
+        # Get student info
+        student = await db.students.find_one({"id": attendance_dict['student_id']}, {"_id": 0})
+        if student and student.get('parent_email'):
+            # Create notification
+            notification = {
+                "id": str(uuid.uuid4()),
+                "recipient_id": student.get('parent_email'),  # Using email as ID for now
+                "recipient_type": "parent",
+                "sender_id": attendance_dict['teacher_id'],
+                "notification_type": "absence",
+                "title_sq": "Njoftim Mungesë",
+                "title_en": "Absence Notification",
+                "message_sq": f"{student.get('name')} ka qenë i/e munguar në datën {attendance_dict['date']}",
+                "message_en": f"{student.get('name')} was absent on {attendance_dict['date']}",
+                "student_id": attendance_dict['student_id'],
+                "related_id": attendance_dict['id'],
+                "read": False,
+                "priority": "high",
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+            await db.notifications.insert_one(notification)
+    
+    return {"success": True, "attendance": attendance_dict}
+
+@router.get("/attendance")
+async def get_attendance(
+    student_id: Optional[str] = None,
+    class_id: Optional[str] = None,
+    date: Optional[str] = None,
+    date_from: Optional[str] = None,
+    date_to: Optional[str] = None
+):
+    """Merr të dhënat e mungesave"""
+    query = {}
+    if student_id:
+        query["student_id"] = student_id
+    if class_id:
+        query["class_id"] = class_id
+    if date:
+        query["date"] = date
+    
+    # Date range filter
+    if date_from and date_to:
+        query["date"] = {"$gte": date_from, "$lte": date_to}
+    elif date_from:
+        query["date"] = {"$gte": date_from}
+    elif date_to:
+        query["date"] = {"$lte": date_to}
+    
+    attendance_records = await db.attendance.find(query, {"_id": 0}).sort("date", -1).to_list(200)
+    
+    return attendance_records
+
+@router.get("/attendance/stats/{student_id}")
+async def get_attendance_stats(student_id: str, semester: Optional[int] = None):
+    """Statistika e mungesave për një student"""
+    query = {"student_id": student_id}
+    
+    attendance_records = await db.attendance.find(query, {"_id": 0}).to_list(500)
+    
+    total_days = len([a for a in attendance_records if a['attendance_type'] == 'daily'])
+    total_periods = len([a for a in attendance_records if a['attendance_type'] == 'hourly'])
+    
+    absent_days = len([a for a in attendance_records if a['attendance_type'] == 'daily' and a['status'] == 'absent'])
+    absent_periods = len([a for a in attendance_records if a['attendance_type'] == 'hourly' and a['status'] == 'absent'])
+    
+    late_days = len([a for a in attendance_records if a['status'] == 'late'])
+    excused = len([a for a in attendance_records if a['status'] == 'excused'])
+    
+    return {
+        "student_id": student_id,
+        "total_days_tracked": total_days,
+        "total_periods_tracked": total_periods,
+        "absent_days": absent_days,
+        "absent_periods": absent_periods,
+        "late_count": late_days,
+        "excused_count": excused,
+        "attendance_rate": round((1 - (absent_days + absent_periods) / max(total_days + total_periods, 1)) * 100, 2)
+    }
+
+
+# ============ GRADES (NOTAT) ROUTES ============
+
+@router.post("/grades")
+async def create_grade(grade: GradeCreate):
+    """Shëno notë për një student"""
+    # Validate grade value (1-10)
+    if grade.grade_value < 1 or grade.grade_value > 10:
+        raise HTTPException(status_code=400, detail="Nota duhet të jetë midis 1 dhe 10")
+    
+    grade_dict = grade.model_dump()
+    grade_dict['id'] = str(uuid.uuid4())
+    grade_dict['created_at'] = datetime.now(timezone.utc).isoformat()
+    grade_dict['created_by'] = grade.teacher_id
+    
+    # Insert into database
+    await db.grades.insert_one(grade_dict)
+    
+    # Send notification to parent about new grade
+    student = await db.students.find_one({"id": grade_dict['student_id']}, {"_id": 0})
+    if student and student.get('parent_email'):
+        # Get subject name
+        subject = await db.subjects.find_one({"id": grade_dict['subject_id']}, {"_id": 0})
+        subject_name = subject.get('name_sq', grade_dict['subject_id']) if subject else grade_dict['subject_id']
+        
+        notification = {
+            "id": str(uuid.uuid4()),
+            "recipient_id": student.get('parent_email'),
+            "recipient_type": "parent",
+            "sender_id": grade_dict['teacher_id'],
+            "notification_type": "grade",
+            "title_sq": "Notë e Re",
+            "title_en": "New Grade",
+            "message_sq": f"{student.get('name')} ka marrë notën {grade_dict['grade_value']} në {subject_name}",
+            "message_en": f"{student.get('name')} received grade {grade_dict['grade_value']} in {subject_name}",
+            "student_id": grade_dict['student_id'],
+            "related_id": grade_dict['id'],
+            "read": False,
+            "priority": "normal",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.notifications.insert_one(notification)
+    
+    return {"success": True, "grade": grade_dict}
+
+@router.get("/grades")
+async def get_grades(
+    student_id: Optional[str] = None,
+    class_id: Optional[str] = None,
+    subject_id: Optional[str] = None,
+    semester: Optional[int] = None,
+    grade_type: Optional[str] = None
+):
+    """Merr notat"""
+    query = {}
+    if student_id:
+        query["student_id"] = student_id
+    if class_id:
+        query["class_id"] = class_id
+    if subject_id:
+        query["subject_id"] = subject_id
+    if semester:
+        query["semester"] = semester
+    if grade_type:
+        query["grade_type"] = grade_type
+    
+    grades = await db.grades.find(query, {"_id": 0}).sort("date", -1).to_list(200)
+    
+    return grades
+
+@router.get("/grades/average/{student_id}")
+async def get_grade_average(
+    student_id: str,
+    subject_id: Optional[str] = None,
+    semester: Optional[int] = None
+):
+    """Mesatarja e notave për një student"""
+    query = {"student_id": student_id}
+    if subject_id:
+        query["subject_id"] = subject_id
+    if semester:
+        query["semester"] = semester
+    
+    grades = await db.grades.find(query, {"_id": 0}).to_list(500)
+    
+    if not grades:
+        return {"student_id": student_id, "average": 0, "total_grades": 0, "by_subject": {}}
+    
+    # Calculate overall average
+    total = sum([g['grade_value'] for g in grades])
+    average = round(total / len(grades), 2)
+    
+    # Calculate by subject
+    by_subject = {}
+    for grade in grades:
+        subj = grade.get('subject_id')
+        if subj not in by_subject:
+            by_subject[subj] = []
+        by_subject[subj].append(grade['grade_value'])
+    
+    subject_averages = {
+        subj: round(sum(vals) / len(vals), 2) 
+        for subj, vals in by_subject.items()
+    }
+    
+    return {
+        "student_id": student_id,
+        "average": average,
+        "total_grades": len(grades),
+        "by_subject": subject_averages,
+        "highest_grade": max([g['grade_value'] for g in grades]),
+        "lowest_grade": min([g['grade_value'] for g in grades])
+    }
+
+
+# ============ NOTIFICATIONS (NJOFTIMET) ROUTES ============
+
+@router.get("/notifications")
+async def get_notifications(
+    recipient_id: str,
+    recipient_type: str = "parent",
+    unread_only: bool = False,
+    notification_type: Optional[str] = None
+):
+    """Merr njoftimet për një përdorues"""
+    query = {
+        "recipient_id": recipient_id,
+        "recipient_type": recipient_type
+    }
+    
+    if unread_only:
+        query["read"] = False
+    
+    if notification_type:
+        query["notification_type"] = notification_type
+    
+    notifications = await db.notifications.find(query, {"_id": 0}).sort("created_at", -1).to_list(100)
+    
+    return notifications
+
+@router.put("/notifications/{notification_id}/read")
+async def mark_notification_read(notification_id: str):
+    """Shëno njoftimin si të lexuar"""
+    result = await db.notifications.update_one(
+        {"id": notification_id},
+        {"$set": {"read": True}}
+    )
+    
+    if result.modified_count == 0:
+        raise HTTPException(status_code=404, detail="Njoftimi nuk u gjet")
+    
+    return {"success": True}
+
+@router.put("/notifications/mark-all-read/{recipient_id}")
+async def mark_all_notifications_read(recipient_id: str):
+    """Shëno të gjitha njoftimet si të lexuara"""
+    result = await db.notifications.update_many(
+        {"recipient_id": recipient_id, "read": False},
+        {"$set": {"read": True}}
+    )
+    
+    return {"success": True, "marked_read": result.modified_count}
+
+
+# ============ DICTIONARY (FJALORI) ROUTES ============
+
+@router.get("/dictionary/search")
+async def search_dictionary(word: str, limit: int = 10):
+    """Kërko në fjalor"""
+    # Search for exact match or starts with
+    query = {
+        "$or": [
+            {"word": word.lower()},
+            {"word": {"$regex": f"^{word.lower()}", "$options": "i"}}
+        ]
+    }
+    
+    results = await db.dictionary.find(query, {"_id": 0}).limit(limit).to_list(limit)
+    
+    return results
+
+@router.get("/dictionary/random")
+async def get_random_word(count: int = 1):
+    """Merr fjalë të rastësishme nga fjalori"""
+    # Get random words
+    pipeline = [
+        {"$sample": {"size": count}}
+    ]
+    
+    results = await db.dictionary.aggregate(pipeline).to_list(count)
+    
+    for result in results:
+        if '_id' in result:
+            del result['_id']
+    
+    return results
+
+@router.get("/dictionary/word/{word}")
+async def get_word_definition(word: str):
+    """Merr përkufizimin e plotë të një fjale"""
+    result = await db.dictionary.find_one({"word": word.lower()}, {"_id": 0})
+    
+    if not result:
+        raise HTTPException(status_code=404, detail="Fjala nuk u gjet në fjalor")
+    
+    return result
