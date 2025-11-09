@@ -15,6 +15,9 @@ export default function TimesTableRockStars() {
   const [answer, setAnswer] = useState('');
   const [streak, setStreak] = useState(0);
   const [questionsAnswered, setQuestionsAnswered] = useState(0);
+  const [correctAnswers, setCorrectAnswers] = useState(0);
+  const [wrongAnswers, setWrongAnswers] = useState(0);
+  const [feedback, setFeedback] = useState(null); // 'correct', 'wrong', or null
 
   const tables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
