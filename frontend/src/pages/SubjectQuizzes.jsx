@@ -54,10 +54,10 @@ export default function SubjectQuizzes() {
   };
 
   const handleQuizStart = (quiz) => {
-    // Use id field (not quiz_id)
-    const quizId = quiz.id || quiz.quiz_id;
+    // Use quiz_id field (now correctly returned from backend)
+    const quizId = quiz.quiz_id;
     if (!quizId) {
-      console.error("Quiz missing ID:", quiz);
+      console.error("Quiz missing quiz_id:", quiz);
       toast.error("Kuiz ID është i pavlefshëm!");
       return;
     }
