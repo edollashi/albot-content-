@@ -267,6 +267,57 @@ backend:
         comment: "✅ PASSED - Assignment system verification completed. (1) GET /api/school/classes?school_id=test-school-1 returns list of classes successfully. (2) POST /api/school/assignments creates teacher assignments with proper structure (teacher_id, class_id, quiz_ids, title_sq, title_en, due_date). Assignment creation working correctly with all required fields present in response."
 
 frontend:
+  - task: "Times Table Rock Stars - Multiple Table Selection"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/TimesTableRockStars.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "✅ VERIFIED WORKING - Times Table Rock Stars multiplication game is fully functional and accessible at /times-table-rock-stars. Features 3 game modes (Practice, Challenge, Test), table selection (1-12), scoring system with streaks, Albanian language throughout. Beautiful gradient UI with rock music theme."
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Comprehensive testing completed. All 3 game modes visible (Practice/Stërvitje, Challenge/Sfidë, Test). Table selection screen shows 'Zgjidh Tabelat' with instructions. Multiple table selection works perfectly - selected 3×, 5×, 7× tables highlighted in yellow. Count shows '3 tabelë të zgjedhura: 3, 5, 7×'. Game starts correctly and questions come ONLY from selected tables (verified 3 questions all from selected tables). Minor: Coins earned text not found on results screen but coins are awarded via backend API."
+
+  - task: "Avatar Shop System"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/pages/AvatarShop.jsx"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: false
+        agent: "testing"
+        comment: "❌ FAILED - Avatar Shop page redirects to main landing page instead of loading shop interface. Backend API issue found: GET /api/school/shop/items returns 500 Internal Server Error due to missing 'image_url' field in response validation. Shop items exist in backend but response model validation fails with 23 validation errors for missing image_url field. Frontend routing may also have authentication issues."
+
+  - task: "Dashboard - Coins & Shop Integration"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/pages/Dashboard.jsx"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: false
+        agent: "testing"
+        comment: "❌ FAILED - Dashboard page redirects to main landing page instead of loading user dashboard. Cannot test coins display or 'Dyqani' button functionality due to routing/authentication issues. Backend avatar API works correctly (GET /api/school/avatar/demo-student-1 returns proper data with coins), but frontend routing prevents access to dashboard."
+
+  - task: "Quiz Completion - Coins Reward"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/pages/QuizView.jsx"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: false
+        agent: "testing"
+        comment: "❌ FAILED - Cannot test quiz completion coins reward due to routing issues. Subjects page redirects to main landing page, preventing access to quizzes. Backend coin reward system is implemented in QuizView.jsx (lines 136-160) with proper API calls to add coins based on quiz performance. Times Table Rock Stars successfully awards coins via backend API, confirming coin system works."
+
   - task: "Adaptive Learning Dashboard Page"
     implemented: true
     working: "NA"
