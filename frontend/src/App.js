@@ -21,6 +21,7 @@ import AdaptiveDashboard from "./pages/AdaptiveDashboard";
 import AIQuizGenerator from "./pages/AIQuizGenerator";
 import ProgressAnalytics from "./pages/ProgressAnalytics";
 import TeacherAssignments from "./pages/TeacherAssignments";
+import AvatarShop from "./pages/AvatarShop";
 import { Toaster } from "./components/ui/sonner";
 
 const BACKEND_URL = "https://learn-albanian-3.preview.emergentagent.com";
