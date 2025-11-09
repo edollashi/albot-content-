@@ -327,17 +327,18 @@ export default function InteractiveQuizView() {
                   </p>
                 </div>
 
-                {/* Butoni "Vazhdo" për kontroll manual */}
+                {/* Butoni "Vazhdo" - Fëmija e kontrollon kur të vazhdojë */}
                 <div className="text-center pt-4">
-                  <div className="text-sm text-gray-600 mb-2">
-                    Lexo me kujdes! ⏱️ Vazhdon automatikisht pas 4 sekondash
-                  </div>
-                  <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-blue-500 to-purple-500 animate-progress"
-                      style={{animation: 'progress 4s linear'}}
-                    ></div>
-                  </div>
+                  <Button
+                    onClick={handleNext}
+                    size="lg"
+                    className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-12 py-6 text-2xl font-bold shadow-xl transform hover:scale-105 transition-all"
+                  >
+                    {isLastQuestion ? "✅ Perfundo" : "➡️ Vazhdo"}
+                  </Button>
+                  <p className="text-sm text-gray-500 mt-3">
+                    Kliko kur të jesh gati! 👆
+                  </p>
                 </div>
               </div>
             </div>
