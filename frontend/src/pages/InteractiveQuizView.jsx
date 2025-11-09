@@ -80,16 +80,17 @@ export default function InteractiveQuizView() {
       playSound('incorrect');
     }
 
-    // Auto-advance after 4 seconds (më shumë kohë për të lexuar shpjegimin)
-    setTimeout(() => {
-      if (isLastQuestion) {
-        setQuizCompleted(true);
-      } else {
-        setCurrentQuestion(currentQuestion + 1);
-        setSelectedAnswer(null);
-        setShowFeedback(false);
-      }
-    }, 4000); // Ndryshuar nga 2000 në 4000ms
+    // NDRYSIM: Nuk kalon automatikisht, përdoruesi duhet të klikojë "Vazhdo"
+  };
+
+  const handleNext = () => {
+    if (isLastQuestion) {
+      setQuizCompleted(true);
+    } else {
+      setCurrentQuestion(currentQuestion + 1);
+      setSelectedAnswer(null);
+      setShowFeedback(false);
+    }
   };
 
   const playSound = (type) => {
