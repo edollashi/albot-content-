@@ -924,3 +924,143 @@ async def get_word_definition(word: str):
         raise HTTPException(status_code=404, detail="Fjala nuk u gjet në fjalor")
     
     return result
+
+
+# ============ LESSON (MËSIMI) ROUTES ============
+
+@router.get("/lessons")
+async def get_lessons(
+    subject_id: Optional[str] = None,
+    grade: Optional[int] = None,
+    chapter_number: Optional[str] = None
+):
+    """Merr mësimet - Get lessons"""
+    query = {}
+    if subject_id:
+        query["subject_id"] = subject_id
+    if grade:
+        query["grade"] = grade
+    if chapter_number:
+        query["chapter_number"] = chapter_number
+    
+    lessons = await db.lessons.find(query, {"_id": 0}).sort("order", 1).to_list(100)
+    
+    return lessons
+
+@router.get("/lessons/{lesson_id}")
+async def get_lesson(lesson_id: str):
+    """Merr një mësim të plotë me të gjitha slides"""
+    lesson = await db.lessons.find_one({"lesson_id": lesson_id}, {"_id": 0})
+    
+    if not lesson:
+        raise HTTPException(status_code=404, detail="Mësimi nuk u gjet")
+    
+    return lesson
+
+@router.post("/lessons/progress")
+async def save_lesson_progress(
+    user_id: str,
+    lesson_id: str,
+    current_slide: int,
+    answer: Optional[str] = None,
+    slide_number: Optional[int] = None
+):
+    """Ruaj progresin e mësimit"""
+    # Find existing progress
+    progress = await db.lesson_progress.find_one({
+        "user_id": user_id,
+        "lesson_id": lesson_id
+    }, {"_id": 0})
+    
+    if not progress:
+        # Create new progress
+        progress = {
+            "id": str(uuid.uuid4()),
+            "user_id": user_id,
+            "lesson_id": lesson_id,
+            "current_slide": current_slide,
+            "completed_slides": [],
+            "answers": {},
+            "score": None,
+            "completed": False,
+            "started_at": datetime.now(timezone.utc).isoformat()
+        }
+    else:
+        # Update existing progress
+        progress["current_slide"] = current_slide
+    
+    # Add completed slide
+    if slide_number and slide_number not in progress.get("completed_slides", []):
+        if "completed_slides" not in progress:
+            progress["completed_slides"] = []
+        progress["completed_slides"].append(slide_number)
+    
+    # Save answer
+    if answer and slide_number:
+        if "answers" not in progress:
+            progress["answers"] = {}
+        progress["answers"][f"slide_{slide_number}"] = answer
+    
+    # Upsert
+    await db.lesson_progress.update_one(
+        {"user_id": user_id, "lesson_id": lesson_id},
+        {"$set": progress},
+        upsert=True
+    )
+    
+    return {"success": True, "progress": progress}
+
+@router.post("/lessons/complete")
+async def complete_lesson(user_id: str, lesson_id: str, score: int):
+    """Përfundo mësimin dhe ruaj rezultatin"""
+    await db.lesson_progress.update_one(
+        {"user_id": user_id, "lesson_id": lesson_id},
+        {
+            "$set": {
+                "completed": True,
+                "score": score,
+                "completed_at": datetime.now(timezone.utc).isoformat()
+            }
+        }
+    )
+    
+    # Award coins based on score
+    coins_earned = score * 2  # 2 coins per correct answer
+    
+    # Update user avatar
+    await db.user_avatars.update_one(
+        {"user_id": user_id},
+        {
+            "$inc": {
+                "total_coins": coins_earned,
+                "available_coins": coins_earned,
+                "experience_points": score * 5
+            }
+        },
+        upsert=True
+    )
+    
+    # Record transaction
+    transaction = {
+        "id": str(uuid.uuid4()),
+        "user_id": user_id,
+        "amount": coins_earned,
+        "source": "lesson_completion",
+        "description": f"Përfundoi mësimin {lesson_id}",
+        "quiz_score": score,
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    }
+    await db.coins_transactions.insert_one(transaction)
+    
+    return {"success": True, "coins_earned": coins_earned, "score": score}
+
+@router.get("/lessons/progress/{user_id}")
+async def get_user_lesson_progress(user_id: str, lesson_id: Optional[str] = None):
+    """Merr progresin e mësimeve për një user"""
+    query = {"user_id": user_id}
+    if lesson_id:
+        query["lesson_id"] = lesson_id
+    
+    progress = await db.lesson_progress.find(query, {"_id": 0}).to_list(100)
+    
+    return progress
