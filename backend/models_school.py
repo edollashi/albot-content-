@@ -333,3 +333,61 @@ CURRICULUM_HOURS = {
         "philosophy": 1
     }
 }
+
+
+# ============ MESSAGING MODELS ============
+
+class Message(BaseModel):
+    """Mesazhi - Communication between parents and teachers"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    sender_id: str  # Parent or Teacher ID
+    sender_type: str  # "parent" or "teacher"
+    receiver_id: str  # Parent or Teacher ID
+    receiver_type: str  # "parent" or "teacher"
+    student_id: Optional[str] = None  # Related student
+    subject: str  # Message subject
+    message: str  # Message content
+    read: bool = False
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class MessageCreate(BaseModel):
+    sender_id: str
+    sender_type: str
+    receiver_id: str
+    receiver_type: str
+    student_id: Optional[str] = None
+    subject: str
+    message: str
+
+
+# ============ APPOINTMENT MODELS ============
+
+class Appointment(BaseModel):
+    """Takimi - Appointment between parents and teachers"""
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    parent_id: str
+    teacher_id: str
+    student_id: str
+    requested_date: datetime  # When parent wants to meet
+    requested_time: str  # "10:00-11:00"
+    reason: str  # Purpose of meeting
+    status: str = "pending"  # "pending", "approved", "rejected", "completed"
+    teacher_notes: Optional[str] = None
+    location: Optional[str] = None  # "Office Room 12"
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class AppointmentCreate(BaseModel):
+    parent_id: str
+    teacher_id: str
+    student_id: str
+    requested_date: datetime
+    requested_time: str
+    reason: str
+
+class AppointmentUpdate(BaseModel):
+    status: str  # "approved", "rejected", "completed"
+    teacher_notes: Optional[str] = None
+    location: Optional[str] = None
