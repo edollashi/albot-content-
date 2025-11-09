@@ -467,6 +467,25 @@ export default function LandingPage() {
                   }
                 </p>
               </div>
+              
+              {/* Times Table Rock Stars Feature */}
+              <div className="text-center col-span-full md:col-span-1">
+                <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-red-500 rounded-xl flex items-center justify-center mx-auto mb-4 animate-pulse">
+                  <span className="text-4xl">🎸</span>
+                </div>
+                <h4 className="font-bold text-lg mb-2 text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-red-600">
+                  Times Table Rock Stars
+                </h4>
+                <p className="text-gray-600 text-sm font-semibold">
+                  {language === "sq"
+                    ? "Mëso tabelën e shumëzimit duke u argëtuar! 🔥"
+                    : "Learn multiplication tables with fun! 🔥"
+                  }
+                </p>
+                <span className="inline-block mt-2 bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-bold">
+                  E RE!
+                </span>
+              </div>
             </div>
           </div>
         </div>
