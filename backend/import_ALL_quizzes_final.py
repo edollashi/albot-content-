@@ -187,14 +187,17 @@ async def import_all():
     all_quizzes.extend(dias_lessons)
     print(f"   ✅ {len(dias_lessons)} kuize")
     
-    # Remove _id if exists (to avoid duplicates)
+    # Deep copy and remove _id to avoid duplicates
+    clean_quizzes = []
     for q in all_quizzes:
-        if '_id' in q:
-            del q['_id']
+        clean_q = copy.deepcopy(q)
+        if '_id' in clean_q:
+            del clean_q['_id']
+        clean_quizzes.append(clean_q)
     
     # Insert
-    if all_quizzes:
-        await db.quizzes.insert_many(all_quizzes)
+    if clean_quizzes:
+        await db.quizzes.insert_many(clean_quizzes)
         print(f"\n🎉 SUCCESS! {len(all_quizzes)} KUIZE NË TOTAL!")
         
         # Stats
