@@ -443,6 +443,126 @@ export default function ParentDashboard() {
           </div>
         </div>
       </div>
+
+      {/* Message Modal */}
+      {showMessageModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-2xl">
+            <CardHeader>
+              <CardTitle>Dërgo Mesazh për Mësuesin 📨</CardTitle>
+              <CardDescription>Për nxënësin: {selectedChild.name}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <label className="block text-sm font-semibold mb-2">Subjekti</label>
+                <input
+                  type="text"
+                  placeholder="p.sh. Pyetje rreth detyrës së matematikës"
+                  value={messageSubject}
+                  onChange={(e) => setMessageSubject(e.target.value)}
+                  className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold mb-2">Mesazhi</label>
+                <textarea
+                  placeholder="Shkruaj mesazhin tuaj këtu..."
+                  value={messageContent}
+                  onChange={(e) => setMessageContent(e.target.value)}
+                  rows="6"
+                  className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+              <div className="flex gap-3 pt-4">
+                <Button 
+                  onClick={handleSendMessage}
+                  disabled={sendingMessage}
+                  className="flex-1 bg-blue-600 hover:bg-blue-700"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  {sendingMessage ? "Duke dërguar..." : "Dërgo Mesazh"}
+                </Button>
+                <Button 
+                  onClick={() => setShowMessageModal(false)}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  Anulo
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Appointment Modal */}
+      {showAppointmentModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <Card className="w-full max-w-2xl">
+            <CardHeader>
+              <CardTitle>Kërko Takim me Mësuesin 📅</CardTitle>
+              <CardDescription>Për nxënësin: {selectedChild.name}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-semibold mb-2">Data e Preferuar</label>
+                  <input
+                    type="date"
+                    value={appointmentDate}
+                    onChange={(e) => setAppointmentDate(e.target.value)}
+                    min={new Date().toISOString().split('T')[0]}
+                    className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold mb-2">Orari i Preferuar</label>
+                  <select
+                    value={appointmentTime}
+                    onChange={(e) => setAppointmentTime(e.target.value)}
+                    className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none"
+                  >
+                    <option value="08:00-09:00">08:00 - 09:00</option>
+                    <option value="09:00-10:00">09:00 - 10:00</option>
+                    <option value="10:00-11:00">10:00 - 11:00</option>
+                    <option value="11:00-12:00">11:00 - 12:00</option>
+                    <option value="14:00-15:00">14:00 - 15:00</option>
+                    <option value="15:00-16:00">15:00 - 16:00</option>
+                    <option value="16:00-17:00">16:00 - 17:00</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold mb-2">Arsyeja e Takimit</label>
+                <textarea
+                  placeholder="Shpjego çfarë dëshiron të diskutosh..."
+                  value={appointmentReason}
+                  onChange={(e) => setAppointmentReason(e.target.value)}
+                  rows="4"
+                  className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+              <div className="flex gap-3 pt-4">
+                <Button 
+                  onClick={handleRequestAppointment}
+                  disabled={creatingAppointment}
+                  className="flex-1 bg-green-600 hover:bg-green-700"
+                >
+                  <Calendar className="w-4 h-4 mr-2" />
+                  {creatingAppointment ? "Duke krijuar..." : "Kërko Takim"}
+                </Button>
+                <Button 
+                  onClick={() => setShowAppointmentModal(false)}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  Anulo
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
