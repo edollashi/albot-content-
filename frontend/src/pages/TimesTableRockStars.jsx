@@ -1,0 +1,265 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Trophy, Star, Zap, Target, Clock, ArrowLeft } from 'lucide-react';
+
+export default function TimesTableRockStars() {
+  const navigate = useNavigate();
+  const [gameMode, setGameMode] = useState(null); // 'practice', 'challenge', 'test'
+  const [selectedTable, setSelectedTable] = useState(null);
+  const [currentQuestion, setCurrentQuestion] = useState(null);
+  const [score, setScore] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(60);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [answer, setAnswer] = useState('');
+  const [streak, setStreak] = useState(0);
+  const [questionsAnswered, setQuestionsAnswered] = useState(0);
+
+  const tables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+  useEffect(() => {
+    let timer;
+    if (gameStarted && timeLeft > 0) {
+      timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
+    } else if (timeLeft === 0) {
+      endGame();
+    }
+    return () => clearTimeout(timer);
+  }, [timeLeft, gameStarted]);
+
+  const generateQuestion = () => {
+    if (!selectedTable) return;
+    const num1 = selectedTable;
+    const num2 = Math.floor(Math.random() * 12) + 1;
+    setCurrentQuestion({ num1, num2, answer: num1 * num2 });
+  };
+
+  const startGame = (mode, table) => {
+    setGameMode(mode);
+    setSelectedTable(table);
+    setGameStarted(true);
+    setScore(0);
+    setStreak(0);
+    setQuestionsAnswered(0);
+    setTimeLeft(mode === 'test' ? 60 : mode === 'challenge' ? 120 : 300);
+    generateQuestion();
+  };
+
+  const checkAnswer = () => {
+    if (parseInt(answer) === currentQuestion.answer) {
+      setScore(score + 10 + (streak * 2));
+      setStreak(streak + 1);
+      setQuestionsAnswered(questionsAnswered + 1);
+    } else {
+      setStreak(0);
+    }
+    setAnswer('');
+    generateQuestion();
+  };
+
+  const endGame = () => {
+    setGameStarted(false);
+  };
+
+  // Main Menu
+  if (!gameMode) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 p-6">
+        <div className="max-w-6xl mx-auto">
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/subjects')}
+            className="mb-6 text-white hover:bg-white/20"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Kthehu
+          </Button>
+
+          <div className="text-center mb-12">
+            <div className="text-8xl mb-4 animate-bounce">🎸</div>
+            <h1 className="text-6xl font-black text-white mb-4 drop-shadow-lg">
+              TIMES TABLE
+            </h1>
+            <h2 className="text-5xl font-black text-yellow-300 mb-4 drop-shadow-lg">
+              ROCK STARS
+            </h2>
+            <p className="text-2xl text-white/90">Mëso tabelën e shumëzimit duke u argëtuar!</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            <Card className="bg-gradient-to-br from-green-400 to-green-600 border-4 border-white shadow-2xl hover:scale-105 transition cursor-pointer" onClick={() => setGameMode('practice')}>
+              <CardHeader>
+                <div className="text-6xl text-center mb-2">🎯</div>
+                <CardTitle className="text-3xl text-white text-center">Stërvitje</CardTitle>
+              </CardHeader>
+              <CardContent className="text-white text-center">
+                <p className="text-lg">Merr kohën tënde dhe mëso!</p>
+                <p className="text-sm mt-2 opacity-80">5 minuta</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-orange-400 to-orange-600 border-4 border-white shadow-2xl hover:scale-105 transition cursor-pointer" onClick={() => setGameMode('challenge')}>
+              <CardHeader>
+                <div className="text-6xl text-center mb-2">⚡</div>
+                <CardTitle className="text-3xl text-white text-center">Sfidë</CardTitle>
+              </CardHeader>
+              <CardContent className="text-white text-center">
+                <p className="text-lg">Sa shumë mund të përgjigjesësh?</p>
+                <p className="text-sm mt-2 opacity-80">2 minuta</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-red-500 to-red-700 border-4 border-white shadow-2xl hover:scale-105 transition cursor-pointer" onClick={() => setGameMode('test')}>
+              <CardHeader>
+                <div className="text-6xl text-center mb-2">🏆</div>
+                <CardTitle className="text-3xl text-white text-center">Test</CardTitle>
+              </CardHeader>
+              <CardContent className="text-white text-center">
+                <p className="text-lg">Testo shpejtësinë tënde!</p>
+                <p className="text-sm mt-2 opacity-80">1 minutë</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Table Selection
+  if (gameMode && !selectedTable) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 p-6">
+        <div className="max-w-6xl mx-auto">
+          <Button
+            variant="ghost"
+            onClick={() => setGameMode(null)}
+            className="mb-6 text-white hover:bg-white/20"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Kthehu
+          </Button>
+
+          <h2 className="text-5xl font-black text-white text-center mb-8">
+            Zgjidh Tabelën
+          </h2>
+
+          <div className="grid grid-cols-4 md:grid-cols-6 gap-4">
+            {tables.map(table => (
+              <Button
+                key={table}
+                onClick={() => startGame(gameMode, table)}
+                className="h-24 text-4xl font-black bg-white hover:bg-yellow-300 text-purple-600 shadow-lg hover:scale-110 transition"
+              >
+                {table}×
+              </Button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Game Screen
+  if (gameStarted) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 p-6">
+        <div className="max-w-4xl mx-auto">
+          {/* Stats Header */}
+          <div className="grid grid-cols-4 gap-4 mb-8">
+            <Card className="bg-white/90">
+              <CardContent className="pt-4 text-center">
+                <Clock className="w-8 h-8 mx-auto mb-2 text-blue-600" />
+                <div className="text-3xl font-black">{timeLeft}s</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-white/90">
+              <CardContent className="pt-4 text-center">
+                <Trophy className="w-8 h-8 mx-auto mb-2 text-yellow-600" />
+                <div className="text-3xl font-black">{score}</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-white/90">
+              <CardContent className="pt-4 text-center">
+                <Zap className="w-8 h-8 mx-auto mb-2 text-orange-600" />
+                <div className="text-3xl font-black">{streak}🔥</div>
+              </CardContent>
+            </Card>
+            <Card className="bg-white/90">
+              <CardContent className="pt-4 text-center">
+                <Target className="w-8 h-8 mx-auto mb-2 text-green-600" />
+                <div className="text-3xl font-black">{questionsAnswered}</div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Question Card */}
+          <Card className="bg-white shadow-2xl mb-8">
+            <CardContent className="pt-12 pb-12 text-center">
+              <div className="text-9xl font-black text-purple-600 mb-8">
+                {currentQuestion?.num1} × {currentQuestion?.num2} = ?
+              </div>
+              <input
+                type="number"
+                value={answer}
+                onChange={(e) => setAnswer(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && checkAnswer()}
+                className="text-6xl font-black text-center w-64 border-4 border-purple-600 rounded-2xl p-4 focus:outline-none focus:ring-4 focus:ring-yellow-400"
+                autoFocus
+                placeholder="?"
+              />
+            </CardContent>
+          </Card>
+
+          <div className="flex gap-4 justify-center">
+            <Button
+              onClick={checkAnswer}
+              className="h-20 text-3xl font-black bg-green-500 hover:bg-green-600 px-12"
+            >
+              ✓ Kontrollo
+            </Button>
+            <Button
+              onClick={endGame}
+              variant="destructive"
+              className="h-20 text-3xl font-black px-12"
+            >
+              ✕ Ndalo
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Results Screen
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-green-600 via-blue-600 to-purple-600 p-6 flex items-center justify-center">
+      <Card className="max-w-2xl w-full bg-white shadow-2xl">
+        <CardHeader className="text-center">
+          <div className="text-9xl mb-4">🏆</div>
+          <CardTitle className="text-5xl font-black text-purple-600">Rezultati Final!</CardTitle>
+        </CardHeader>
+        <CardContent className="text-center">
+          <div className="text-8xl font-black text-yellow-600 mb-4">{score}</div>
+          <p className="text-2xl mb-2">Pyetje të sakta: {questionsAnswered}</p>
+          <p className="text-xl text-gray-600 mb-8">Streak më i mirë: {streak}🔥</p>
+          <div className="flex gap-4 justify-center">
+            <Button
+              onClick={() => startGame(gameMode, selectedTable)}
+              className="h-16 text-2xl font-black bg-blue-500 hover:bg-blue-600 px-8"
+            >
+              Luaj Përsëri
+            </Button>
+            <Button
+              onClick={() => { setGameMode(null); setSelectedTable(null); }}
+              variant="outline"
+              className="h-16 text-2xl font-black px-8"
+            >
+              Menu Kryesor
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
