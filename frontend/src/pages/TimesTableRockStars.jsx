@@ -80,22 +80,33 @@ export default function TimesTableRockStars() {
   const checkAnswer = () => {
     if (!currentQuestion || !answer) return; // Safety check
     
-    if (parseInt(answer) === currentQuestion.answer) {
+    const isCorrect = parseInt(answer) === currentQuestion.answer;
+    
+    if (isCorrect) {
       setScore(score + 10 + (streak * 2));
       setStreak(streak + 1);
       setQuestionsAnswered(questionsAnswered + 1);
+      setCorrectAnswers(correctAnswers + 1);
+      setFeedback('correct');
     } else {
       setStreak(0);
+      setWrongAnswers(wrongAnswers + 1);
+      setFeedback('wrong');
     }
+    
     setAnswer('');
     
-    // Generate next question from selected tables
-    if (selectedTables && selectedTables.length > 0) {
-      const randomTable = selectedTables[Math.floor(Math.random() * selectedTables.length)];
-      const num1 = randomTable;
-      const num2 = Math.floor(Math.random() * 12) + 1;
-      setCurrentQuestion({ num1, num2, answer: num1 * num2 });
-    }
+    // Show feedback for 800ms then generate next question
+    setTimeout(() => {
+      setFeedback(null);
+      // Generate next question from selected tables
+      if (selectedTables && selectedTables.length > 0) {
+        const randomTable = selectedTables[Math.floor(Math.random() * selectedTables.length)];
+        const num1 = randomTable;
+        const num2 = Math.floor(Math.random() * 12) + 1;
+        setCurrentQuestion({ num1, num2, answer: num1 * num2 });
+      }
+    }, 800);
   };
 
   const endGame = async () => {
