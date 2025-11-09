@@ -224,6 +224,21 @@ backend:
         agent: "testing"
         comment: "✅ PASSED - Tested both endpoints: (1) GET /api/rewards/demo-student-1 returns 200 OK with total_coins, streak_days, available_rewards (6 rewards with proper structure: id, name, cost, emoji). (2) POST /api/rewards/demo-student-1/add-coins with action=quiz_completion, score=85 returns 200 OK, correctly calculates coins_earned=20 (base 10 + bonus 10 for 85% score). Gamification system fully functional."
 
+  - task: "Technology & Coding Quiz System Fix"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Fixed Teknologji & Kodim subject showing 0 quizzes by: (1) Creating 6 new tech quizzes for different age groups (6-10, 11-14, 15-18), (2) Importing all quizzes into correct database (albot_edu), (3) Fixed MongoDB query logic to properly combine subject_id with age_group filters."
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - Technology & Coding quiz system fully functional. Comprehensive testing completed: (1) GET /api/quizzes?subject_id=tech returns 7 total tech quizzes (expected 7). (2) Age filtering works perfectly: age_group=6-10 returns 3 quizzes ('Njohuri Bazë për Kompjuterin', 'Siguria në Internet', 'Aplikacione dhe Lojëra'), age_group=11-14 returns 3 quizzes ('Si Funksionon Webi', 'Koncepte Bazë të Programimit', 'Qytetaria Dixhitale'), age_group=15-18 returns 1 quiz ('Hyrje në Programim'). (3) Quiz content verified: proper Albanian/English titles, 10 questions each, 4 options per question, valid correct_answer indices. (4) Other subjects still work: Math (29 quizzes), Science (13 quizzes), Albanian (12 quizzes). No more '0 kuize' for Teknologji & Kodim - issue completely resolved."
+
   - task: "Messaging API - Parent-Teacher Communication"
     implemented: true
     working: true
