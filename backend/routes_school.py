@@ -4,7 +4,7 @@ School System API Routes - ALBOT EDU
 from fastapi import APIRouter, HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
 from typing import List, Optional
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
 from models_school import (
