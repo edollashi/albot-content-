@@ -303,8 +303,8 @@ const LessonViewer = () => {
                     </div>
                   )}
 
-                  {/* Fill in the blank */}
-                  {slide.question_type === 'fill_blank' && !showFeedback && (
+                  {/* Fill in the blank & Sequence */}
+                  {(slide.question_type === 'fill_blank' || slide.question_type === 'sequence') && !showFeedback && (
                     <div className="space-y-4">
                       <input
                         type="text"
