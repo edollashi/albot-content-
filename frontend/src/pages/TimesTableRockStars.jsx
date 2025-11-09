@@ -334,6 +334,8 @@ export default function TimesTableRockStars() {
   }
 
   // Results Screen
+  const coinsEarned = questionsAnswered * 5;
+  
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-600 via-blue-600 to-purple-600 p-6 flex items-center justify-center">
       <Card className="max-w-2xl w-full bg-white shadow-2xl">
@@ -344,7 +346,17 @@ export default function TimesTableRockStars() {
         <CardContent className="text-center">
           <div className="text-8xl font-black text-yellow-600 mb-4">{score}</div>
           <p className="text-2xl mb-2">Pyetje të sakta: {questionsAnswered}</p>
-          <p className="text-xl text-gray-600 mb-8">Streak më i mirë: {streak}🔥</p>
+          <p className="text-xl text-gray-600 mb-4">Streak më i mirë: {streak}🔥</p>
+          
+          {/* Coins Earned */}
+          <div className="bg-gradient-to-r from-yellow-400 to-orange-400 rounded-2xl p-6 mb-8 shadow-xl">
+            <div className="text-5xl mb-2">🪙</div>
+            <div className="text-3xl font-black text-white mb-2">
+              +{coinsEarned} Monedha!
+            </div>
+            <p className="text-white/90">Shkëlqyer! Vazhdo kështu!</p>
+          </div>
+          
           <div className="flex gap-4 justify-center">
             <Button
               onClick={() => { setGameStarted(false); }}
