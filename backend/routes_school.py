@@ -15,6 +15,8 @@ from models_school import (
     CurriculumUnit, CurriculumUnitCreate,
     Assignment, AssignmentCreate,
     TimetableEntry, TimetableEntryCreate,
+    Message, MessageCreate,
+    Appointment, AppointmentCreate, AppointmentUpdate,
     CURRICULUM_HOURS
 )
 
