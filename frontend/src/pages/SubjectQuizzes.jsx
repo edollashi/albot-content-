@@ -54,11 +54,15 @@ export default function SubjectQuizzes() {
   };
 
   const handleQuizStart = (quiz) => {
-    const quizId = quiz.quiz_id || quiz.id;
+    // Use id field (not quiz_id)
+    const quizId = quiz.id || quiz.quiz_id;
     if (!quizId) {
+      console.error("Quiz missing ID:", quiz);
       toast.error("Kuiz ID është i pavlefshëm!");
       return;
     }
+    
+    console.log("Starting quiz with ID:", quizId);
     
     // Use Interactive Quiz for young children
     if (user.age_group === "3-5" || user.age_group === "6-10") {
