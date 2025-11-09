@@ -149,14 +149,12 @@ export default function TimesTableRockStars() {
           </Button>
 
           <div className="text-center mb-12">
-            <div className="text-8xl mb-4 animate-bounce">🎸</div>
-            <h1 className="text-6xl font-black text-white mb-4 drop-shadow-lg">
-              TIMES TABLE
+            <h1 className="text-7xl font-black text-white mb-4 animate-pulse" style={{fontFamily: 'Fredoka'}}>
+              🎸 TABELA E SHUMËZIMIT 🎸
             </h1>
-            <h2 className="text-5xl font-black text-yellow-300 mb-4 drop-shadow-lg">
-              ROCK STARS
-            </h2>
-            <p className="text-2xl text-white/90">Mëso tabelën e shumëzimit duke u argëtuar!</p>
+            <p className="text-2xl text-yellow-300 mb-8">
+              Bëhu një yll i matematikës!
+            </p>
           </div>
 
           {/* Mode Selection Cards */}
