@@ -1159,11 +1159,13 @@ def test_new_school_apis():
         
         invalid_grade_data = {
             "student_id": "demo-student-1",
-            "subject_id": "math", 
-            "grade": 15,  # Invalid - outside 1-10 range
+            "class_id": "test-class-4a",
             "teacher_id": "teacher-demo",
-            "assignment_type": "quiz",
-            "date": "2024-11-15"
+            "subject_id": "math", 
+            "grade_value": 15,  # Invalid - outside 1-10 range
+            "grade_type": "quiz",
+            "date": "2024-11-15",
+            "semester": 1
         }
         
         response = requests.post(
