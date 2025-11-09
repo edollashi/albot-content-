@@ -40,6 +40,7 @@ function App() {
           <Route path="/module/:moduleId" element={<ModuleView />} />
           <Route path="/quiz/:quizId" element={<QuizView />} />
           <Route path="/interactive-quiz/:quizId" element={<InteractiveQuizView />} />
+          <Route path="/times-table-rock-stars" element={<TimesTableRockStars />} />
           <Route path="/dashboard/:userId" element={<Dashboard />} />
           
           {/* Teacher Routes */}
