@@ -62,7 +62,7 @@ async def get_lesson_by_id(lesson_id: str):
     Example: /api/enhanced-lessons/math_2b_doubles_enhanced
     """
     try:
-        lesson = await db.enhanced_lessons.find_one({"lesson_id": lesson_id})
+        lesson = await db.enhanced_lessons.find_one({"lesson_id": lesson_id}, {"_id": 0})
         
         if not lesson:
             raise HTTPException(status_code=404, detail=f"Lesson {lesson_id} not found")
