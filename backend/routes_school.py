@@ -1181,6 +1181,9 @@ async def update_enhanced_lesson_progress(
         if update_data.slide_progress is not None:
             if "slide_progress" not in progress:
                 progress["slide_progress"] = {}
+            # Ensure slide_progress is a dict, not a list
+            if not isinstance(progress["slide_progress"], dict):
+                progress["slide_progress"] = {}
             progress["slide_progress"].update(update_data.slide_progress)
         
         progress["updated_at"] = datetime.now(timezone.utc).isoformat()
