@@ -1140,6 +1140,14 @@ try:
 except Exception as e:
     logging.error(f"Failed to load enhanced lessons routes: {e}")
 
+# Include DiasporaHub routes
+try:
+    from routes_diaspora import router as diaspora_router
+    app.include_router(diaspora_router)
+    logging.info("DiasporaHub routes loaded successfully")
+except Exception as e:
+    logging.error(f"Failed to load DiasporaHub routes: {e}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
