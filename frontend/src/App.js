@@ -54,6 +54,10 @@ function App() {
           <Route path="/lessons" element={<LessonList />} />
           <Route path="/lesson/:lessonId" element={<LessonViewer />} />
           
+          {/* Enhanced Lessons (MyMaths + Atom Fusion) */}
+          <Route path="/enhanced-lessons" element={<EnhancedLessonList />} />
+          <Route path="/enhanced-lesson/:lessonId" element={<EnhancedLessonViewer />} />
+          
           {/* Teacher Routes */}
           <Route path="/teacher/login" element={<TeacherDashboard />} />
           <Route path="/teacher" element={<TeacherDashboard />} />
