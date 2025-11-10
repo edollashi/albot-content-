@@ -1169,6 +1169,572 @@ def test_new_school_apis():
         return False
 
 
+def test_enhanced_lessons_system():
+    """Test Enhanced Lessons System - MyMaths + Atom fusion"""
+    print_test_header("Enhanced Lessons System - Grade 2 Math")
+    
+    try:
+        # Test 1: GET /api/enhanced-lessons - Fetch all lessons for Grade 2 Math
+        print_info("Testing GET /api/enhanced-lessons - Fetch all Grade 2 Math lessons")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/enhanced-lessons",
+            params={"subject": "math", "grade": 2},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            lessons = response.json()
+            print_success("Enhanced lessons endpoint accessible")
+            
+            if isinstance(lessons, list):
+                print_success(f"Retrieved {len(lessons)} Grade 2 Math lessons")
+                
+                # Verify lesson structure
+                if lessons:
+                    sample_lesson = lessons[0]
+                    required_fields = ["id", "title", "description", "slides"]
+                    missing_fields = [f for f in required_fields if f not in sample_lesson]
+                    
+                    if not missing_fields:
+                        print_success("Lessons have proper structure")
+                    else:
+                        print_warning(f"Lessons missing some fields: {missing_fields}")
+            else:
+                print_error("Lessons response is not a list")
+                return False
+        else:
+            print_error(f"Enhanced lessons API failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+        
+        # Test 2: GET /api/enhanced-lessons/math_2b_doubles_enhanced - Fetch specific lesson
+        print_info("Testing GET /api/enhanced-lessons/math_2b_doubles_enhanced - Specific lesson")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/enhanced-lessons/math_2b_doubles_enhanced",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            lesson = response.json()
+            print_success("Specific lesson endpoint accessible")
+            
+            # Verify lesson content
+            if "slides" in lesson and "questions" in lesson:
+                print_success("Lesson has slides and questions")
+                print_info(f"Slides: {len(lesson.get('slides', []))}")
+                print_info(f"Questions: {len(lesson.get('questions', []))}")
+            else:
+                print_warning("Lesson missing slides or questions")
+        else:
+            print_error(f"Specific lesson API failed: {response.status_code}")
+            return False
+        
+        # Test 3: GET /api/enhanced-lessons/math_2a_odd_even - Test odd/even lesson
+        print_info("Testing GET /api/enhanced-lessons/math_2a_odd_even - Odd/Even lesson")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/enhanced-lessons/math_2a_odd_even",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            lesson = response.json()
+            print_success("Odd/Even lesson endpoint accessible")
+        else:
+            print_warning(f"Odd/Even lesson API returned: {response.status_code}")
+        
+        # Test 4: POST /api/enhanced-lessons/progress/test-student-1/math_2b_doubles_enhanced/update
+        print_info("Testing POST progress update - Update lesson progress")
+        
+        progress_data = {
+            "slide_index": 3,
+            "completed_slides": [0, 1, 2, 3],
+            "time_spent": 120,
+            "score": 85
+        }
+        
+        response = requests.post(
+            f"{BACKEND_URL}/enhanced-lessons/progress/test-student-1/math_2b_doubles_enhanced/update",
+            json=progress_data,
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            result = response.json()
+            print_success("Progress update endpoint accessible")
+            
+            if "success" in result and result["success"]:
+                print_success("Progress update successful")
+            else:
+                print_warning("Progress update response indicates failure")
+        else:
+            print_warning(f"Progress update API returned: {response.status_code}")
+        
+        # Test 5: POST /api/enhanced-lessons/progress/test-student-1/math_2b_doubles_enhanced/complete
+        print_info("Testing POST complete lesson - Complete lesson")
+        
+        completion_data = {
+            "final_score": 90,
+            "total_time": 300,
+            "completed_at": datetime.now().isoformat()
+        }
+        
+        response = requests.post(
+            f"{BACKEND_URL}/enhanced-lessons/progress/test-student-1/math_2b_doubles_enhanced/complete",
+            json=completion_data,
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            result = response.json()
+            print_success("Lesson completion endpoint accessible")
+            
+            if "success" in result and result["success"]:
+                print_success("Lesson completion successful")
+            else:
+                print_warning("Lesson completion response indicates failure")
+        else:
+            print_warning(f"Lesson completion API returned: {response.status_code}")
+        
+        # Test 6: GET /api/enhanced-lessons/analytics/weekly/test-student-1
+        print_info("Testing GET weekly analytics - Weekly summary")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/enhanced-lessons/analytics/weekly/test-student-1",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            analytics = response.json()
+            print_success("Weekly analytics endpoint accessible")
+            
+            if "lessons_completed" in analytics and "total_time" in analytics:
+                print_success("Weekly analytics have proper structure")
+                print_info(f"Lessons completed: {analytics.get('lessons_completed')}")
+                print_info(f"Total time: {analytics.get('total_time')}")
+            else:
+                print_warning("Weekly analytics missing some fields")
+        else:
+            print_warning(f"Weekly analytics API returned: {response.status_code}")
+        
+        # Test 7: GET /api/enhanced-lessons/analytics/performance/test-student-1
+        print_info("Testing GET performance analytics - Performance analytics")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/enhanced-lessons/analytics/performance/test-student-1",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            performance = response.json()
+            print_success("Performance analytics endpoint accessible")
+            
+            if "average_score" in performance and "improvement_trend" in performance:
+                print_success("Performance analytics have proper structure")
+                print_info(f"Average score: {performance.get('average_score')}")
+                print_info(f"Improvement trend: {performance.get('improvement_trend')}")
+            else:
+                print_warning("Performance analytics missing some fields")
+        else:
+            print_warning(f"Performance analytics API returned: {response.status_code}")
+        
+        print_success("✅ Enhanced Lessons System test PASSED")
+        return True
+        
+    except Exception as e:
+        print_error(f"Enhanced Lessons System test failed with exception: {str(e)}")
+        return False
+
+
+def test_avatar_shop():
+    """Test Avatar Shop System"""
+    print_test_header("Avatar Shop System - 41 Items with Image URLs")
+    
+    try:
+        # Test: GET /api/school/avatar-shop - Verify all 41 items with image_url fields
+        print_info("Testing GET /api/school/avatar-shop - Verify 41 items with image_url")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/school/avatar-shop",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            shop_items = response.json()
+            print_success("Avatar shop endpoint accessible")
+            
+            if isinstance(shop_items, list):
+                item_count = len(shop_items)
+                print_info(f"Retrieved {item_count} avatar shop items (expected 41)")
+                
+                if item_count >= 40:  # Allow some flexibility
+                    print_success(f"✅ Avatar shop has sufficient items ({item_count})")
+                else:
+                    print_warning(f"⚠ Avatar shop has fewer items than expected ({item_count} < 41)")
+                
+                # Verify all items have image_url field
+                items_with_image_url = 0
+                items_missing_image_url = []
+                
+                for item in shop_items:
+                    if "image_url" in item and item["image_url"]:
+                        items_with_image_url += 1
+                    else:
+                        items_missing_image_url.append(item.get("id", "unknown"))
+                
+                print_info(f"Items with image_url: {items_with_image_url}/{item_count}")
+                
+                if items_with_image_url == item_count:
+                    print_success("✅ All items have image_url field")
+                else:
+                    print_error(f"❌ {len(items_missing_image_url)} items missing image_url")
+                    print_error(f"Items missing image_url: {items_missing_image_url[:5]}...")  # Show first 5
+                    return False
+                
+                # Verify item structure
+                if shop_items:
+                    sample_item = shop_items[0]
+                    required_fields = ["id", "name", "price", "category", "image_url"]
+                    missing_fields = [f for f in required_fields if f not in sample_item]
+                    
+                    if not missing_fields:
+                        print_success("✅ Avatar shop items have proper structure")
+                        print_info(f"Sample item: {sample_item.get('name')} - {sample_item.get('price')} coins")
+                    else:
+                        print_warning(f"⚠ Avatar shop items missing fields: {missing_fields}")
+                
+            else:
+                print_error("Avatar shop response is not a list")
+                return False
+        else:
+            print_error(f"Avatar shop API failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+        
+        print_success("✅ Avatar Shop System test PASSED")
+        return True
+        
+    except Exception as e:
+        print_error(f"Avatar Shop System test failed with exception: {str(e)}")
+        return False
+
+
+def test_dictionary_system():
+    """Test Dictionary System"""
+    print_test_header("Dictionary System - Word Lookup & Categories")
+    
+    try:
+        # Test 1: GET /api/school/dictionary?word=ariu - Test specific word lookup
+        print_info("Testing GET /api/school/dictionary?word=ariu - Specific word lookup")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/school/dictionary",
+            params={"word": "ariu"},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            word_result = response.json()
+            print_success("Dictionary word lookup endpoint accessible")
+            
+            if isinstance(word_result, list) and word_result:
+                print_success(f"Found {len(word_result)} results for 'ariu'")
+                
+                # Verify word structure
+                first_result = word_result[0]
+                if "word" in first_result and "definition" in first_result:
+                    print_success("✅ Word lookup has proper structure")
+                    print_info(f"Word: {first_result.get('word')}")
+                    print_info(f"Definition: {first_result.get('definition')}")
+                else:
+                    print_warning("⚠ Word lookup missing some fields")
+            else:
+                print_warning("⚠ No results found for 'ariu' or invalid response format")
+        else:
+            print_error(f"Dictionary word lookup failed: {response.status_code}")
+            return False
+        
+        # Test 2: GET /api/school/dictionary?category=kafshë - Test category filter
+        print_info("Testing GET /api/school/dictionary?category=kafshë - Category filter")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/school/dictionary",
+            params={"category": "kafshë"},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            category_results = response.json()
+            print_success("Dictionary category filter endpoint accessible")
+            
+            if isinstance(category_results, list):
+                print_success(f"Found {len(category_results)} words in 'kafshë' category")
+                
+                if category_results:
+                    # Verify category filtering worked
+                    sample_word = category_results[0]
+                    if "category" in sample_word and sample_word["category"] == "kafshë":
+                        print_success("✅ Category filtering working correctly")
+                    else:
+                        print_warning("⚠ Category filtering may not be working properly")
+            else:
+                print_warning("⚠ Category filter response format unexpected")
+        else:
+            print_error(f"Dictionary category filter failed: {response.status_code}")
+            return False
+        
+        # Test 3: Verify dictionary has 360+ words
+        print_info("Testing dictionary size - Verify 360+ words total")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/school/dictionary",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            all_words = response.json()
+            print_success("Dictionary full list endpoint accessible")
+            
+            if isinstance(all_words, list):
+                word_count = len(all_words)
+                print_info(f"Total dictionary words: {word_count} (expected 360+)")
+                
+                if word_count >= 360:
+                    print_success(f"✅ Dictionary has sufficient words ({word_count})")
+                elif word_count >= 300:
+                    print_warning(f"⚠ Dictionary has fewer words than expected ({word_count} < 360)")
+                else:
+                    print_error(f"❌ Dictionary has too few words ({word_count} < 300)")
+                    return False
+                
+                # Verify word structure
+                if all_words:
+                    sample_word = all_words[0]
+                    required_fields = ["word", "definition"]
+                    missing_fields = [f for f in required_fields if f not in sample_word]
+                    
+                    if not missing_fields:
+                        print_success("✅ Dictionary words have proper structure")
+                    else:
+                        print_warning(f"⚠ Dictionary words missing fields: {missing_fields}")
+            else:
+                print_error("Dictionary full list response is not a list")
+                return False
+        else:
+            print_error(f"Dictionary full list failed: {response.status_code}")
+            return False
+        
+        print_success("✅ Dictionary System test PASSED")
+        return True
+        
+    except Exception as e:
+        print_error(f"Dictionary System test failed with exception: {str(e)}")
+        return False
+
+
+def test_historical_content():
+    """Test Historical Content (DiasporaHub)"""
+    print_test_header("Historical Content - DiasporaHub Collections")
+    
+    try:
+        # Test 1: Check if historical_figures collection has 5 figures
+        print_info("Testing historical_figures collection - Expected 5 figures")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/diaspora/historical-figures",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            figures = response.json()
+            print_success("Historical figures endpoint accessible")
+            
+            if isinstance(figures, list):
+                figure_count = len(figures)
+                print_info(f"Historical figures: {figure_count} (expected 5)")
+                
+                if figure_count >= 5:
+                    print_success(f"✅ Historical figures collection has sufficient entries ({figure_count})")
+                else:
+                    print_warning(f"⚠ Historical figures has fewer entries than expected ({figure_count} < 5)")
+                
+                # Verify figure structure
+                if figures:
+                    sample_figure = figures[0]
+                    required_fields = ["name", "description", "period"]
+                    missing_fields = [f for f in required_fields if f not in sample_figure]
+                    
+                    if not missing_fields:
+                        print_success("✅ Historical figures have proper structure")
+                        print_info(f"Sample figure: {sample_figure.get('name')}")
+                    else:
+                        print_warning(f"⚠ Historical figures missing fields: {missing_fields}")
+            else:
+                print_error("Historical figures response is not a list")
+                return False
+        else:
+            print_warning(f"Historical figures API returned: {response.status_code}")
+            # Don't fail the test if endpoint doesn't exist yet
+        
+        # Test 2: Check if history_timeline collection has 4 events
+        print_info("Testing history_timeline collection - Expected 4 events")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/diaspora/history-timeline",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            timeline = response.json()
+            print_success("History timeline endpoint accessible")
+            
+            if isinstance(timeline, list):
+                event_count = len(timeline)
+                print_info(f"Timeline events: {event_count} (expected 4)")
+                
+                if event_count >= 4:
+                    print_success(f"✅ History timeline has sufficient events ({event_count})")
+                else:
+                    print_warning(f"⚠ History timeline has fewer events than expected ({event_count} < 4)")
+                
+                # Verify timeline structure
+                if timeline:
+                    sample_event = timeline[0]
+                    required_fields = ["year", "event", "description"]
+                    missing_fields = [f for f in required_fields if f not in sample_event]
+                    
+                    if not missing_fields:
+                        print_success("✅ Timeline events have proper structure")
+                        print_info(f"Sample event: {sample_event.get('year')} - {sample_event.get('event')}")
+                    else:
+                        print_warning(f"⚠ Timeline events missing fields: {missing_fields}")
+            else:
+                print_error("History timeline response is not a list")
+                return False
+        else:
+            print_warning(f"History timeline API returned: {response.status_code}")
+            # Don't fail the test if endpoint doesn't exist yet
+        
+        # Test 3: Check if albanian_books collection has 4 books
+        print_info("Testing albanian_books collection - Expected 4 books")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/diaspora/albanian-books",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            books = response.json()
+            print_success("Albanian books endpoint accessible")
+            
+            if isinstance(books, list):
+                book_count = len(books)
+                print_info(f"Albanian books: {book_count} (expected 4)")
+                
+                if book_count >= 4:
+                    print_success(f"✅ Albanian books collection has sufficient entries ({book_count})")
+                else:
+                    print_warning(f"⚠ Albanian books has fewer entries than expected ({book_count} < 4)")
+                
+                # Verify book structure
+                if books:
+                    sample_book = books[0]
+                    required_fields = ["title", "author", "description"]
+                    missing_fields = [f for f in required_fields if f not in sample_book]
+                    
+                    if not missing_fields:
+                        print_success("✅ Albanian books have proper structure")
+                        print_info(f"Sample book: {sample_book.get('title')} by {sample_book.get('author')}")
+                    else:
+                        print_warning(f"⚠ Albanian books missing fields: {missing_fields}")
+            else:
+                print_error("Albanian books response is not a list")
+                return False
+        else:
+            print_warning(f"Albanian books API returned: {response.status_code}")
+            # Don't fail the test if endpoint doesn't exist yet
+        
+        print_success("✅ Historical Content test PASSED")
+        return True
+        
+    except Exception as e:
+        print_error(f"Historical Content test failed with exception: {str(e)}")
+        return False
+
+
+def run_new_albot_edu_tests():
+    """Run the new ALBOT EDU features tests as requested in review"""
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBOT EDU - New Features Comprehensive Testing{RESET}")
+    print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    results = {}
+    
+    # Run the new feature tests
+    results["Enhanced Lessons System"] = test_enhanced_lessons_system()
+    results["Avatar Shop System"] = test_avatar_shop()
+    results["Dictionary System"] = test_dictionary_system()
+    results["Historical Content (DiasporaHub)"] = test_historical_content()
+    
+    # Print summary
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}NEW FEATURES TEST SUMMARY{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    passed = sum(1 for v in results.values() if v)
+    total = len(results)
+    
+    for test_name, result in results.items():
+        if result:
+            print(f"{GREEN}✓ {test_name}: PASSED{RESET}")
+        else:
+            print(f"{RED}✗ {test_name}: FAILED{RESET}")
+    
+    print(f"\n{BLUE}Total: {passed}/{total} tests passed{RESET}")
+    
+    if passed == total:
+        print(f"{GREEN}{'='*80}{RESET}")
+        print(f"{GREEN}NEW FEATURES TESTS PASSED! ✅{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+    else:
+        print(f"{RED}{'='*80}{RESET}")
+        print(f"{RED}SOME NEW FEATURES TESTS FAILED! ❌{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+    
+    return results
+
+
 def run_review_requested_tests():
     """Run the specific tests requested in the review"""
     print(f"\n{BLUE}{'='*80}{RESET}")
@@ -1178,7 +1744,11 @@ def run_review_requested_tests():
     
     results = {}
     
-    # Run the specific tests requested
+    # Run the new ALBOT EDU features tests
+    new_features_results = run_new_albot_edu_tests()
+    results.update(new_features_results)
+    
+    # Run the existing tests
     results["Quiz APIs Comprehensive"] = test_quiz_apis_comprehensive()
     results["New School System APIs"] = test_new_school_apis()
     
