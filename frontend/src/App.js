@@ -27,6 +27,8 @@ import LessonViewer from "./pages/LessonViewer";
 import LessonList from "./pages/LessonList";
 import EnhancedLessonViewer from "./pages/EnhancedLessonViewer";
 import EnhancedLessonList from "./pages/EnhancedLessonList";
+import TeacherAttendanceGrades from "./pages/TeacherAttendanceGrades";
+import ParentAttendanceGrades from "./pages/ParentAttendanceGrades";
 import { Toaster } from "./components/ui/sonner";
 
 const BACKEND_URL = "https://albot-edu.preview.emergentagent.com";
