@@ -1144,9 +1144,7 @@ async def get_enhanced_lesson_progress(user_id: str, lesson_id: str):
 async def update_enhanced_lesson_progress(
     user_id: str,
     lesson_id: str,
-    current_slide: Optional[int] = None,
-    current_phase: Optional[str] = None,
-    slide_progress: Optional[dict] = None
+    update_data: EnhancedLessonProgressUpdate
 ):
     """Update user's progress for an enhanced lesson"""
     try:
@@ -1162,22 +1160,22 @@ async def update_enhanced_lesson_progress(
                 "id": str(uuid.uuid4()),
                 "user_id": user_id,
                 "lesson_id": lesson_id,
-                "current_slide": current_slide or 0,
-                "current_phase": current_phase or "teaching",
+                "current_slide": update_data.current_slide or 0,
+                "current_phase": update_data.current_phase or "teaching",
                 "completed": False,
                 "slide_progress": {},
                 "started_at": datetime.now(timezone.utc).isoformat()
             }
         
         # Update fields
-        if current_slide is not None:
-            progress["current_slide"] = current_slide
-        if current_phase is not None:
-            progress["current_phase"] = current_phase
-        if slide_progress is not None:
+        if update_data.current_slide is not None:
+            progress["current_slide"] = update_data.current_slide
+        if update_data.current_phase is not None:
+            progress["current_phase"] = update_data.current_phase
+        if update_data.slide_progress is not None:
             if "slide_progress" not in progress:
                 progress["slide_progress"] = {}
-            progress["slide_progress"].update(slide_progress)
+            progress["slide_progress"].update(update_data.slide_progress)
         
         progress["updated_at"] = datetime.now(timezone.utc).isoformat()
         
