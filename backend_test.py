@@ -1370,11 +1370,11 @@ def test_avatar_shop():
     print_test_header("Avatar Shop System - 41 Items with Image URLs")
     
     try:
-        # Test: GET /api/school/avatar-shop - Verify all 41 items with image_url fields
-        print_info("Testing GET /api/school/avatar-shop - Verify 41 items with image_url")
+        # Test: GET /api/school/shop/items - Verify all 41 items with image_url fields
+        print_info("Testing GET /api/school/shop/items - Verify 41 items with image_url")
         
         response = requests.get(
-            f"{BACKEND_URL}/school/avatar-shop",
+            f"{BACKEND_URL}/school/shop/items",
             timeout=15
         )
         
