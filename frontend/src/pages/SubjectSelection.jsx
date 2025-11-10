@@ -145,7 +145,7 @@ export default function SubjectSelection() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {/* MyMaths-Style Lessons - NEW FEATURE */}
             <div
-              onClick={() => navigate(`/lessons?subject=math&grade=${user.grade || 2}`)}
+              onClick={() => navigate(`/enhanced-lessons?subject=math&grade=${user.grade || 2}`)}
               className="bg-gradient-to-br from-green-500 via-teal-500 to-cyan-500 rounded-3xl shadow-2xl hover:shadow-3xl p-8 cursor-pointer transform hover:-translate-y-2 transition-all animate-fadeIn border-4 border-white"
             >
               <div className="text-center">
