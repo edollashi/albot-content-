@@ -70,7 +70,7 @@ const EnhancedLessonViewer = () => {
 
   const fetchProgress = async () => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/enhanced-lessons/progress/${userId}/${lessonId}`);
+      const response = await fetch(`${BACKEND_URL}/api/school/enhanced-lessons/progress/${userId}/${lessonId}`);
       if (!response.ok) throw new Error('Failed to fetch progress');
       
       const data = await response.json();
