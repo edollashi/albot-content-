@@ -10,7 +10,7 @@ mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ.get('DB_NAME', 'albot_edu')]
 
-router = APIRouter(prefix="/diaspora", tags=["DiasporaHub"])
+router = APIRouter(prefix="/school/diaspora", tags=["DiasporaHub"])
 
 
 @router.get("/historical-figures")
