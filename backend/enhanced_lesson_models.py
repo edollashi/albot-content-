@@ -23,8 +23,8 @@ class InteractiveElement(BaseModel):
     machine_data: Optional[Dict[str, Any]] = None  # {"input_tens": 40, "input_ones": 5, ...}
     
     # For "drag_drop" items
-    draggable_items: List[Dict[str, str]] = []  # [{"id": "item1", "content": "40", "position": "left"}]
-    drop_zones: List[Dict[str, str]] = []  # [{"id": "zone1", "label": "Tens", "accepts": ["item1"]}]
+    draggable_items: List[Dict[str, Any]] = []  # [{"id": "item1", "content": "40", "position": "left"}]
+    drop_zones: List[Dict[str, Any]] = []  # [{"id": "zone1", "label": "Tens", "accepts": ["item1"]}]
     
     # For "grid" (Atom/MyMaths style)
     grid_data: Optional[Dict[str, Any]] = None  # {"rows": 3, "cols": 3, "values": [[1,2,3],...]}
