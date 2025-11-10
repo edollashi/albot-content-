@@ -77,6 +77,13 @@ export default function Dashboard() {
             </div>
             
             <Button
+              onClick={() => navigate(`/my-robot?userId=${userId}`)}
+              className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600"
+            >
+              🤖 {user.language === "sq" ? "Roboti Im" : "My Robot"}
+            </Button>
+            
+            <Button
               onClick={() => navigate(`/avatar-shop?userId=${userId}`)}
               className="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700"
             >
