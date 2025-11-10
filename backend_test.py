@@ -1179,7 +1179,7 @@ def test_enhanced_lessons_system():
         
         response = requests.get(
             f"{BACKEND_URL}/enhanced-lessons",
-            params={"subject": "math", "grade": 2},
+            params={"subject_id": "math", "grade": 2},
             timeout=15
         )
         
@@ -1195,13 +1195,16 @@ def test_enhanced_lessons_system():
                 # Verify lesson structure
                 if lessons:
                     sample_lesson = lessons[0]
-                    required_fields = ["id", "title", "description", "slides"]
+                    required_fields = ["lesson_id", "subject_id", "grade"]
                     missing_fields = [f for f in required_fields if f not in sample_lesson]
                     
                     if not missing_fields:
                         print_success("Lessons have proper structure")
+                        print_info(f"Sample lesson: {sample_lesson.get('title_sq', 'N/A')}")
                     else:
                         print_warning(f"Lessons missing some fields: {missing_fields}")
+                else:
+                    print_warning("No lessons found for Grade 2 Math")
             else:
                 print_error("Lessons response is not a list")
                 return False
