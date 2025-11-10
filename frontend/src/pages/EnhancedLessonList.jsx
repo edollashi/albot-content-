@@ -15,8 +15,8 @@ const EnhancedLessonList = () => {
   const [progress, setProgress] = useState([]);
   const [loading, setLoading] = useState(true);
   
-  const [selectedSubject, setSelectedSubject] = useState(searchParams.get('subject') || 'math');
-  const [selectedGrade, setSelectedGrade] = useState(parseInt(searchParams.get('grade')) || 2);
+  const [selectedSubject, setSelectedSubject] = useState('math');
+  const [selectedGrade, setSelectedGrade] = useState(2);
   
   const userId = localStorage.getItem('userId') || 'demo-student-1';
 
