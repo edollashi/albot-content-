@@ -27,7 +27,7 @@ import LessonViewer from "./pages/LessonViewer";
 import LessonList from "./pages/LessonList";
 import { Toaster } from "./components/ui/sonner";
 
-const BACKEND_URL = "https://techquiz-fix.preview.emergentagent.com";
+const BACKEND_URL = "https://albot-edu.preview.emergentagent.com";
 export const API = `${BACKEND_URL}/api`;
 
 function App() {

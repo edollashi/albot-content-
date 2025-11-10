@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = "https://techquiz-fix.preview.emergentagent.com";
+const BACKEND_URL = "https://albot-edu.preview.emergentagent.com";
 
 export default function TeacherAssignments() {
   const navigate = useNavigate();
