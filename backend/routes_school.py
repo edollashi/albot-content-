@@ -1100,6 +1100,170 @@ async def get_enhanced_lesson(lesson_id: str):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.get("/enhanced-lessons/progress/{user_id}")
+async def get_user_enhanced_progress(user_id: str, subject_id: Optional[str] = None):
+    """Get user's progress for enhanced lessons"""
+    try:
+        query = {"user_id": user_id}
+        if subject_id:
+            query["subject_id"] = subject_id
+        
+        progress_records = await db.enhanced_lesson_progress.find(query, {"_id": 0}).to_list(100)
+        return progress_records
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/enhanced-lessons/progress/{user_id}/{lesson_id}")
+async def get_enhanced_lesson_progress(user_id: str, lesson_id: str):
+    """Get user's progress for a specific enhanced lesson"""
+    try:
+        progress = await db.enhanced_lesson_progress.find_one(
+            {"user_id": user_id, "lesson_id": lesson_id},
+            {"_id": 0}
+        )
+        
+        if not progress:
+            return {
+                "user_id": user_id,
+                "lesson_id": lesson_id,
+                "current_slide": 0,
+                "current_phase": "teaching",
+                "completed": False,
+                "slide_progress": {},
+                "started_at": None
+            }
+        
+        return progress
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/enhanced-lessons/progress/{user_id}/{lesson_id}/update")
+async def update_enhanced_lesson_progress(
+    user_id: str,
+    lesson_id: str,
+    current_slide: Optional[int] = None,
+    current_phase: Optional[str] = None,
+    slide_progress: Optional[dict] = None
+):
+    """Update user's progress for an enhanced lesson"""
+    try:
+        # Find existing progress
+        progress = await db.enhanced_lesson_progress.find_one({
+            "user_id": user_id,
+            "lesson_id": lesson_id
+        })
+        
+        if not progress:
+            # Create new progress
+            progress = {
+                "id": str(uuid.uuid4()),
+                "user_id": user_id,
+                "lesson_id": lesson_id,
+                "current_slide": current_slide or 0,
+                "current_phase": current_phase or "teaching",
+                "completed": False,
+                "slide_progress": {},
+                "started_at": datetime.now(timezone.utc).isoformat()
+            }
+        
+        # Update fields
+        if current_slide is not None:
+            progress["current_slide"] = current_slide
+        if current_phase is not None:
+            progress["current_phase"] = current_phase
+        if slide_progress is not None:
+            if "slide_progress" not in progress:
+                progress["slide_progress"] = {}
+            progress["slide_progress"].update(slide_progress)
+        
+        progress["updated_at"] = datetime.now(timezone.utc).isoformat()
+        
+        # Upsert
+        await db.enhanced_lesson_progress.update_one(
+            {"user_id": user_id, "lesson_id": lesson_id},
+            {"$set": progress},
+            upsert=True
+        )
+        
+        return {"success": True, "progress": progress}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/enhanced-lessons/progress/{user_id}/{lesson_id}/complete")
+async def complete_enhanced_lesson(user_id: str, lesson_id: str):
+    """Mark an enhanced lesson as complete and award coins"""
+    try:
+        # Get lesson to calculate coins
+        lesson = await db.enhanced_lessons.find_one({"lesson_id": lesson_id}, {"_id": 0})
+        
+        if not lesson:
+            raise HTTPException(status_code=404, detail="Lesson not found")
+        
+        # Get progress to check mastery
+        progress = await db.enhanced_lesson_progress.find_one({
+            "user_id": user_id,
+            "lesson_id": lesson_id
+        })
+        
+        # Calculate score based on slide progress
+        total_slides = len(lesson.get("slides", []))
+        completed_slides = len(progress.get("slide_progress", {})) if progress else 0
+        score_percentage = (completed_slides / total_slides * 100) if total_slides > 0 else 0
+        
+        # Award coins (10 base + bonus for mastery)
+        mastery_achieved = score_percentage >= 80
+        coins_earned = 15 if mastery_achieved else 10
+        
+        # Update progress
+        await db.enhanced_lesson_progress.update_one(
+            {"user_id": user_id, "lesson_id": lesson_id},
+            {
+                "$set": {
+                    "completed": True,
+                    "completed_at": datetime.now(timezone.utc).isoformat(),
+                    "final_score": score_percentage
+                }
+            },
+            upsert=True
+        )
+        
+        # Update user avatar coins
+        await db.user_avatars.update_one(
+            {"user_id": user_id},
+            {
+                "$inc": {
+                    "total_coins": coins_earned,
+                    "available_coins": coins_earned,
+                    "experience_points": int(score_percentage)
+                }
+            },
+            upsert=True
+        )
+        
+        # Record transaction
+        transaction = {
+            "id": str(uuid.uuid4()),
+            "user_id": user_id,
+            "amount": coins_earned,
+            "source": "enhanced_lesson_completion",
+            "description": f"Përfundoi mësimin {lesson.get('title_sq', lesson_id)}",
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }
+        await db.coin_transactions.insert_one(transaction)
+        
+        return {
+            "success": True,
+            "coins_earned": coins_earned,
+            "mastery_achieved": mastery_achieved,
+            "score": score_percentage
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 # ========== DIASPORA HUB CONTENT ==========
 
 @router.get("/diaspora/historical-figures")
