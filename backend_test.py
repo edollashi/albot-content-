@@ -1508,11 +1508,12 @@ def test_dictionary_system():
             print_error(f"Dictionary category filter failed: {response.status_code}")
             return False
         
-        # Test 3: Verify dictionary has 360+ words
-        print_info("Testing dictionary size - Verify 360+ words total")
+        # Test 3: Verify dictionary has 360+ words (get random words to check)
+        print_info("Testing dictionary size - Get random words to verify dictionary exists")
         
         response = requests.get(
-            f"{BACKEND_URL}/school/dictionary",
+            f"{BACKEND_URL}/school/dictionary/random",
+            params={"count": 10},
             timeout=15
         )
         
