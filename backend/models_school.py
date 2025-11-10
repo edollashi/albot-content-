@@ -628,3 +628,13 @@ class LessonProgress(BaseModel):
     completed: bool = False
     started_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     completed_at: Optional[datetime] = None
+
+
+# ============ ENHANCED LESSON PROGRESS MODELS ============
+
+class EnhancedLessonProgressUpdate(BaseModel):
+    """Data for updating enhanced lesson progress"""
+    current_slide: Optional[int] = None
+    current_phase: Optional[str] = None
+    slide_progress: Optional[Dict] = None
+
