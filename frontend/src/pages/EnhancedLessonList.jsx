@@ -28,7 +28,7 @@ const EnhancedLessonList = () => {
   const fetchLessons = async () => {
     try {
       setLoading(true);
-      const url = `${BACKEND_URL}/api/enhanced-lessons?subject_id=${selectedSubject}&grade=${selectedGrade}`;
+      const url = `${BACKEND_URL}/api/school/enhanced-lessons?subject_id=${selectedSubject}&grade=${selectedGrade}`;
       console.log('Fetching enhanced lessons from:', url);
       
       const response = await fetch(url);
