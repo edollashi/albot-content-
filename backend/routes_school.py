@@ -23,6 +23,7 @@ from models_school import (
     Notification, NotificationCreate,
     DictionaryEntry,
     Lesson, LessonSlide, LessonProgress,
+    EnhancedLessonProgressUpdate,
     CURRICULUM_HOURS
 )
 import uuid
