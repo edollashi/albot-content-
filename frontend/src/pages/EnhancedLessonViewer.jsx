@@ -183,7 +183,7 @@ const EnhancedLessonViewer = () => {
 
   const completeLesson = async () => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/enhanced-lessons/progress/${userId}/${lessonId}/complete`, {
+      const response = await fetch(`${BACKEND_URL}/api/school/enhanced-lessons/progress/${userId}/${lessonId}/complete`, {
         method: 'POST'
       });
       
