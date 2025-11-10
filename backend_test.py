@@ -1445,11 +1445,11 @@ def test_dictionary_system():
     print_test_header("Dictionary System - Word Lookup & Categories")
     
     try:
-        # Test 1: GET /api/school/dictionary?word=ariu - Test specific word lookup
-        print_info("Testing GET /api/school/dictionary?word=ariu - Specific word lookup")
+        # Test 1: GET /api/school/dictionary/search?word=ariu - Test specific word lookup
+        print_info("Testing GET /api/school/dictionary/search?word=ariu - Specific word lookup")
         
         response = requests.get(
-            f"{BACKEND_URL}/school/dictionary",
+            f"{BACKEND_URL}/school/dictionary/search",
             params={"word": "ariu"},
             timeout=15
         )
