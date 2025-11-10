@@ -11,7 +11,7 @@ const TestEnhancedAPI = () => {
   
   const testAPI = async () => {
     try {
-      const url = `${BACKEND_URL}/api/enhanced-lessons?subject_id=math&grade=2`;
+      const url = `${BACKEND_URL}/api/school/enhanced-lessons?subject_id=math&grade=2`;
       console.log('Testing URL:', url);
       
       const response = await fetch(url);
