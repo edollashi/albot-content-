@@ -106,6 +106,7 @@ function App() {
           
           {/* Avatar Shop */}
           <Route path="/avatar-shop" element={<AvatarShop />} />
+          <Route path="/my-robot" element={<MyRobot />} />
           
           {/* Parent Routes */}
           <Route path="/parent/login" element={<Home />} />
