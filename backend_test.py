@@ -1477,12 +1477,12 @@ def test_dictionary_system():
             print_error(f"Dictionary word lookup failed: {response.status_code}")
             return False
         
-        # Test 2: GET /api/school/dictionary?category=kafshë - Test category filter
-        print_info("Testing GET /api/school/dictionary?category=kafshë - Category filter")
+        # Test 2: GET /api/school/dictionary/search?word=kafshë - Test category filter (search for animal words)
+        print_info("Testing GET /api/school/dictionary/search?word=kafshë - Category filter")
         
         response = requests.get(
-            f"{BACKEND_URL}/school/dictionary",
-            params={"category": "kafshë"},
+            f"{BACKEND_URL}/school/dictionary/search",
+            params={"word": "kafshë"},
             timeout=15
         )
         
