@@ -19,7 +19,7 @@ mongo_url = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ.get('DB_NAME', 'albot_edu')]
 
-router = APIRouter(prefix="/api/enhanced-lessons", tags=["Enhanced Lessons"])
+router = APIRouter(prefix="/enhanced-lessons", tags=["Enhanced Lessons"])
 
 
 # ============ LESSON ROUTES ============
