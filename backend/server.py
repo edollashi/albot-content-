@@ -1135,24 +1135,15 @@ except Exception as e:
 # Include enhanced lessons routes (MyMaths + Atom fusion)
 try:
     from routes_enhanced_lessons import router as enhanced_lessons_router
-    # Remove prefix since it's already in the router
-    from fastapi import APIRouter
-    enhanced_no_prefix = APIRouter()
-    for route in enhanced_lessons_router.routes:
-        enhanced_no_prefix.routes.append(route)
-    api_router.include_router(enhanced_no_prefix, prefix="", tags=["Enhanced Lessons"])
+    api_router.include_router(enhanced_lessons_router)
     logging.info("Enhanced lessons routes loaded successfully")
 except Exception as e:
     logging.error(f"Failed to load enhanced lessons routes: {e}")
 
-# Include DiasporaHub routes  
+# Include DiasporaHub routes
 try:
     from routes_diaspora import router as diaspora_router
-    from fastapi import APIRouter as AR
-    diaspora_no_prefix = AR()
-    for route in diaspora_router.routes:
-        diaspora_no_prefix.routes.append(route)
-    api_router.include_router(diaspora_no_prefix, prefix="", tags=["DiasporaHub"])
+    api_router.include_router(diaspora_router)
     logging.info("DiasporaHub routes loaded successfully")
 except Exception as e:
     logging.error(f"Failed to load DiasporaHub routes: {e}")
