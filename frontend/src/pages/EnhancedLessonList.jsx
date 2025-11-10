@@ -28,13 +28,20 @@ const EnhancedLessonList = () => {
   const fetchLessons = async () => {
     try {
       setLoading(true);
-      const response = await fetch(
-        `${BACKEND_URL}/api/enhanced-lessons?subject_id=${selectedSubject}&grade=${selectedGrade}`
-      );
+      const url = `${BACKEND_URL}/api/enhanced-lessons?subject_id=${selectedSubject}&grade=${selectedGrade}`;
+      console.log('Fetching enhanced lessons from:', url);
       
-      if (!response.ok) throw new Error('Failed to fetch lessons');
+      const response = await fetch(url);
+      console.log('Response status:', response.status);
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Error response:', errorText);
+        throw new Error('Failed to fetch lessons');
+      }
       
       const data = await response.json();
+      console.log('Fetched lessons:', data);
       setLessons(data);
     } catch (error) {
       console.error('Error fetching lessons:', error);
