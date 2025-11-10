@@ -167,7 +167,7 @@ const EnhancedLessonViewer = () => {
     };
     
     try {
-      await fetch(`${BACKEND_URL}/api/enhanced-lessons/progress/${userId}/${lessonId}/update`, {
+      await fetch(`${BACKEND_URL}/api/school/enhanced-lessons/progress/${userId}/${lessonId}/update`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
