@@ -54,7 +54,7 @@ const EnhancedLessonList = () => {
   const fetchProgress = async () => {
     try {
       const response = await fetch(
-        `${BACKEND_URL}/api/enhanced-lessons/progress/${userId}?subject_id=${selectedSubject}`
+        `${BACKEND_URL}/api/school/enhanced-lessons/progress/${userId}?subject_id=${selectedSubject}`
       );
       
       if (!response.ok) throw new Error('Failed to fetch progress');
