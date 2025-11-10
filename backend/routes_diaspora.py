@@ -17,7 +17,7 @@ router = APIRouter(prefix="/api/diaspora", tags=["DiasporaHub"])
 async def get_historical_figures():
     """Get all Albanian historical figures"""
     try:
-        figures = await db.historical_figures.find({}).to_list(length=100)
+        figures = await db.historical_figures.find({}, {"_id": 0}).to_list(length=100)
         return figures
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
