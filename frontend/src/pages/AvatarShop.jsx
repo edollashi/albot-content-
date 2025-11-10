@@ -5,7 +5,7 @@ import { Button } from "../components/ui/button";
 import { ArrowLeft, ShoppingCart, Sparkles, Crown, Star } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-edu.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-edu-2.preview.emergentagent.com";
 
 const RARITY_COLORS = {
   common: "bg-gray-100 border-gray-300 text-gray-700",
