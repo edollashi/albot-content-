@@ -55,7 +55,7 @@ const EnhancedLessonViewer = () => {
 
   const fetchLesson = async () => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/enhanced-lessons/${lessonId}`);
+      const response = await fetch(`${BACKEND_URL}/api/school/enhanced-lessons/${lessonId}`);
       if (!response.ok) throw new Error('Failed to fetch lesson');
       
       const data = await response.json();
