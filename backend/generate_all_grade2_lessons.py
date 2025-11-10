@@ -113,9 +113,9 @@ LESSONS_GRADE_2 = [
                 "instructions_en": "How fast can you identify them?",
                 "theme": "space",
                 "challenges": [
-                    {"slide_number": 51, "question_type": "multiple_choice", "question_sq": "4 është:", "options": [{"id": "A", "text": "Tek"}, {"id": "B", "text": "Çift"}], "correct_answer": "B", "points": 5},
-                    {"slide_number": 52, "question_type": "multiple_choice", "question_sq": "7 është:", "options": [{"id": "A", "text": "Tek"}, {"id": "B", "text": "Çift"}], "correct_answer": "A", "points": 5},
-                    {"slide_number": 53, "question_type": "multiple_choice", "question_sq": "12 është:", "options": [{"id": "A", "text": "Tek"}, {"id": "B", "text": "Çift"}], "correct_answer": "B", "points": 5}
+                    {"slide_number": 51, "question_type": "multiple_choice", "question_sq": "4 është:", "question_en": "4 is:", "options": [{"id": "A", "text": "Tek"}, {"id": "B", "text": "Çift"}], "correct_answer": "B", "points": 5},
+                    {"slide_number": 52, "question_type": "multiple_choice", "question_sq": "7 është:", "question_en": "7 is:", "options": [{"id": "A", "text": "Tek"}, {"id": "B", "text": "Çift"}], "correct_answer": "A", "points": 5},
+                    {"slide_number": 53, "question_type": "multiple_choice", "question_sq": "12 është:", "question_en": "12 is:", "options": [{"id": "A", "text": "Tek"}, {"id": "B", "text": "Çift"}], "correct_answer": "B", "points": 5}
                 ],
                 "is_timed": True,
                 "total_time": 45,
