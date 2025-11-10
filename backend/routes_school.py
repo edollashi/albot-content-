@@ -1148,11 +1148,17 @@ async def update_enhanced_lesson_progress(
 ):
     """Update user's progress for an enhanced lesson"""
     try:
+        import traceback
+        print(f"[DEBUG] Updating progress for user={user_id}, lesson={lesson_id}")
+        print(f"[DEBUG] Update data: {update_data}")
+        
         # Find existing progress
         progress = await db.enhanced_lesson_progress.find_one({
             "user_id": user_id,
             "lesson_id": lesson_id
         })
+        
+        print(f"[DEBUG] Existing progress: {progress is not None}")
         
         if not progress:
             # Create new progress
@@ -1179,6 +1185,8 @@ async def update_enhanced_lesson_progress(
         
         progress["updated_at"] = datetime.now(timezone.utc).isoformat()
         
+        print(f"[DEBUG] About to upsert progress...")
+        
         # Upsert
         await db.enhanced_lesson_progress.update_one(
             {"user_id": user_id, "lesson_id": lesson_id},
@@ -1186,8 +1194,13 @@ async def update_enhanced_lesson_progress(
             upsert=True
         )
         
+        print(f"[DEBUG] Upsert successful!")
+        
         return {"success": True, "progress": progress}
     except Exception as e:
+        import traceback
+        error_detail = traceback.format_exc()
+        print(f"[ERROR] Exception in update_enhanced_lesson_progress: {error_detail}")
         raise HTTPException(status_code=500, detail=str(e))
 
 
