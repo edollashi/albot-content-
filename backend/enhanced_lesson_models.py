@@ -53,7 +53,7 @@ class QuestionSlide(BaseModel):
     diagram_data: Optional[Dict[str, Any]] = None  # JSON for visual diagrams
     
     # Multiple choice options
-    options: List[Dict[str, str]] = []  # [{"id": "A", "text": "10", "image": "url"}]
+    options: List[Dict[str, Any]] = []  # [{"id": "A", "text": "10", "image": "url" or None}]
     
     # Fill in the blank
     blanks: List[Dict[str, Any]] = []  # [{"id": "blank1", "position": 5, "answer": "10"}]
