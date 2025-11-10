@@ -1065,3 +1065,59 @@ async def get_user_lesson_progress(user_id: str, lesson_id: Optional[str] = None
     progress = await db.lesson_progress.find(query, {"_id": 0}).to_list(100)
     
     return progress
+
+
+# ========== ENHANCED LESSONS (MyMaths + Atom Fusion) ==========
+
+@router.get("/enhanced-lessons")
+async def get_enhanced_lessons(
+    subject_id: Optional[str] = None,
+    grade: Optional[int] = None
+):
+    """Get all enhanced interactive lessons"""
+    try:
+        query = {}
+        if subject_id:
+            query["subject_id"] = subject_id
+        if grade:
+            query["grade"] = grade
+        
+        lessons = await db.enhanced_lessons.find(query, {"_id": 0}).sort("order", 1).to_list(100)
+        return lessons
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/enhanced-lessons/{lesson_id}")
+async def get_enhanced_lesson(lesson_id: str):
+    """Get specific enhanced lesson"""
+    try:
+        lesson = await db.enhanced_lessons.find_one({"lesson_id": lesson_id}, {"_id": 0})
+        if not lesson:
+            raise HTTPException(status_code=404, detail="Lesson not found")
+        return lesson
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ========== DIASPORA HUB CONTENT ==========
+
+@router.get("/diaspora/historical-figures")
+async def get_historical_figures():
+    """Get Albanian historical figures"""
+    try:
+        figures = await db.historical_figures.find({}, {"_id": 0}).to_list(100)
+        return figures
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/diaspora/albanian-books")
+async def get_albanian_books():
+    """Get famous Albanian books"""
+    try:
+        books = await db.albanian_books.find({}, {"_id": 0}).to_list(100)
+        return books
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
