@@ -46,7 +46,7 @@ async def get_enhanced_lessons(
         if difficulty:
             query["difficulty"] = difficulty
         
-        lessons_cursor = db.enhanced_lessons.find(query).sort("order", 1)
+        lessons_cursor = db.enhanced_lessons.find(query, {"_id": 0}).sort("order", 1)
         lessons = await lessons_cursor.to_list(length=100)
         
         return [EnhancedLesson(**lesson) for lesson in lessons]
