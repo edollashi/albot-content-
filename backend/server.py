@@ -1132,6 +1132,14 @@ try:
 except Exception as e:
     logging.error(f"Failed to load school routes: {e}")
 
+# Include enhanced lessons routes (MyMaths + Atom fusion)
+try:
+    from routes_enhanced_lessons import router as enhanced_lessons_router
+    app.include_router(enhanced_lessons_router)
+    logging.info("Enhanced lessons routes loaded successfully")
+except Exception as e:
+    logging.error(f"Failed to load enhanced lessons routes: {e}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
