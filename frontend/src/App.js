@@ -25,6 +25,8 @@ import AvatarShop from "./pages/AvatarShop";
 import SubjectQuizzes from "./pages/SubjectQuizzes";
 import LessonViewer from "./pages/LessonViewer";
 import LessonList from "./pages/LessonList";
+import EnhancedLessonViewer from "./pages/EnhancedLessonViewer";
+import EnhancedLessonList from "./pages/EnhancedLessonList";
 import { Toaster } from "./components/ui/sonner";
 
 const BACKEND_URL = "https://albot-edu.preview.emergentagent.com";
