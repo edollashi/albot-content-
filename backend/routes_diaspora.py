@@ -41,7 +41,7 @@ async def get_historical_figure(figure_id: str):
 async def get_history_timeline():
     """Get Albanian history timeline"""
     try:
-        timeline = await db.history_timeline.find({}).to_list(length=100)
+        timeline = await db.history_timeline.find({}, {"_id": 0}).to_list(length=100)
         return timeline
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -51,7 +51,7 @@ async def get_history_timeline():
 async def get_cultural_heritage():
     """Get Albanian cultural heritage"""
     try:
-        heritage = await db.cultural_heritage.find({}).to_list(length=100)
+        heritage = await db.cultural_heritage.find({}, {"_id": 0}).to_list(length=100)
         return heritage
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -61,7 +61,7 @@ async def get_cultural_heritage():
 async def get_albanian_books():
     """Get famous Albanian books"""
     try:
-        books = await db.albanian_books.find({}).to_list(length=100)
+        books = await db.albanian_books.find({}, {"_id": 0}).to_list(length=100)
         return books
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
