@@ -22,6 +22,7 @@ import AIQuizGenerator from "./pages/AIQuizGenerator";
 import ProgressAnalytics from "./pages/ProgressAnalytics";
 import TeacherAssignments from "./pages/TeacherAssignments";
 import AvatarShop from "./pages/AvatarShop";
+import MyRobot from "./pages/MyRobot";
 import SubjectQuizzes from "./pages/SubjectQuizzes";
 import LessonViewer from "./pages/LessonViewer";
 import LessonList from "./pages/LessonList";
