@@ -60,6 +60,10 @@ function App() {
           <Route path="/enhanced-lessons" element={<EnhancedLessonList />} />
           <Route path="/enhanced-lesson/:lessonId" element={<EnhancedLessonViewer />} />
           
+          {/* Attendance & Grades */}
+          <Route path="/teacher/attendance-grades" element={<TeacherAttendanceGrades />} />
+          <Route path="/parent/attendance-grades" element={<ParentAttendanceGrades />} />
+          
           {/* Teacher Routes */}
           <Route path="/teacher/login" element={<TeacherDashboard />} />
           <Route path="/teacher" element={<TeacherDashboard />} />
