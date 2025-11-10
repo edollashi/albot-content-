@@ -74,7 +74,7 @@ const TeacherStudentPerformance = () => {
     try {
       setLoading(true);
       const response = await fetch(
-        `${BACKEND_URL}/api/enhanced-lessons/analytics/performance/${selectedStudent.id}`
+        `${BACKEND_URL}/api/school/enhanced-lessons/analytics/performance/${selectedStudent.id}`
       );
       
       if (!response.ok) {
