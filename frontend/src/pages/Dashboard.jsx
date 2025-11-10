@@ -256,12 +256,20 @@ export default function Dashboard() {
               </Button>
               
               {/* Mësimet Button */}
-              <Button
-                onClick={() => navigate(`/lessons?subject=math&grade=${user.grade || 2}`)}
-                className="mt-4 bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white px-8 py-6 text-lg rounded-xl font-bold"
-              >
-                📚 Mësimet (MyMaths Style)
-              </Button>
+              <div className="flex gap-4 mt-4">
+                <Button
+                  onClick={() => navigate(`/lessons?subject=math&grade=${user.grade || 2}`)}
+                  className="flex-1 bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white px-8 py-6 text-lg rounded-xl font-bold"
+                >
+                  📚 Mësimet (Bazike)
+                </Button>
+                <Button
+                  onClick={() => navigate(`/enhanced-lessons?subject=math&grade=${user.grade || 2}`)}
+                  className="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-8 py-6 text-lg rounded-xl font-bold animate-pulse"
+                >
+                  🚀 Mësimet REVOLUCIONARE!
+                </Button>
+              </div>
             </div>
           )}
         </div>
