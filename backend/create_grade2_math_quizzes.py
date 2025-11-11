@@ -280,7 +280,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 60 + 15?",
                 "question_en": "What is 60 + 15?",
                 "options": ["75", "70", "80", "65"],
-                "correct_answer": "75",
+                "correct_answer": 0,
                 "explanation_sq": "60 + 15 = 75",
                 "explanation_en": "60 + 15 = 75"
             },
