@@ -223,30 +223,47 @@ export default function TeacherDashboardClean() {
       );
       
       if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Export failed:", errorText);
         throw new Error('Failed to export');
       }
       
       // Get the filename from headers
       const contentDisposition = response.headers.get('Content-Disposition');
+      const classNameForFile = `${classroom.grade}${classroom.section}`;
       const filename = contentDisposition 
         ? contentDisposition.split('filename=')[1].replace(/"/g, '')
-        : `Klasa_${classroom.name}_${new Date().toISOString().split('T')[0]}.xlsx`;
+        : `Klasa_${classNameForFile}_${new Date().toISOString().split('T')[0]}.xlsx`;
+      
+      console.log("Downloading file:", filename);
       
       // Download the file
       const blob = await response.blob();
+      console.log("Blob size:", blob.size, "bytes");
+      console.log("Blob type:", blob.type);
+      
+      if (blob.size === 0) {
+        throw new Error('File is empty');
+      }
+      
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
+      a.style.display = 'none';
       a.href = url;
       a.download = filename;
       document.body.appendChild(a);
       a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
       
-      toast.success("✓ Excel u shkarkua!");
+      // Cleanup
+      setTimeout(() => {
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+      }, 100);
+      
+      toast.success("✓ Excel u shkarkua! Kontrollo Downloads folder.");
     } catch (error) {
       console.error("Error exporting to Excel:", error);
-      toast.error("Gabim në shkarkimin e Excel");
+      toast.error("Gabim: " + error.message);
     }
   };
 
