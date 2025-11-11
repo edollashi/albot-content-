@@ -11,7 +11,7 @@ const StudentSidebar = ({ user, onLogout }) => {
     {
       icon: Home,
       label: "Dashboard",
-      path: "/student-dashboard",
+      path: `/student/dashboard?studentId=${user?.id}`,
       color: "bg-blue-500"
     },
     {
@@ -23,13 +23,13 @@ const StudentSidebar = ({ user, onLogout }) => {
     {
       icon: FileText,
       label: "Kuizet",
-      path: "/quizzes",
+      path: `/subject-quizzes?userId=${user?.id}`,
       color: "bg-green-500"
     },
     {
       icon: BarChart3,
       label: "Notat e Mia",
-      path: `/student-dashboard?studentId=${user?.id}`,
+      path: `/student/dashboard?studentId=${user?.id}`,
       color: "bg-orange-500"
     }
   ];
