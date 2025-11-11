@@ -185,7 +185,7 @@ const TeacherAttendanceGrades = () => {
       <div className="max-w-7xl mx-auto mb-6">
         <div className="flex items-center justify-between mb-4">
           <button
-            onClick={() => navigate('/teacher-dashboard')}
+            onClick={() => navigate('/teacher')}
             className="flex items-center text-gray-600 hover:text-gray-900"
           >
             <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
