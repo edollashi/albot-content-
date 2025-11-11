@@ -3,6 +3,7 @@ Clean API Routes for Attendance & Grades System
 Simple, clear, and tested endpoints
 """
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import StreamingResponse
 from typing import List, Optional
 from models_attendance_grades import (
     User, Class, 
@@ -12,6 +13,9 @@ from models_attendance_grades import (
 )
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import io
+from openpyxl import Workbook
+from openpyxl.styles import Font, Alignment, PatternFill
 
 # Router
 router = APIRouter(prefix="/api/attendance-grades", tags=["Attendance & Grades"])
