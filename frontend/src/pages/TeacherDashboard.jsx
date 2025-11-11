@@ -292,7 +292,19 @@ export default function TeacherDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => navigate("/teacher/messages")}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MessageCircle className="w-5 h-5" />
+                Mesazhet
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600">Lexo dhe përgjigju mesazheve nga prindërit</p>
+            </CardContent>
+          </Card>
+
           <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => navigate("/teacher/curriculum")}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
