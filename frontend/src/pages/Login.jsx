@@ -116,6 +116,7 @@ export default function Login() {
             <div className="text-xs text-blue-800 space-y-1">
               <p><strong>Mësuese:</strong> teuta.molla@albot.edu</p>
               <p><strong>Prind:</strong> parent.aldi@albot.edu</p>
+              <p><strong>Nxënës:</strong> aldi@student.albot.edu</p>
               <p><strong>Password:</strong> albot2024</p>
             </div>
           </div>
