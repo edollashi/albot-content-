@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { Card, CardContent } from "../components/ui/card";
 import { Button } from "../components/ui/button";
-import { ArrowLeft, Calendar, BookOpen, CheckCircle, XCircle, Clock, AlertCircle } from "lucide-react";
+import { ArrowLeft, Calendar, BookOpen, CheckCircle, XCircle, Clock, AlertCircle, Download } from "lucide-react";
 import { toast } from "sonner";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://cleanedu.preview.emergentagent.com";
