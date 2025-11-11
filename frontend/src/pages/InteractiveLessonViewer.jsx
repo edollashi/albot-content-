@@ -553,29 +553,44 @@ const InteractiveLessonViewer = () => {
                         )}
 
                         {/* Fill in the Blank */}
-                        {slide.question_type === 'fill_blank' && !showFeedback && (
-                          <div className="flex gap-3">
-                            <input
-                              type="text"
-                              placeholder="Shkruaj përgjigjen..."
-                              className="flex-1 p-4 border-3 border-purple-300 rounded-xl text-xl focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-200"
-                              onKeyPress={(e) => {
-                                if (e.key === 'Enter') {
-                                  handleAnswer(e.target.value);
-                                }
-                              }}
-                            />
-                            <motion.button
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
-                              onClick={(e) => {
-                                const input = e.target.previousSibling;
-                                handleAnswer(input.value);
-                              }}
-                              className="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl font-bold hover:shadow-lg"
-                            >
-                              Kontrollo ✓
-                            </motion.button>
+                        {slide.question_type === 'fill_blank' && (
+                          <div className="space-y-4">
+                            {!showFeedback ? (
+                              <div className="flex flex-col gap-4">
+                                <input
+                                  id="answer-input"
+                                  type="text"
+                                  placeholder="✏️ Shkruaj përgjigjen këtu..."
+                                  className="w-full p-6 border-4 border-purple-400 rounded-2xl text-2xl font-bold text-center focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-200 bg-white shadow-lg"
+                                  autoFocus
+                                  onKeyPress={(e) => {
+                                    if (e.key === 'Enter') {
+                                      handleAnswer(e.target.value);
+                                    }
+                                  }}
+                                />
+                                <motion.button
+                                  whileHover={{ scale: 1.05 }}
+                                  whileTap={{ scale: 0.95 }}
+                                  onClick={(e) => {
+                                    const input = document.getElementById('answer-input');
+                                    if (input && input.value.trim()) {
+                                      handleAnswer(input.value);
+                                    }
+                                  }}
+                                  className="w-full px-8 py-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-2xl font-bold text-2xl hover:shadow-2xl flex items-center justify-center gap-3"
+                                >
+                                  <Check className="w-8 h-8" />
+                                  Kontrollo Përgjigjen
+                                </motion.button>
+                              </div>
+                            ) : (
+                              <div className="p-6 bg-white rounded-2xl border-4 border-purple-300 text-center">
+                                <p className="text-2xl font-bold text-gray-700">
+                                  Përgjigja juaj: <span className="text-purple-600">{answers[`slide_${currentSlide}`]}</span>
+                                </p>
+                              </div>
+                            )}
                           </div>
                         )}
 
