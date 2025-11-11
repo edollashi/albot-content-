@@ -185,7 +185,7 @@ const TeacherAttendanceGrades = () => {
       <div className="max-w-7xl mx-auto mb-6">
         <div className="flex items-center justify-between mb-4">
           <button
-            onClick={() => navigate('/teacher')}
+            onClick={() => navigate('/teacher-dashboard')}
             className="flex items-center text-gray-600 hover:text-gray-900"
           >
             <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -203,11 +203,11 @@ const TeacherAttendanceGrades = () => {
               Mesazhet
             </button>
             <button
-              onClick={() => navigate('/teacher')}
+              onClick={() => navigate('/teacher-dashboard')}
               className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all shadow-md"
             >
               <BarChart3 className="w-5 h-5" />
-              Raporte
+              Dashboard
             </button>
           </div>
         </div>
