@@ -47,6 +47,13 @@ export default function StudentDashboardClean() {
         const grades = await gradesRes.json();
         setGradesData(grades);
       }
+
+      // Load attendance
+      const attendanceRes = await fetch(`${BACKEND_URL}/api/attendance-grades/attendance?student_id=${studentId}`);
+      if (attendanceRes.ok) {
+        const attendance = await attendanceRes.json();
+        setAttendanceData(attendance);
+      }
     } catch (error) {
       console.error("Error loading student data:", error);
       toast.error("Gabim në ngarkimin e të dhënave");
