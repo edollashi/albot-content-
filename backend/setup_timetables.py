@@ -18,7 +18,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Backend API
-API_URL = "https://cleanedu.preview.emergentagent.com/api"
+API_URL = "https://albot-engage.preview.emergentagent.com/api"
 
 
 async def create_all_demo_classes():

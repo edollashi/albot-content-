@@ -41,7 +41,7 @@ import TeacherStudentPerformance from "./pages/TeacherStudentPerformance";
 import TestEnhancedAPI from "./pages/TestEnhancedAPI";
 import { Toaster } from "./components/ui/sonner";
 
-const BACKEND_URL = "https://cleanedu.preview.emergentagent.com";
+const BACKEND_URL = "https://albot-engage.preview.emergentagent.com";
 export const API = `${BACKEND_URL}/api`;
 
 function App() {
