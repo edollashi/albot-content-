@@ -1,0 +1,245 @@
+import { useState, useEffect } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { Card, CardContent } from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { ArrowLeft, LogOut, BookOpen, Trophy, Brain } from "lucide-react";
+import { toast } from "sonner";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-edu-2.preview.emergentagent.com";
+
+export default function StudentDashboardClean() {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const studentId = searchParams.get('studentId');
+  
+  const [student, setStudent] = useState(null);
+  const [gradesData, setGradesData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const subjects = {
+    math: "Matematikë",
+    albanian: "Gjuhë Shqipe",
+    science: "Shkencë",
+    english: "Anglisht",
+    art: "Art",
+    music: "Muzikë",
+    pe: "Edukim Fizik"
+  };
+
+  useEffect(() => {
+    loadStudentData();
+  }, [studentId]);
+
+  const loadStudentData = async () => {
+    try {
+      // Load student info
+      const studentRes = await fetch(`${BACKEND_URL}/api/attendance-grades/users/${studentId}`);
+      if (studentRes.ok) {
+        const studentData = await studentRes.json();
+        setStudent(studentData);
+      }
+
+      // Load grades
+      const gradesRes = await fetch(`${BACKEND_URL}/api/attendance-grades/grades?student_id=${studentId}`);
+      if (gradesRes.ok) {
+        const grades = await gradesRes.json();
+        setGradesData(grades);
+      }
+    } catch (error) {
+      console.error("Error loading student data:", error);
+      toast.error("Gabim në ngarkimin e të dhënave");
+    }
+    setLoading(false);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+    toast.success("U shkëputët me sukses");
+  };
+
+  const getGradesBySubject = () => {
+    const bySubject = {};
+    gradesData.forEach(grade => {
+      if (!bySubject[grade.subject_id]) {
+        bySubject[grade.subject_id] = [];
+      }
+      bySubject[grade.subject_id].push(grade);
+    });
+    return bySubject;
+  };
+
+  const getAverageGrade = (grades) => {
+    if (grades.length === 0) return '-';
+    const sum = grades.reduce((acc, g) => acc + g.grade_value, 0);
+    return (sum / grades.length).toFixed(1);
+  };
+
+  const getOverallAverage = () => {
+    if (gradesData.length === 0) return '-';
+    const sum = gradesData.reduce((acc, g) => acc + g.grade_value, 0);
+    return (sum / gradesData.length).toFixed(1);
+  };
+
+  const getGradeColor = (value) => {
+    if (value >= 4) return 'bg-green-100 text-green-800';
+    if (value >= 3) return 'bg-blue-100 text-blue-800';
+    if (value >= 2) return 'bg-yellow-100 text-yellow-800';
+    return 'bg-red-100 text-red-800';
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 flex items-center justify-center">
+        <div className="text-2xl">Duke ngarkuar...</div>
+      </div>
+    );
+  }
+
+  const gradesBySubject = getGradesBySubject();
+  const overallAverage = getOverallAverage();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50">
+      {/* Header */}
+      <div className="bg-white shadow-md sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div></div>
+            
+            <div className="text-center">
+              <h1 className="text-2xl font-bold text-gray-900">
+                👨‍🎓 {student?.first_name} {student?.last_name}
+              </h1>
+              <p className="text-gray-600">Dashboard Nxënësi</p>
+            </div>
+
+            <Button
+              onClick={handleLogout}
+              className="bg-red-500 hover:bg-red-600 flex items-center gap-2"
+            >
+              <LogOut className="w-4 h-4" />
+              Dil
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <Card className="bg-gradient-to-br from-blue-500 to-purple-500 text-white">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-sm opacity-90">Mesatarja Totale</div>
+                  <div className="text-4xl font-bold mt-2">{overallAverage}</div>
+                </div>
+                <Trophy className="w-12 h-12 opacity-80" />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-green-500 to-teal-500 text-white">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-sm opacity-90">Lëndë</div>
+                  <div className="text-4xl font-bold mt-2">{Object.keys(gradesBySubject).length}</div>
+                </div>
+                <BookOpen className="w-12 h-12 opacity-80" />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-orange-500 to-pink-500 text-white">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-sm opacity-90">Nota Totale</div>
+                  <div className="text-4xl font-bold mt-2">{gradesData.length}</div>
+                </div>
+                <Brain className="w-12 h-12 opacity-80" />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <Card 
+            className="cursor-pointer hover:shadow-lg transition-shadow"
+            onClick={() => navigate(`/subject-quizzes?userId=${studentId}`)}
+          >
+            <CardContent className="p-8">
+              <div className="text-center">
+                <div className="text-6xl mb-4">📝</div>
+                <h3 className="text-2xl font-bold mb-2">Kuizet</h3>
+                <p className="text-gray-600">Praktiko me kuize për të gjitha lëndët</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className="cursor-pointer hover:shadow-lg transition-shadow"
+            onClick={() => toast.info("Së shpejti!")}
+          >
+            <CardContent className="p-8">
+              <div className="text-center">
+                <div className="text-6xl mb-4">📚</div>
+                <h3 className="text-2xl font-bold mb-2">Mësimet</h3>
+                <p className="text-gray-600">Mëso me mësime interaktive</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Grades by Subject */}
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold">Notat e Mia</h2>
+          
+          {Object.keys(gradesBySubject).length === 0 ? (
+            <Card>
+              <CardContent className="p-8">
+                <p className="text-gray-500 text-center">Nuk ka nota akoma</p>
+              </CardContent>
+            </Card>
+          ) : (
+            Object.entries(gradesBySubject).map(([subjectId, grades]) => (
+              <Card key={subjectId}>
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-xl font-bold">
+                      {subjects[subjectId] || subjectId}
+                    </h3>
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Mesatarja</div>
+                      <div className="text-3xl font-bold text-blue-600">
+                        {getAverageGrade(grades)}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    {grades.map((grade, idx) => (
+                      <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div>
+                          <div className="font-semibold">{grade.description || grade.grade_type}</div>
+                          <div className="text-sm text-gray-600">{grade.date}</div>
+                        </div>
+                        <span className={`px-4 py-2 rounded-full text-lg font-bold ${getGradeColor(grade.grade_value)}`}>
+                          {grade.grade_value}/5
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
