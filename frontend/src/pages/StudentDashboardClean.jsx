@@ -16,6 +16,7 @@ export default function StudentDashboardClean() {
   const [student, setStudent] = useState(null);
   const [gradesData, setGradesData] = useState([]);
   const [attendanceData, setAttendanceData] = useState([]);
+  const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const subjects = {
