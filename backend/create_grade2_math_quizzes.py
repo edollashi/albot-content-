@@ -86,7 +86,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 3 + 8?",
                 "question_en": "What is 3 + 8?",
                 "options": ["11", "10", "12", "9"],
-                "correct_answer": "11",
+                "correct_answer": 0,
                 "explanation_sq": "3 + 8 = 11",
                 "explanation_en": "3 + 8 = 11"
             },
