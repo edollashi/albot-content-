@@ -239,6 +239,58 @@ export default function TeacherDashboard() {
           </CardContent>
         </Card>
 
+        {/* Visual Reports Section */}
+        <div className="mt-8">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+            <BarChart3 className="w-6 h-6" />
+            Raporte dhe Statistika
+          </h2>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            {/* Attendance Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-blue-500" />
+                  Prania e Nxënësve
+                </CardTitle>
+                <CardDescription>Trendet e pranisë 7 ditët e fundit</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <AttendanceLineChart data={attendanceData} title="" />
+              </CardContent>
+            </Card>
+
+            {/* Grade Distribution Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TrendingUp className="w-5 h-5 text-green-500" />
+                  Notat sipas Lëndës
+                </CardTitle>
+                <CardDescription>Nota mesatare për çdo lëndë</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <GradeBarChart data={gradeData} title="" />
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Class Performance Chart - Full Width */}
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <School className="w-5 h-5 text-purple-500" />
+                Performanca e Klasave
+              </CardTitle>
+              <CardDescription>Krahasimi i rezultateve mesatare të klasave</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ClassPerformanceChart data={classPerformanceData} title="" />
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
           <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => navigate("/teacher/curriculum")}>
