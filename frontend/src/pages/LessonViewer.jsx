@@ -341,7 +341,8 @@ const LessonViewer = () => {
               )}
 
               {/* Question Section */}
-              {(slide.slide_type === 'question' || slide.slide_type === 'practice') && (
+              {((slide.slide_type === 'question' || slide.type === 'question') || 
+                (slide.slide_type === 'practice' || slide.type === 'practice')) && (
                 <div className="mt-8 p-6 bg-blue-50 rounded-xl">
                   <h3 className="text-xl font-bold mb-4 text-blue-800">
                     {language === 'sq' ? slide.question_sq : slide.question_en}
