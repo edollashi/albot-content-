@@ -82,13 +82,19 @@ async def create_class(classroom: ClassRoomCreate):
     return class_obj
 
 @router.get("/classes", response_model=List[ClassRoom])
-async def get_classes(school_id: Optional[str] = None, grade: Optional[int] = None):
+async def get_classes(
+    school_id: Optional[str] = None, 
+    grade: Optional[int] = None,
+    teacher_id: Optional[str] = None
+):
     """Merr të gjitha klasat"""
     query = {}
     if school_id:
         query["school_id"] = school_id
     if grade:
         query["grade"] = grade
+    if teacher_id:
+        query["teacher_id"] = teacher_id
     classes = await db.classes.find(query, {"_id": 0}).to_list(1000)
     for cls in classes:
         if isinstance(cls.get('created_at'), str):
