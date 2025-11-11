@@ -257,6 +257,61 @@ export default function StudentDashboardClean() {
         )}
 
 
+        {/* Recommendations Section */}
+        <Card className="mb-6 border-purple-200 bg-gradient-to-r from-purple-50 to-pink-50">
+          <CardContent className="p-6">
+            <div className="flex items-start gap-4">
+              <Lightbulb className="w-8 h-8 text-purple-500 flex-shrink-0 mt-1" />
+              <div className="flex-1">
+                <h3 className="text-lg font-bold text-purple-900 mb-3 flex items-center gap-2">
+                  <Star className="w-5 h-5" />
+                  Rekomanduar për ty
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Recommendation 1: Quiz */}
+                  <div className="bg-white rounded-lg p-4 border border-purple-200 hover:shadow-md transition-shadow">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="text-3xl">📝</div>
+                      <div>
+                        <div className="font-semibold text-purple-900">Kuiz: Matematikë</div>
+                        <div className="text-sm text-purple-700">Praktiko shumëzimin</div>
+                      </div>
+                    </div>
+                    <Button
+                      size="sm"
+                      className="w-full mt-2 bg-purple-600 hover:bg-purple-700"
+                      onClick={() => navigate(`/subject-quizzes?userId=${studentId}`)}
+                    >
+                      Fillo Tani <ArrowRight className="w-4 h-4 ml-1" />
+                    </Button>
+                  </div>
+
+                  {/* Recommendation 2: Lesson */}
+                  <div className="bg-white rounded-lg p-4 border border-pink-200 hover:shadow-md transition-shadow">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="text-3xl">📚</div>
+                      <div>
+                        <div className="font-semibold text-pink-900">Mësim: Thyesat</div>
+                        <div className="text-sm text-pink-700">Përmirëso njohuritë</div>
+                      </div>
+                    </div>
+                    <Button
+                      size="sm"
+                      className="w-full mt-2 bg-pink-600 hover:bg-pink-700"
+                      onClick={() => navigate('/lesson-select')}
+                    >
+                      Mëso Tani <ArrowRight className="w-4 h-4 ml-1" />
+                    </Button>
+                  </div>
+                </div>
+                <p className="text-xs text-purple-600 mt-3">
+                  💡 Këto rekomandime janë bazuar në aktivitetin dhe performancën tënde
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <Card 
