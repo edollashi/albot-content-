@@ -75,6 +75,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/teacher/clean" element={<TeacherDashboardClean />} />
           <Route path="/parent/dashboard" element={<ParentDashboardClean />} />
+          <Route path="/student/dashboard" element={<StudentDashboardClean />} />
           <Route path="/parent/attendance-grades" element={<ParentAttendanceGrades />} />
           <Route path="/teacher/student-performance" element={<TeacherStudentPerformance />} />
           
