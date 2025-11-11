@@ -98,6 +98,28 @@ export default function StudentDashboardClean() {
     return 'bg-red-100 text-red-800';
   };
 
+  const getAbsenceCount = () => {
+    return attendanceData.filter(a => a.status === 'absent').length;
+  };
+
+  const getTotalDays = () => {
+    return attendanceData.length;
+  };
+
+  const getAttendancePercentage = () => {
+    const total = getTotalDays();
+    if (total === 0) return 100;
+    const absences = getAbsenceCount();
+    return Math.round(((total - absences) / total) * 100);
+  };
+
+  const getAbsenceDates = () => {
+    return attendanceData
+      .filter(a => a.status === 'absent')
+      .map(a => a.date)
+      .slice(0, 5); // Show max 5 dates
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 flex items-center justify-center">
