@@ -171,14 +171,18 @@ async def get_students(
     grade: Optional[int] = None
 ):
     """Merr të gjithë nxënësit"""
-    query = {}
+    query = {"role": "student"}  # Filter by role
     if school_id:
         query["school_id"] = school_id
     if class_id:
         query["class_id"] = class_id
     if grade:
-        query["grade"] = grade
-    students = await db.students.find(query, {"_id": 0}).to_list(10000)
+        query["grade"] = str(grade) if grade else None
+        if query["grade"]:
+            query["grade"] = str(grade)
+    
+    # Search in users collection
+    students = await db.users.find(query, {"_id": 0, "password_hash": 0}).to_list(10000)
     for student in students:
         if isinstance(student.get('created_at'), str):
             student['created_at'] = datetime.fromisoformat(student['created_at'])
