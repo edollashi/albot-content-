@@ -102,30 +102,23 @@ export default function StudentDashboardClean() {
   const overallAverage = getOverallAverage();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50">
-      {/* Header */}
-      <div className="bg-white shadow-md sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div></div>
-            
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 flex">
+      {/* Sidebar */}
+      <StudentSidebar user={student} onLogout={handleLogout} />
+      
+      {/* Main Content */}
+      <div className="flex-1 lg:ml-64 transition-all duration-300">
+        {/* Header */}
+        <div className="bg-white shadow-md sticky top-0 z-10">
+          <div className="max-w-7xl mx-auto px-4 py-4">
             <div className="text-center">
               <h1 className="text-2xl font-bold text-gray-900">
                 👨‍🎓 {student?.first_name} {student?.last_name}
               </h1>
               <p className="text-gray-600">Dashboard Nxënësi</p>
             </div>
-
-            <Button
-              onClick={handleLogout}
-              className="bg-red-500 hover:bg-red-600 flex items-center gap-2"
-            >
-              <LogOut className="w-4 h-4" />
-              Dil
-            </Button>
           </div>
         </div>
-      </div>
 
       <div className="max-w-7xl mx-auto px-4 py-6">
         {/* Stats Cards */}
