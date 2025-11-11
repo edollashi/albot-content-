@@ -10,6 +10,8 @@ import { toast } from "sonner";
 export default function SubjectQuizzes() {
   const { subjectId } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const userId = searchParams.get('userId');
   const [user, setUser] = useState(null);
   const [quizzes, setQuizzes] = useState([]);
   const [subject, setSubject] = useState(null);
