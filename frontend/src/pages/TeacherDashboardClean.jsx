@@ -12,6 +12,17 @@ export default function TeacherDashboardClean() {
   const navigate = useNavigate();
   const teacherId = searchParams.get('teacherId') || 'teacher-teuta-molla';
   
+  // Redirect to new main dashboard
+  useEffect(() => {
+    // Save teacherId to localStorage for new dashboard
+    if (teacherId) {
+      localStorage.setItem('userId', teacherId);
+      localStorage.setItem('teacherId', teacherId);
+    }
+    // Redirect to new dashboard
+    navigate('/teacher-dashboard', { replace: true });
+  }, []);
+  
   const [activeTab, setActiveTab] = useState('attendance');
   const [teacher, setTeacher] = useState(null);
   const [classroom, setClassroom] = useState(null);
