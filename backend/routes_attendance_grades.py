@@ -404,7 +404,8 @@ async def export_class_data_to_excel(class_id: str):
     ws_summary.cell(row=1, column=1).font = Font(bold=True, size=16)
     
     ws_summary.cell(row=2, column=1, value=f"Mësues: {classroom.get('teacher_name', 'N/A')}")
-    ws_summary.cell(row=3, column=1, value=f"Data: {datetime.now(timezone.utc).strftime('%Y-%m-%d')}")
+    from datetime import datetime as dt
+    ws_summary.cell(row=3, column=1, value=f"Data: {dt.now(timezone.utc).strftime('%Y-%m-%d')}")
     
     # Statistics
     ws_summary.cell(row=5, column=1, value="Statistika:").font = Font(bold=True, size=12)
