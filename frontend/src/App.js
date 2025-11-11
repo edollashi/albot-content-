@@ -31,6 +31,8 @@ import EnhancedLessonList from "./pages/EnhancedLessonList";
 import TeacherAttendanceGrades from "./pages/TeacherAttendanceGrades";
 import TeacherGradesAttendance from "./pages/TeacherGradesAttendance";
 import TeacherDashboardClean from "./pages/TeacherDashboardClean";
+import ParentDashboardClean from "./pages/ParentDashboardClean";
+import Login from "./pages/Login";
 import ParentAttendanceGrades from "./pages/ParentAttendanceGrades";
 import TeacherStudentPerformance from "./pages/TeacherStudentPerformance";
 import TestEnhancedAPI from "./pages/TestEnhancedAPI";
