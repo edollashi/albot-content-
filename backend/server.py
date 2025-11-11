@@ -1132,6 +1132,14 @@ try:
 except Exception as e:
     logging.error(f"Failed to load school routes: {e}")
 
+# Include NEW clean attendance & grades routes
+try:
+    from routes_attendance_grades import router as attendance_grades_router
+    app.include_router(attendance_grades_router)
+    logging.info("✅ Attendance & Grades routes loaded successfully")
+except Exception as e:
+    logging.error(f"Failed to load attendance & grades routes: {e}")
+
 # Include enhanced lessons routes (MyMaths + Atom fusion)
 try:
     from routes_enhanced_lessons import router as enhanced_lessons_router
