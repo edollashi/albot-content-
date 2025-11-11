@@ -164,7 +164,7 @@ const LessonList = () => {
 
                   {/* Start Button */}
                   <button
-                    onClick={() => navigate(`/lesson/${lesson.lesson_id}`)}
+                    onClick={() => navigate(`/lesson/${lesson.lesson_id || lesson.id}`)}
                     className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all font-bold flex items-center justify-center gap-2"
                   >
                     <PlayCircle className="w-5 h-5" />
