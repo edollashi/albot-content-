@@ -94,15 +94,11 @@ export default function SubjectQuizzes() {
       return;
     }
     
-    console.log("Starting quiz with ID:", quizId);
+    console.log("Starting quiz with ID:", quizId, "for user:", userId);
     
-    // Use Interactive Quiz for young children
+    // Always use Interactive Quiz (better for all ages)
     const userParam = userId ? `?userId=${userId}` : '';
-    if (user.age_group === "3-5" || user.age_group === "6-10") {
-      navigate(`/interactive-quiz/${quizId}${userParam}`);
-    } else {
-      navigate(`/quiz/${quizId}${userParam}`);
-    }
+    window.location.href = `/interactive-quiz/${quizId}${userParam}`;
   };
 
   const getDifficultyColor = (difficulty) => {
