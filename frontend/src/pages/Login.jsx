@@ -29,11 +29,13 @@ export default function Login() {
         // Save token and user to localStorage
         localStorage.setItem("token", data.access_token);
         localStorage.setItem("user", JSON.stringify(data.user));
+        localStorage.setItem("userId", data.user.id); // Save userId for easy access
         
         toast.success(`Mirë se vini, ${data.user.first_name}!`);
         
         // Redirect based on role
         if (data.user.role === "teacher") {
+          localStorage.setItem("teacherId", data.user.id); // Save teacherId specifically
           navigate(`/teacher/clean?teacherId=${data.user.id}`);
         } else if (data.user.role === "parent") {
           navigate(`/parent/dashboard?parentId=${data.user.id}`);
