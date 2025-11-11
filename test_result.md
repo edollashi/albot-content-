@@ -329,6 +329,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "✅ PHASE 2 IMPLEMENTED - Added comprehensive visual reports to Parent Dashboard using Recharts library. Features: (1) Performance Line Chart - Shows student's quiz results over time (85-95% range), (2) Attendance Line Chart - Displays child's school attendance with clear visualization of absences, (3) Grade Bar Chart - Shows student's average grades by subject with colorful bars. All charts integrated seamlessly into existing dashboard layout with proper titles, descriptions, and Albanian language. Charts update based on selected child."
+      - working: true
+        agent: "main"
+        comment: "✅ ABSENCES TRACKING ADDED - Enhanced parent dashboard with detailed absence information as requested by user. New features: (1) Absence Card in stats overview - Shows X/30 absences with color coding (red for absences, green for perfect attendance), displays attendance percentage, (2) Detailed Attendance Panel in right column - Shows total days, absences count, attendance percentage in large format, (3) Absence Dates List - When child has absences, displays specific dates in red-highlighted section, (4) Perfect Attendance Message - When no absences, shows green congratulatory message with emoji. System dynamically updates based on selected child. Verified working with screenshots showing both scenarios (Andi: 2 absences, Sara: 0 absences)."
 
   - task: "Times Table Rock Stars - Multiple Table Selection"
     implemented: true
