@@ -237,7 +237,7 @@ export default function ParentDashboard() {
         </div>
 
         {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Kuize të Plotësuara</CardTitle>
@@ -260,6 +260,25 @@ export default function ParentDashboard() {
               <div className="text-2xl font-bold">{selectedChild.averageScore}%</div>
               <p className="text-xs text-muted-foreground mt-1">
                 +5% nga muaji i kaluar
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className={selectedChild.absences > 0 ? "border-red-200 bg-red-50" : "border-green-200 bg-green-50"}>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Mungesa</CardTitle>
+              {selectedChild.absences > 0 ? (
+                <XCircle className="h-4 w-4 text-red-500" />
+              ) : (
+                <CheckCircle className="h-4 w-4 text-green-500" />
+              )}
+            </CardHeader>
+            <CardContent>
+              <div className={`text-2xl font-bold ${selectedChild.absences > 0 ? 'text-red-600' : 'text-green-600'}`}>
+                {selectedChild.absences}/{selectedChild.totalDays}
+              </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                {selectedChild.absences === 0 ? '100% prania!' : `${Math.round((1 - selectedChild.absences/selectedChild.totalDays) * 100)}% prania`}
               </p>
             </CardContent>
           </Card>
