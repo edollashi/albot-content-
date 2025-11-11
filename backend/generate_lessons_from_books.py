@@ -117,12 +117,25 @@ Përgjigju VETËM me JSON, pa shpjegime."""
         
         lesson_data = json.loads(response_text.strip())
         
-        # Add metadata
+        # Add metadata and missing fields for compatibility
+        lesson_data["lesson_id"] = lesson_data.get("id")  # Duplicate id as lesson_id for frontend
         lesson_data["created_at"] = datetime.now(timezone.utc).isoformat()
         lesson_data["updated_at"] = datetime.now(timezone.utc).isoformat()
         lesson_data["is_active"] = True
         
-        print(f"   ✅ Mësimi u gjenerua: {len(lesson_data.get('slides', []))} slides")
+        # Calculate fields for frontend display
+        slides = lesson_data.get('slides', [])
+        lesson_data["total_questions"] = len([s for s in slides if s.get('type') == 'question'])
+        lesson_data["estimated_time"] = len(slides) * 3  # 3 min per slide estimate
+        
+        # Generate objectives from first 2 teaching slides
+        objectives = []
+        for slide in slides[:3]:
+            if slide.get('type') == 'teaching' and slide.get('title_sq'):
+                objectives.append(f"• {slide['title_sq']}")
+        lesson_data["objectives"] = objectives[:3] if objectives else ["• Mëso konceptet bazë"]
+        
+        print(f"   ✅ Mësimi u gjenerua: {len(slides)} slides, {lesson_data['total_questions']} pyetje")
         return lesson_data
         
     except Exception as e:
