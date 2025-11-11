@@ -114,6 +114,48 @@ export default function ParentDashboardClean() {
     toast.success("U shkëputët me sukses");
   };
 
+  const handleSendMessage = async () => {
+    if (!messageSubject.trim() || !messageContent.trim()) {
+      toast.error("Ju lutem plotësoni të gjitha fushat!");
+      return;
+    }
+
+    if (!selectedChild) {
+      toast.error("Ju lutem zgjidhni një fëmijë!");
+      return;
+    }
+
+    setSendingMessage(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/school/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sender_id: parentId,
+          sender_type: "parent",
+          receiver_id: "teacher-demo-1",
+          receiver_type: "teacher",
+          student_id: selectedChild.id,
+          subject: messageSubject,
+          message: messageContent
+        })
+      });
+
+      if (response.ok) {
+        toast.success("Mesazhi u dërgua me sukses! 📨");
+        setShowMessageModal(false);
+        setMessageSubject("");
+        setMessageContent("");
+      } else {
+        toast.error("Gabim në dërgimin e mesazhit");
+      }
+    } catch (error) {
+      console.error("Error sending message:", error);
+      toast.error("Gabim në dërgimin e mesazhit");
+    }
+    setSendingMessage(false);
+  };
+
   const getAttendanceStats = () => {
     const total = attendanceData.length;
     const present = attendanceData.filter(a => a.status === 'present').length;
