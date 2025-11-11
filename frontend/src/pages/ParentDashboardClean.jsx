@@ -21,6 +21,12 @@ export default function ParentDashboardClean() {
   // Data
   const [attendanceData, setAttendanceData] = useState([]);
   const [gradesData, setGradesData] = useState([]);
+  
+  // Message modal state
+  const [showMessageModal, setShowMessageModal] = useState(false);
+  const [messageSubject, setMessageSubject] = useState("");
+  const [messageContent, setMessageContent] = useState("");
+  const [sendingMessage, setSendingMessage] = useState(false);
 
   const subjects = {
     math: "Matematikë",
