@@ -81,7 +81,7 @@ const TeacherAttendanceGrades = () => {
   const fetchAttendanceForDate = async () => {
     try {
       const response = await fetch(
-        `${BACKEND_URL}/api/school/attendance?class_id=${selectedClass.id}&date=${selectedDate}`
+        `${BACKEND_URL}/api/attendance-grades/attendance?class_id=${selectedClass.id}&date=${selectedDate}`
       );
       
       if (!response.ok) throw new Error('Failed to fetch attendance');
