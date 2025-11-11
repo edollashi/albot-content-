@@ -234,6 +234,7 @@ export default function StudentDashboardClean() {
           )}
         </div>
       </div>
+      </div>
     </div>
   );
 }
