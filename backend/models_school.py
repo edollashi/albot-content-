@@ -501,7 +501,7 @@ class GradeCreate(BaseModel):
     teacher_id: str
     subject_id: str
     quiz_id: Optional[str] = None
-    grade_value: int  # 1-10
+    grade_value: int = Field(ge=1, le=5)  # 1-5 (validation)
     grade_type: str
     description: Optional[str] = None
     date: str
