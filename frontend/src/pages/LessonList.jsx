@@ -139,7 +139,11 @@ const LessonList = () => {
                       📋 Objektivat:
                     </h4>
                     <ul className="text-sm text-gray-700 space-y-1">
-                      {(user?.language === 'en' ? lesson.objectives_en : lesson.objectives_sq)
+                      {(
+                        (user?.language === 'en' ? lesson.objectives_en : lesson.objectives_sq) ||
+                        lesson.objectives ||
+                        []
+                      )
                         .slice(0, 2)
                         .map((obj, idx) => (
                           <li key={idx} className="flex items-start gap-2">
