@@ -38,7 +38,7 @@ export default function Login() {
         } else if (data.user.role === "parent") {
           navigate(`/parent/dashboard?parentId=${data.user.id}`);
         } else if (data.user.role === "student") {
-          navigate(`/dashboard?userId=${data.user.id}`);
+          navigate(`/student/dashboard?studentId=${data.user.id}`);
         } else {
           navigate("/");
         }
