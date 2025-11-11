@@ -314,9 +314,9 @@ async def create_grade2_quizzes():
         # Insert new
         result = await db.quizzes.insert_many([quiz1, quiz2, quiz3])
         print(f"✅ Created {len(result.inserted_ids)} Grade 2 math quizzes!")
-        print(f"   - Mbledhja deri në 20")
-        print(f"   - Zbritja deri në 20")
-        print(f"   - Mbledhja deri në 100")
+        print("   - Mbledhja deri në 20")
+        print("   - Zbritja deri në 20")
+        print("   - Mbledhja deri në 100")
         
     except Exception as e:
         print(f"❌ Error: {e}")
