@@ -5,6 +5,7 @@ Simple, clear, and tested endpoints
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from typing import List, Optional
+from datetime import datetime, timezone, date, time
 from models_attendance_grades import (
     User, Class, 
     Attendance, AttendanceCreate,
