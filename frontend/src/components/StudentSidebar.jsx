@@ -7,11 +7,14 @@ const StudentSidebar = ({ user, onLogout }) => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(true);
 
+  // Get userId from localStorage if user prop is not available yet
+  const userId = user?.id || localStorage.getItem('userId');
+
   const menuItems = [
     {
       icon: Home,
       label: "Dashboard",
-      path: `/student/dashboard?studentId=${user?.id}`,
+      path: userId ? `/student/dashboard?studentId=${userId}` : "/",
       color: "bg-blue-500"
     },
     {
@@ -23,13 +26,13 @@ const StudentSidebar = ({ user, onLogout }) => {
     {
       icon: FileText,
       label: "Kuizet",
-      path: `/subject-quizzes?userId=${user?.id}`,
+      path: userId ? `/subject-quizzes?userId=${userId}` : "/subject-quizzes",
       color: "bg-green-500"
     },
     {
       icon: BarChart3,
       label: "Notat e Mia",
-      path: `/student/dashboard?studentId=${user?.id}`,
+      path: userId ? `/student/dashboard?studentId=${userId}` : "/",
       color: "bg-orange-500"
     }
   ];
