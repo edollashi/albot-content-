@@ -62,7 +62,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 8 + 7?",
                 "question_en": "What is 8 + 7?",
                 "options": ["15", "14", "16", "13"],
-                "correct_answer": "15",
+                "correct_answer": 0,
                 "explanation_sq": "8 + 7 = 15",
                 "explanation_en": "8 + 7 = 15"
             },
