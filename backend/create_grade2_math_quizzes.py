@@ -288,7 +288,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 25 + 35?",
                 "question_en": "What is 25 + 35?",
                 "options": ["60", "55", "65", "50"],
-                "correct_answer": "60",
+                "correct_answer": 0,
                 "explanation_sq": "25 + 35 = 60",
                 "explanation_en": "25 + 35 = 60"
             },
