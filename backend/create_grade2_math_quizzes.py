@@ -127,7 +127,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 10 - 3?",
                 "question_en": "What is 10 - 3?",
                 "options": ["7", "6", "8", "5"],
-                "correct_answer": "7",
+                "correct_answer": 0,
                 "explanation_sq": "10 - 3 = 7",
                 "explanation_en": "10 - 3 = 7"
             },
@@ -143,7 +143,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 12 - 5?",
                 "question_en": "What is 12 - 5?",
                 "options": ["7", "6", "8", "5"],
-                "correct_answer": "7",
+                "correct_answer": 0,
                 "explanation_sq": "12 - 5 = 7",
                 "explanation_en": "12 - 5 = 7"
             },
