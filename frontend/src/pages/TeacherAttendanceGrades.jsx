@@ -27,7 +27,7 @@ const TeacherAttendanceGrades = () => {
   const [gradeType, setGradeType] = useState('quiz'); // 'quiz', 'test', 'homework', 'participation'
   const [grades, setGrades] = useState({});
   
-  const teacherId = localStorage.getItem('userId') || 'teacher-demo-1';
+  const teacherId = localStorage.getItem('userId') || localStorage.getItem('teacherId') || 'teacher-demo-1';
 
   useEffect(() => {
     fetchClasses();
