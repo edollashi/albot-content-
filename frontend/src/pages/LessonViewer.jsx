@@ -214,6 +214,29 @@ const LessonViewer = () => {
     );
   }
 
+  // Safety check before rendering
+  if (!lesson || !lesson.slides || lesson.slides.length === 0) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-2xl font-bold text-gray-600 mb-4">Mësimi nuk u gjet</div>
+          <button
+            onClick={() => navigate(-1)}
+            className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+          >
+            Kthehu Mbrapa
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (currentSlide >= lesson.slides.length) {
+    // Reset to last slide if somehow we went over
+    setCurrentSlide(lesson.slides.length - 1);
+    return null;
+  }
+
   const slide = lesson.slides[currentSlide];
   const language = user?.language || 'sq';
 
