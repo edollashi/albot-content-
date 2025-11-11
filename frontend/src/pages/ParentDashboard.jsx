@@ -473,6 +473,72 @@ export default function ParentDashboard() {
               </CardContent>
             </Card>
 
+            {/* Attendance Details */}
+            <Card className={selectedChild.absences > 0 ? "border-red-200" : "border-green-200"}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  {selectedChild.absences > 0 ? (
+                    <AlertCircle className="w-5 h-5 text-red-500" />
+                  ) : (
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                  )}
+                  Detajet e Pranisë
+                </CardTitle>
+                <CardDescription>
+                  Prania e {selectedChild.name} në shkollë
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div>
+                      <div className="text-sm text-gray-600">Totali i Ditëve</div>
+                      <div className="text-2xl font-bold">{selectedChild.totalDays}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm text-gray-600">Mungesa</div>
+                      <div className={`text-2xl font-bold ${selectedChild.absences > 0 ? 'text-red-600' : 'text-green-600'}`}>
+                        {selectedChild.absences}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-sm text-gray-600">Prania</div>
+                      <div className="text-2xl font-bold text-blue-600">
+                        {Math.round((1 - selectedChild.absences/selectedChild.totalDays) * 100)}%
+                      </div>
+                    </div>
+                  </div>
+
+                  {selectedChild.absences > 0 ? (
+                    <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
+                      <div className="font-semibold text-red-900 mb-2 flex items-center gap-2">
+                        <XCircle className="w-4 h-4" />
+                        Ditët e Munguara:
+                      </div>
+                      <div className="space-y-1">
+                        {selectedChild.absenceDates.map((date, idx) => (
+                          <div key={idx} className="text-sm text-red-700 flex items-center gap-2">
+                            <div className="w-1.5 h-1.5 bg-red-500 rounded-full" />
+                            {date}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="font-semibold text-green-900 mb-1 flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4" />
+                        Prania e Përsosur!
+                      </div>
+                      <div className="text-sm text-green-700">
+                        {selectedChild.name} nuk ka asnjë mungesë këtë muaj. Vazhdo kështu! 🎉
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Communication */}
             <Card>
               <CardHeader>
