@@ -29,6 +29,7 @@ import LessonList from "./pages/LessonList";
 import EnhancedLessonViewer from "./pages/EnhancedLessonViewer";
 import EnhancedLessonList from "./pages/EnhancedLessonList";
 import TeacherAttendanceGrades from "./pages/TeacherAttendanceGrades";
+import TeacherGradesAttendance from "./pages/TeacherGradesAttendance";
 import ParentAttendanceGrades from "./pages/ParentAttendanceGrades";
 import TeacherStudentPerformance from "./pages/TeacherStudentPerformance";
 import TestEnhancedAPI from "./pages/TestEnhancedAPI";
