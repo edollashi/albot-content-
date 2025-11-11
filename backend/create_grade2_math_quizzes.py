@@ -264,7 +264,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 30 + 40?",
                 "question_en": "What is 30 + 40?",
                 "options": ["70", "60", "80", "65"],
-                "correct_answer": "70",
+                "correct_answer": 0,
                 "explanation_sq": "30 + 40 = 70",
                 "explanation_en": "30 + 40 = 70"
             },
