@@ -35,29 +35,10 @@ export default function SubjectQuizzes() {
         const ageGroup = userData.grade <= 5 ? "6-10" : userData.grade <= 10 ? "11-14" : "15-18";
         loadQuizzes(ageGroup);
       } else {
-        // Fallback to localStorage if no userId in URL
-        const userData = localStorage.getItem("albot_user");
-        if (userData) {
-          const parsedUser = JSON.parse(userData);
-          if (!parsedUser.age_group) {
-            parsedUser.age_group = "6-10";
-            parsedUser.grade = parsedUser.grade || 4;
-          }
-          setUser(parsedUser);
-          loadQuizzes(parsedUser.age_group);
-        } else {
-          // Create demo user
-          const demoUser = {
-            id: "demo-user-" + Date.now(),
-            name: "Demo User",
-            age_group: "6-10",
-            language: "sq",
-            role: "student",
-            grade: 4
-          };
-          setUser(demoUser);
-          loadQuizzes("6-10");
-        }
+        // No userId provided - redirect to login
+        toast.error("Ju lutem bëni login!");
+        navigate("/login");
+        return;
       }
     } catch (error) {
       console.error("Error loading user:", error);
