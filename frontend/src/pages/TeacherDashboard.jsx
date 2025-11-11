@@ -19,6 +19,32 @@ export default function TeacherDashboard() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   
+  // Demo data for charts
+  const [attendanceData] = useState([
+    { date: "1 Nën", attendance: 92 },
+    { date: "2 Nën", attendance: 88 },
+    { date: "3 Nën", attendance: 95 },
+    { date: "4 Nën", attendance: 90 },
+    { date: "5 Nën", attendance: 93 },
+    { date: "6 Nën", attendance: 89 },
+    { date: "7 Nën", attendance: 94 },
+  ]);
+
+  const [gradeData] = useState([
+    { subject: "Matematikë", grade: 4.2 },
+    { subject: "Shqip", grade: 4.5 },
+    { subject: "Shkencë", grade: 3.8 },
+    { subject: "Anglisht", grade: 4.0 },
+    { subject: "Histori", grade: 4.3 },
+  ]);
+
+  const [classPerformanceData] = useState([
+    { className: "2A", average: 87 },
+    { className: "2B", average: 82 },
+    { className: "3A", average: 90 },
+    { className: "3B", average: 85 },
+  ]);
+  
   // Modal state for creating class
   const [showCreateClassModal, setShowCreateClassModal] = useState(false);
   const [newClass, setNewClass] = useState({
