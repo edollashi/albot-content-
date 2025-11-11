@@ -9,7 +9,7 @@ import os
 from datetime import datetime
 
 # Load backend URL from environment
-BACKEND_URL = "https://albot-edu-2.preview.emergentagent.com/api"
+BACKEND_URL = "https://cleanedu.preview.emergentagent.com/api"
 
 # Test user
 TEST_USER_ID = "demo-student-1"
