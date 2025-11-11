@@ -281,7 +281,13 @@ export default function TeacherDashboardClean() {
               </p>
             </div>
 
-            <div className="w-24"></div>
+            <Button
+              onClick={handleExportToExcel}
+              className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
+            >
+              <Download className="w-4 h-4" />
+              Shkarko Excel
+            </Button>
           </div>
         </div>
       </div>
