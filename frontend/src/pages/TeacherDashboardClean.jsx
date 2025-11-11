@@ -214,6 +214,42 @@ export default function TeacherDashboardClean() {
     return 'bg-red-100 text-red-800';
   };
 
+  const handleExportToExcel = async () => {
+    try {
+      toast.info("Duke shkarkuar Excel...");
+      
+      const response = await fetch(
+        `${BACKEND_URL}/api/attendance-grades/export/excel/${classroom.id}`
+      );
+      
+      if (!response.ok) {
+        throw new Error('Failed to export');
+      }
+      
+      // Get the filename from headers
+      const contentDisposition = response.headers.get('Content-Disposition');
+      const filename = contentDisposition 
+        ? contentDisposition.split('filename=')[1].replace(/"/g, '')
+        : `Klasa_${classroom.name}_${new Date().toISOString().split('T')[0]}.xlsx`;
+      
+      // Download the file
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      
+      toast.success("✓ Excel u shkarkua!");
+    } catch (error) {
+      console.error("Error exporting to Excel:", error);
+      toast.error("Gabim në shkarkimin e Excel");
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 flex items-center justify-center">
