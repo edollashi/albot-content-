@@ -24,6 +24,7 @@ import TeacherAssignments from "./pages/TeacherAssignments";
 import AvatarShop from "./pages/AvatarShop";
 import MyRobot from "./pages/MyRobot";
 import SubjectQuizzes from "./pages/SubjectQuizzes";
+import QuizSubjectSelect from "./pages/QuizSubjectSelect";
 import LessonViewer from "./pages/LessonViewer";
 import InteractiveLessonViewer from "./pages/InteractiveLessonViewer";
 import LessonList from "./pages/LessonList";
