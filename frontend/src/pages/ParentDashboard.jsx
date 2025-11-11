@@ -30,7 +30,10 @@ export default function ParentDashboard() {
       completedQuizzes: 38,
       averageScore: 87,
       badges: 12,
-      streak: 15
+      streak: 15,
+      absences: 2,
+      totalDays: 30,
+      absenceDates: ["4 Nëntor", "15 Tetor"]
     },
     {
       id: "student-2", 
@@ -42,7 +45,10 @@ export default function ParentDashboard() {
       completedQuizzes: 48,
       averageScore: 92,
       badges: 18,
-      streak: 23
+      streak: 23,
+      absences: 0,
+      totalDays: 30,
+      absenceDates: []
     }
   ]);
 
