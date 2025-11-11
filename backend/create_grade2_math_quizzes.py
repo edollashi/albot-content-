@@ -38,7 +38,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 7 + 6?",
                 "question_en": "What is 7 + 6?",
                 "options": ["13", "12", "14", "11"],
-                "correct_answer": "13",
+                "correct_answer": 0,
                 "explanation_sq": "7 + 6 = 13",
                 "explanation_en": "7 + 6 = 13"
             },
