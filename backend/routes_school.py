@@ -1323,3 +1323,166 @@ async def get_albanian_books():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+
+# ============ RECOMMENDATIONS ENDPOINT ============
+
+@router.get("/recommendations/student/{student_id}")
+async def get_student_recommendations(student_id: str):
+    """
+    Krijoj rekomandime inteligjente për studentin bazuar në:
+    - Historinë e mësimeve
+    - Rezultatet e kuizeve
+    - Lëndët më të dobëta
+    - Aktivitetin e fundit
+    """
+    try:
+        recommendations = []
+        
+        # 1. Merr të gjitha kuizet e studentit
+        quiz_results = await db.quiz_results.find(
+            {"user_id": student_id}
+        ).sort("created_at", -1).to_list(100)
+        
+        # 2. Merr progresin e mësimeve
+        lesson_progress = await db.lesson_progress.find(
+            {"student_id": student_id}
+        ).sort("last_accessed", -1).to_list(100)
+        
+        # 3. Analizo rezultatet e kuizeve për të gjetur lëndët e dobëta
+        subject_scores = {}
+        for result in quiz_results[:10]:  # 10 kuizet e fundit
+            subject = result.get('subject', 'general')
+            score = result.get('score', 0)
+            
+            if subject not in subject_scores:
+                subject_scores[subject] = []
+            subject_scores[subject].append(score)
+        
+        # Llogarit mesataret për çdo lëndë
+        subject_averages = {}
+        for subject, scores in subject_scores.items():
+            subject_averages[subject] = sum(scores) / len(scores) if scores else 0
+        
+        # 4. REKOMANDIM 1: Bazuar në rezultatin e fundit
+        if quiz_results:
+            last_quiz = quiz_results[0]
+            last_score = last_quiz.get('score', 0)
+            last_subject = last_quiz.get('subject', 'math')
+            
+            if last_score < 70:
+                # Rezultat i ulët → sugjero mësim
+                recommendations.append({
+                    "type": "lesson",
+                    "reason": "low_score",
+                    "title": f"Përmirëso njohuritë në {last_subject.title()}",
+                    "description": f"Mori {last_score}% në kuizin e fundit. Praktiko më shumë!",
+                    "subject": last_subject,
+                    "priority": "high",
+                    "link": "/lesson-select",
+                    "icon": "📚"
+                })
+            elif last_score >= 90:
+                # Rezultat i lartë → sugjero nivel më të lartë
+                recommendations.append({
+                    "type": "quiz",
+                    "reason": "high_score",
+                    "title": f"Sfidë: Kuiz i Avancuar në {last_subject.title()}",
+                    "description": f"Shkëlqyer! Mori {last_score}%. Provo një sfidë më të vështirë!",
+                    "subject": last_subject,
+                    "priority": "medium",
+                    "link": f"/subject-quizzes?userId={student_id}",
+                    "icon": "🏆"
+                })
+        
+        # 5. REKOMANDIM 2: Bazuar në lëndën më të dobët
+        if subject_averages:
+            weakest_subject = min(subject_averages, key=subject_averages.get)
+            weakest_score = subject_averages[weakest_subject]
+            
+            if weakest_score < 75:
+                recommendations.append({
+                    "type": "lesson",
+                    "reason": "weak_subject",
+                    "title": f"Forco njohuritë në {weakest_subject.title()}",
+                    "description": f"Mesatarja: {int(weakest_score)}%. Le të përmirësohemi!",
+                    "subject": weakest_subject,
+                    "priority": "high",
+                    "link": "/lesson-select",
+                    "icon": "💪"
+                })
+        
+        # 6. REKOMANDIM 3: Bazuar në mësimin e fundit
+        if lesson_progress:
+            last_lesson = lesson_progress[0]
+            lesson_subject = last_lesson.get('lesson_id', '').split('-')[0] if last_lesson.get('lesson_id') else 'math'
+            
+            recommendations.append({
+                "type": "quiz",
+                "reason": "after_lesson",
+                "title": f"Testo njohuritë e reja!",
+                "description": f"Sapo mbarove një mësim. Bëj një kuiz për të praktikuar!",
+                "subject": lesson_subject,
+                "priority": "medium",
+                "link": f"/subject-quizzes?userId={student_id}",
+                "icon": "📝"
+            })
+        
+        # 7. REKOMANDIM 4: Nëse nuk ka aktivitet të fundit
+        if not quiz_results and not lesson_progress:
+            recommendations.append({
+                "type": "quiz",
+                "reason": "no_activity",
+                "title": "Fillo të mësosh sot! 🌟",
+                "description": "Zgjidhni një kuiz të lehtë për të filluar!",
+                "subject": "math",
+                "priority": "medium",
+                "link": f"/subject-quizzes?userId={student_id}",
+                "icon": "🎯"
+            })
+        
+        # 8. REKOMANDIM 5: Times Table Rock Stars (nëse është matematikë e dobët)
+        if 'math' in subject_averages and subject_averages['math'] < 80:
+            recommendations.append({
+                "type": "game",
+                "reason": "practice_math",
+                "title": "Times Table Rock Stars 🎸",
+                "description": "Praktiko shumëzimin me lojë argëtuese!",
+                "subject": "math",
+                "priority": "medium",
+                "link": "/times-table-rock-stars",
+                "icon": "🎸"
+            })
+        
+        # Rendit sipas prioritetit
+        priority_order = {"high": 0, "medium": 1, "low": 2}
+        recommendations.sort(key=lambda x: priority_order.get(x['priority'], 3))
+        
+        # Kthe vetëm 3 rekomandimet më të rëndësishme
+        return recommendations[:3]
+        
+    except Exception as e:
+        print(f"Error getting recommendations: {e}")
+        # Nëse ka error, kthen rekomandime bazike
+        return [
+            {
+                "type": "quiz",
+                "reason": "default",
+                "title": "Fillo me një kuiz! 📝",
+                "description": "Zgjidhni një kuiz për të praktikuar!",
+                "subject": "math",
+                "priority": "medium",
+                "link": f"/subject-quizzes?userId={student_id}",
+                "icon": "📝"
+            },
+            {
+                "type": "lesson",
+                "reason": "default",
+                "title": "Mëso diçka të re! 📚",
+                "description": "Eksploro mësimet interaktive!",
+                "subject": "math",
+                "priority": "medium",
+                "link": "/lesson-select",
+                "icon": "📚"
+            }
+        ]
+
