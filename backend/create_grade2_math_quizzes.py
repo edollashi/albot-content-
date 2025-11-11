@@ -116,6 +116,8 @@ async def create_grade2_quizzes():
         "title_en": "Subtraction up to 20",
         "title_sq": "Zbritja deri në 20",
         "subject_id": "math",
+        "module_id": "grade2_basics",
+        "theme_id": "subtraction",
         "age_group": "6-10",
         "difficulty": "easy",
         "grade_level": 2,
