@@ -70,7 +70,9 @@ function App() {
           {/* Attendance & Grades */}
           <Route path="/teacher/attendance-grades" element={<TeacherAttendanceGrades />} />
           <Route path="/teacher/grades-attendance" element={<TeacherGradesAttendance />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/teacher/clean" element={<TeacherDashboardClean />} />
+          <Route path="/parent/dashboard" element={<ParentDashboardClean />} />
           <Route path="/parent/attendance-grades" element={<ParentAttendanceGrades />} />
           <Route path="/teacher/student-performance" element={<TeacherStudentPerformance />} />
           
