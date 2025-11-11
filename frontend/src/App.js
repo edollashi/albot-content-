@@ -39,6 +39,7 @@ import Login from "./pages/Login";
 import ParentAttendanceGrades from "./pages/ParentAttendanceGrades";
 import TeacherStudentPerformance from "./pages/TeacherStudentPerformance";
 import TestEnhancedAPI from "./pages/TestEnhancedAPI";
+import TeacherMessages from "./pages/TeacherMessages";
 import { Toaster } from "./components/ui/sonner";
 
 const BACKEND_URL = "https://albot-engage.preview.emergentagent.com";
