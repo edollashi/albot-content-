@@ -132,7 +132,7 @@ const TeacherAttendanceGrades = () => {
         [studentId]: status
       });
       
-      const response = await fetch(`${BACKEND_URL}/api/school/attendance`, {
+      const response = await fetch(`${BACKEND_URL}/api/attendance-grades/attendance`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
