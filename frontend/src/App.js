@@ -26,6 +26,7 @@ import MyRobot from "./pages/MyRobot";
 import SubjectQuizzes from "./pages/SubjectQuizzes";
 import LessonViewer from "./pages/LessonViewer";
 import LessonList from "./pages/LessonList";
+import LessonSubjectSelect from "./pages/LessonSubjectSelect";
 import EnhancedLessonViewer from "./pages/EnhancedLessonViewer";
 import EnhancedLessonList from "./pages/EnhancedLessonList";
 import TeacherAttendanceGrades from "./pages/TeacherAttendanceGrades";
