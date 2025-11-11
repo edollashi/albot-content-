@@ -206,6 +206,29 @@ async def create_grade(grade_data: GradeCreate, teacher_id: str):
     grade_dict = grade.model_dump()
     await db.grades_clean.insert_one(grade_dict)
     
+    # 📧 Send email notification if grade is low (1 or 2)
+    if grade_data.grade_value in [1, 2]:
+        # Get parent info
+        parent = await db.users_clean.find_one({
+            "role": "parent",
+            "children_ids": {"$in": [grade_data.student_id]}
+        }, {"_id": 0})
+        
+        if parent:
+            parent_name = f"{parent.get('first_name', '')} {parent.get('last_name', '')}".strip()
+            parent_email = parent.get('email', '')
+            
+            # Send email
+            email_service.send_low_grade_notification(
+                parent_email=parent_email,
+                parent_name=parent_name,
+                student_name=student_name,
+                subject_name=subject_name,
+                grade_value=grade_data.grade_value,
+                date=grade_data.date,
+                description=grade_data.description
+            )
+    
     return grade
 
 
