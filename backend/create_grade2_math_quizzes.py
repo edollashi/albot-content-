@@ -94,7 +94,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 12 + 4?",
                 "question_en": "What is 12 + 4?",
                 "options": ["16", "15", "17", "14"],
-                "correct_answer": "16",
+                "correct_answer": 0,
                 "explanation_sq": "12 + 4 = 16",
                 "explanation_en": "12 + 4 = 16"
             },
