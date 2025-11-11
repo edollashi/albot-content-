@@ -156,7 +156,7 @@ const TeacherAttendanceGrades = () => {
 
   const addGrade = async (studentId, score, notes = '') => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/school/grades`, {
+      const response = await fetch(`${BACKEND_URL}/api/attendance-grades/grades`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
