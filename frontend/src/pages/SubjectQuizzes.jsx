@@ -18,32 +18,50 @@ export default function SubjectQuizzes() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const userData = localStorage.getItem("albot_user");
-    if (userData) {
-      const parsedUser = JSON.parse(userData);
-      // Ensure age_group is set
-      if (!parsedUser.age_group) {
-        parsedUser.age_group = "6-10";
-        parsedUser.grade = parsedUser.grade || 4;
-        localStorage.setItem("albot_user", JSON.stringify(parsedUser));
+    loadUserAndQuizzes();
+  }, [subjectId, userId]);
+
+  const loadUserAndQuizzes = async () => {
+    try {
+      if (userId) {
+        // Load real user from backend
+        const res = await axios.get(`${API}/attendance-grades/users/${userId}`);
+        const userData = res.data;
+        setUser(userData);
+        
+        // Determine age group based on grade or use default
+        const ageGroup = userData.grade <= 5 ? "6-10" : userData.grade <= 10 ? "11-14" : "15-18";
+        loadQuizzes(ageGroup);
+      } else {
+        // Fallback to localStorage if no userId in URL
+        const userData = localStorage.getItem("albot_user");
+        if (userData) {
+          const parsedUser = JSON.parse(userData);
+          if (!parsedUser.age_group) {
+            parsedUser.age_group = "6-10";
+            parsedUser.grade = parsedUser.grade || 4;
+          }
+          setUser(parsedUser);
+          loadQuizzes(parsedUser.age_group);
+        } else {
+          // Create demo user
+          const demoUser = {
+            id: "demo-user-" + Date.now(),
+            name: "Demo User",
+            age_group: "6-10",
+            language: "sq",
+            role: "student",
+            grade: 4
+          };
+          setUser(demoUser);
+          loadQuizzes("6-10");
+        }
       }
-      setUser(parsedUser);
-      loadQuizzes(parsedUser.age_group);
-    } else {
-      // Create demo user if none exists
-      const demoUser = {
-        id: "demo-user-" + Date.now(),
-        name: "Demo User",
-        age_group: "6-10",
-        language: "sq",
-        role: "student",
-        grade: 4
-      };
-      localStorage.setItem("albot_user", JSON.stringify(demoUser));
-      setUser(demoUser);
-      loadQuizzes(demoUser.age_group);
+    } catch (error) {
+      console.error("Error loading user:", error);
+      toast.error("Gabim në ngarkimin e të dhënave");
     }
-  }, [subjectId]);
+  };
 
   const loadQuizzes = async (ageGroup) => {
     try {
