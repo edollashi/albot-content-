@@ -401,7 +401,8 @@ async def export_class_data_to_excel(class_id: str):
     ws_summary = wb.create_sheet("Përmbledhje")
     
     # Title
-    ws_summary.cell(row=1, column=1, value=f"Raporti i Klasës: {classroom.get('name', 'N/A')}")
+    class_name = f"{classroom.get('grade', '')}{classroom.get('section', '')}"
+    ws_summary.cell(row=1, column=1, value=f"Raporti i Klasës: {class_name}")
     ws_summary.cell(row=1, column=1).font = Font(bold=True, size=16)
     
     ws_summary.cell(row=2, column=1, value=f"Mësues: {classroom.get('teacher_name', 'N/A')}")
