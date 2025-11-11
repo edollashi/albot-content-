@@ -248,7 +248,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 50 + 30?",
                 "question_en": "What is 50 + 30?",
                 "options": ["80", "70", "90", "75"],
-                "correct_answer": "80",
+                "correct_answer": 0,
                 "explanation_sq": "50 + 30 = 80",
                 "explanation_en": "50 + 30 = 80"
             },
@@ -272,7 +272,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 55 + 25?",
                 "question_en": "What is 55 + 25?",
                 "options": ["80", "75", "85", "70"],
-                "correct_answer": "80",
+                "correct_answer": 0,
                 "explanation_sq": "55 + 25 = 80",
                 "explanation_en": "55 + 25 = 80"
             },
