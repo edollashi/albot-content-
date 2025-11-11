@@ -46,10 +46,12 @@ const TeacherAttendanceGrades = () => {
 
   const fetchClasses = async () => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/school/classes?teacher_id=${teacherId}`);
+      console.log('Fetching classes for teacher:', teacherId);
+      const response = await fetch(`${BACKEND_URL}/api/attendance-grades/classes?teacher_id=${teacherId}`);
       if (!response.ok) throw new Error('Failed to fetch classes');
       
       const data = await response.json();
+      console.log('Classes loaded:', data);
       setClasses(data);
       
       if (data.length > 0) {
