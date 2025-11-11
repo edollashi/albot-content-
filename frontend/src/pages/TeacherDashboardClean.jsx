@@ -215,28 +215,13 @@ export default function TeacherDashboardClean() {
   };
 
   const handleExportToExcel = () => {
-    try {
-      toast.info("Duke shkarkuar Excel...");
-      
-      // Simple direct download using window.open
-      const downloadUrl = `${BACKEND_URL}/api/attendance-grades/export/excel/${classroom.id}`;
-      
-      // Create invisible iframe for download
-      const iframe = document.createElement('iframe');
-      iframe.style.display = 'none';
-      iframe.src = downloadUrl;
-      document.body.appendChild(iframe);
-      
-      // Remove iframe after download starts
-      setTimeout(() => {
-        document.body.removeChild(iframe);
-        toast.success("✓ Excel po shkarkohet! Shiko folder Downloads.");
-      }, 2000);
-      
-    } catch (error) {
-      console.error("Error exporting to Excel:", error);
-      toast.error("Gabim në shkarkimin e Excel");
-    }
+    // Simplest method - direct link
+    const downloadUrl = `${BACKEND_URL}/api/attendance-grades/export/excel/${classroom.id}`;
+    window.location.href = downloadUrl;
+    
+    setTimeout(() => {
+      toast.success("✓ Shkarkimi filloi!");
+    }, 500);
   };
 
   if (loading) {
