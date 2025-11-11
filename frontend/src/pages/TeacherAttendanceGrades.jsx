@@ -362,12 +362,12 @@ const TeacherAttendanceGrades = () => {
                       <div className="flex items-center">
                         <div className="flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center">
                           <span className="text-blue-600 font-semibold">
-                            {student.name.charAt(0)}
+                            {student.first_name?.charAt(0) || student.email?.charAt(0) || '?'}
                           </span>
                         </div>
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">
-                            {student.name}
+                            {student.first_name} {student.last_name}
                           </div>
                         </div>
                       </div>
