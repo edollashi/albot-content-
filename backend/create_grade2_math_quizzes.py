@@ -240,7 +240,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 40 + 25?",
                 "question_en": "What is 40 + 25?",
                 "options": ["65", "60", "70", "55"],
-                "correct_answer": "65",
+                "correct_answer": 0,
                 "explanation_sq": "40 + 25 = 65",
                 "explanation_en": "40 + 25 = 65"
             },
@@ -256,7 +256,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 45 + 20?",
                 "question_en": "What is 45 + 20?",
                 "options": ["65", "60", "70", "55"],
-                "correct_answer": "65",
+                "correct_answer": 0,
                 "explanation_sq": "45 + 20 = 65",
                 "explanation_en": "45 + 20 = 65"
             },
