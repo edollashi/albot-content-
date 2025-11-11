@@ -27,6 +27,8 @@ export default function SubjectQuizzes() {
         // Load real user from backend
         const res = await axios.get(`${API}/attendance-grades/users/${userId}`);
         const userData = res.data;
+        // Force Albanian language for real users
+        userData.language = "sq";
         setUser(userData);
         
         // Determine age group based on grade or use default
