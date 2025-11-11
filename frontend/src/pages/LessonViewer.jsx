@@ -115,6 +115,12 @@ const LessonViewer = () => {
   };
 
   const handleNext = () => {
+    // Safety check
+    if (!lesson || !lesson.slides) {
+      console.error('Lesson not loaded');
+      return;
+    }
+    
     if (currentSlide < lesson.slides.length - 1) {
       setCurrentSlide(currentSlide + 1);
       setShowFeedback(false);
