@@ -131,7 +131,7 @@ export default function ParentDashboard() {
         body: JSON.stringify({
           sender_id: "parent-demo-1",
           sender_type: "parent",
-          receiver_id: "teacher-demo-1",
+          receiver_id: "demo-teacher-1",
           receiver_type: "teacher",
           student_id: selectedChild.id,
           subject: messageSubject,
