@@ -70,7 +70,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 6 + 9?",
                 "question_en": "What is 6 + 9?",
                 "options": ["15", "14", "16", "13"],
-                "correct_answer": "15",
+                "correct_answer": 0,
                 "explanation_sq": "6 + 9 = 15",
                 "explanation_en": "6 + 9 = 15"
             },
@@ -78,7 +78,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 10 + 5?",
                 "question_en": "What is 10 + 5?",
                 "options": ["15", "14", "16", "20"],
-                "correct_answer": "15",
+                "correct_answer": 0,
                 "explanation_sq": "10 + 5 = 15",
                 "explanation_en": "10 + 5 = 15"
             },
@@ -199,7 +199,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 20 - 5?",
                 "question_en": "What is 20 - 5?",
                 "options": ["15", "14", "16", "13"],
-                "correct_answer": "15",
+                "correct_answer": 0,
                 "explanation_sq": "20 - 5 = 15",
                 "explanation_en": "20 - 5 = 15"
             }
