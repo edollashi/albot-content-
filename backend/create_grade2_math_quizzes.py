@@ -46,7 +46,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 9 + 8?",
                 "question_en": "What is 9 + 8?",
                 "options": ["17", "16", "18", "15"],
-                "correct_answer": "17",
+                "correct_answer": 0,
                 "explanation_sq": "9 + 8 = 17",
                 "explanation_en": "9 + 8 = 17"
             },
