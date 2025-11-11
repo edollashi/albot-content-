@@ -83,7 +83,10 @@ const StudentSidebar = ({ user, onLogout }) => {
               return (
                 <button
                   key={index}
-                  onClick={() => navigate(item.path)}
+                  onClick={() => {
+                    console.log('Navigating to:', item.path);
+                    navigate(item.path);
+                  }}
                   className={`w-full flex items-center gap-4 p-4 rounded-xl transition-all ${
                     isActive
                       ? "bg-white text-indigo-600 shadow-lg scale-105"
