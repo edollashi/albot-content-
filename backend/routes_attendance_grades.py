@@ -128,6 +128,31 @@ async def create_attendance(attendance_data: AttendanceCreate, teacher_id: str):
         # Create new
         await db.attendance_clean.insert_one(attendance_dict)
     
+    # 📧 Send email notification if student is absent
+    if attendance_data.status == "Absent":
+        # Get parent info
+        parent = await db.users_clean.find_one({
+            "role": "parent",
+            "children_ids": {"$in": [attendance_data.student_id]}
+        }, {"_id": 0})
+        
+        if parent:
+            parent_name = f"{parent.get('first_name', '')} {parent.get('last_name', '')}".strip()
+            parent_email = parent.get('email', '')
+            
+            # Get teacher name
+            teacher = await db.users_clean.find_one({"id": teacher_id}, {"_id": 0})
+            teacher_name = f"{teacher.get('first_name', '')} {teacher.get('last_name', '')}".strip() if teacher else "Mësuesi/ja"
+            
+            # Send email
+            email_service.send_absence_notification(
+                parent_email=parent_email,
+                parent_name=parent_name,
+                student_name=student_name,
+                date=attendance_data.date,
+                marked_by=teacher_name
+            )
+    
     return attendance
 
 
