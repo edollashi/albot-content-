@@ -54,7 +54,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 4 + 5?",
                 "question_en": "What is 4 + 5?",
                 "options": ["9", "8", "10", "7"],
-                "correct_answer": "9",
+                "correct_answer": 0,
                 "explanation_sq": "4 + 5 = 9",
                 "explanation_en": "4 + 5 = 9"
             },
