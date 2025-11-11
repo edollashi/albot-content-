@@ -136,7 +136,7 @@ export default function SubjectQuizzes() {
         <div className="container mx-auto px-4 py-4">
           <Button
             variant="ghost"
-            onClick={() => userId ? navigate(`/dashboard?userId=${userId}`) : navigate("/subjects")}
+            onClick={() => userId ? navigate(`/subject-quizzes?userId=${userId}`) : navigate("/subjects")}
           >
             <ArrowLeft className="w-5 h-5 mr-2" />
             {user?.language === "sq" ? "Prapa" : "Back"}
