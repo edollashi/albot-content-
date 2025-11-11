@@ -30,7 +30,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 5 + 3?",
                 "question_en": "What is 5 + 3?",
                 "options": ["8", "7", "9", "6"],
-                "correct_answer": "8",
+                "correct_answer": 0,
                 "explanation_sq": "5 + 3 = 8",
                 "explanation_en": "5 + 3 = 8"
             },
