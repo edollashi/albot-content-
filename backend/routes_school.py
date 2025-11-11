@@ -955,9 +955,13 @@ async def get_lessons(
     if chapter_number:
         query["chapter_number"] = chapter_number
     
-    lessons = await db.lessons.find(query, {"_id": 0}).sort("order", 1).to_list(100)
+    # Get from both collections for compatibility
+    old_lessons = await db.lessons.find(query, {"_id": 0}).sort("order", 1).to_list(100)
+    enhanced_lessons = await db.enhanced_lessons.find(query, {"_id": 0}).sort("chapter", 1).to_list(100)
     
-    return lessons
+    # Combine and return
+    all_lessons = old_lessons + enhanced_lessons
+    return all_lessons
 
 @router.get("/lessons/{lesson_id}")
 async def get_lesson(lesson_id: str):
