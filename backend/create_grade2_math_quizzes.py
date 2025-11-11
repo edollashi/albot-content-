@@ -19,6 +19,8 @@ async def create_grade2_quizzes():
         "title_en": "Addition up to 20",
         "title_sq": "Mbledhja deri në 20",
         "subject_id": "math",
+        "module_id": "grade2_basics",
+        "theme_id": "addition",
         "age_group": "6-10",
         "difficulty": "easy",
         "grade_level": 2,
