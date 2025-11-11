@@ -17,6 +17,7 @@ import os
 import io
 from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment, PatternFill
+from email_service import email_service
 
 # Router
 router = APIRouter(prefix="/api/attendance-grades", tags=["Attendance & Grades"])
