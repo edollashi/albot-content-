@@ -436,7 +436,8 @@ async def export_class_data_to_excel(class_id: str):
     excel_file.seek(0)
     
     # Generate filename
-    filename = f"Klasa_{classroom.get('name', 'Data')}_{datetime.now(timezone.utc).strftime('%Y%m%d')}.xlsx"
+    class_name = f"{classroom.get('grade', '')}{classroom.get('section', '')}"
+    filename = f"Klasa_{class_name}_{datetime.now(timezone.utc).strftime('%Y%m%d')}.xlsx"
     
     return StreamingResponse(
         excel_file,
