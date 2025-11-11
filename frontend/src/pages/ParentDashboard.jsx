@@ -81,6 +81,35 @@ export default function ParentDashboard() {
     { subject: "Kulturë", progress: 95, icon: "🎭", color: "bg-orange-500" },
   ];
 
+  // Chart data for visual reports
+  const [studentAttendanceData] = useState([
+    { date: "1 Nën", attendance: 100 },
+    { date: "2 Nën", attendance: 100 },
+    { date: "3 Nën", attendance: 100 },
+    { date: "4 Nën", attendance: 0 },
+    { date: "5 Nën", attendance: 100 },
+    { date: "6 Nën", attendance: 100 },
+    { date: "7 Nën", attendance: 100 },
+  ]);
+
+  const [studentPerformanceData] = useState([
+    { date: "1 Nën", score: 85 },
+    { date: "2 Nën", score: 88 },
+    { date: "3 Nën", score: 92 },
+    { date: "4 Nën", score: 87 },
+    { date: "5 Nën", score: 95 },
+    { date: "6 Nën", score: 90 },
+    { date: "7 Nën", score: 93 },
+  ]);
+
+  const [studentGradesData] = useState([
+    { subject: "Matematikë", grade: 4.5 },
+    { subject: "Shqip", grade: 4.8 },
+    { subject: "Shkencë", grade: 4.2 },
+    { subject: "Anglisht", grade: 4.3 },
+    { subject: "Histori", grade: 4.6 },
+  ]);
+
   // Handle sending message to teacher
   const handleSendMessage = async () => {
     if (!messageSubject.trim() || !messageContent.trim()) {
