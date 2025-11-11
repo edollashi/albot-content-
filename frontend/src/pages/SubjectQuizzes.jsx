@@ -63,7 +63,17 @@ export default function SubjectQuizzes() {
         }
       });
       
-      setQuizzes(quizzesRes.data);
+      // Filter quizzes based on user's grade
+      let filteredQuizzes = quizzesRes.data;
+      if (user && user.grade && user.grade <= 3) {
+        // For young students (Grade 1-3), only show EASY quizzes
+        filteredQuizzes = quizzesRes.data.filter(quiz => 
+          quiz.difficulty === 'easy' || quiz.difficulty === 'beginner'
+        );
+        console.log(`Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} easy quizzes for Grade ${user.grade}`);
+      }
+      
+      setQuizzes(filteredQuizzes);
       
       if (quizzesRes.data.length === 0) {
         toast.info("Nuk ka kuize të disponueshme për këtë lëndë akoma!");
