@@ -104,10 +104,11 @@ export default function SubjectQuizzes() {
     console.log("Starting quiz with ID:", quizId);
     
     // Use Interactive Quiz for young children
+    const userParam = userId ? `?userId=${userId}` : '';
     if (user.age_group === "3-5" || user.age_group === "6-10") {
-      navigate(`/interactive-quiz/${quizId}`);
+      navigate(`/interactive-quiz/${quizId}${userParam}`);
     } else {
-      navigate(`/quiz/${quizId}`);
+      navigate(`/quiz/${quizId}${userParam}`);
     }
   };
 
