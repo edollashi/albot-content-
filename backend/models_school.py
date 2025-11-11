@@ -478,7 +478,7 @@ class AttendanceCreate(BaseModel):
 # ============ GRADE MODELS ============
 
 class Grade(BaseModel):
-    """Notat - Student grades (1-10 scale)"""
+    """Notat - Student grades (1-5 scale)"""
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     student_id: str
@@ -486,7 +486,7 @@ class Grade(BaseModel):
     teacher_id: str
     subject_id: str
     quiz_id: Optional[str] = None  # If grade is for a quiz
-    grade_value: int  # 1-10
+    grade_value: int = Field(ge=1, le=5)  # 1-5 (validation)
     grade_type: str  # "quiz", "test", "homework", "participation", "midterm", "final"
     description: Optional[str] = None  # "Kuizi i parë - Thyesat"
     date: str  # "2025-01-15"
