@@ -183,15 +183,34 @@ const TeacherAttendanceGrades = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 p-6">
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-6">
-        <button
-          onClick={() => navigate('/teacher-dashboard')}
-          className="flex items-center text-gray-600 hover:text-gray-900 mb-4"
-        >
-          <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          Prapa
-        </button>
+        <div className="flex items-center justify-between mb-4">
+          <button
+            onClick={() => navigate('/teacher-dashboard')}
+            className="flex items-center text-gray-600 hover:text-gray-900"
+          >
+            <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            Kthehu
+          </button>
+          
+          <div className="flex gap-3">
+            <button
+              onClick={() => navigate('/teacher/messages')}
+              className="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-all shadow-md"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Mesazhet
+            </button>
+            <button
+              onClick={() => navigate('/teacher')}
+              className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all shadow-md"
+            >
+              <BarChart3 className="w-5 h-5" />
+              Raporte
+            </button>
+          </div>
+        </div>
         
         <h1 className="text-3xl font-bold text-gray-900">Mungesat dhe Notat</h1>
       </div>
