@@ -152,7 +152,7 @@ export default function StudentDashboardClean() {
 
       <div className="max-w-7xl mx-auto px-4 py-6">
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
           <Card className="bg-gradient-to-br from-blue-500 to-purple-500 text-white">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
@@ -188,7 +188,74 @@ export default function StudentDashboardClean() {
               </div>
             </CardContent>
           </Card>
+
+          <Card className={`bg-gradient-to-br ${getAbsenceCount() === 0 ? 'from-green-500 to-emerald-500' : 'from-red-500 to-rose-500'} text-white`}>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-sm opacity-90">Prania</div>
+                  <div className="text-4xl font-bold mt-2">{getAttendancePercentage()}%</div>
+                </div>
+                {getAbsenceCount() === 0 ? (
+                  <CheckCircle className="w-12 h-12 opacity-80" />
+                ) : (
+                  <Calendar className="w-12 h-12 opacity-80" />
+                )}
+              </div>
+            </CardContent>
+          </Card>
         </div>
+
+        {/* Attendance Details - Only show if there are absences */}
+        {getAbsenceCount() > 0 && (
+          <Card className="mb-6 border-red-200 bg-red-50">
+            <CardContent className="p-6">
+              <div className="flex items-start gap-4">
+                <XCircle className="w-8 h-8 text-red-500 flex-shrink-0 mt-1" />
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-red-900 mb-2">
+                    Ke {getAbsenceCount()} mungesë nga {getTotalDays()} ditë
+                  </h3>
+                  <p className="text-sm text-red-700 mb-3">
+                    Mundohu të jesh i rregullt në shkollë për të pasur rezultate më të mira! 📚
+                  </p>
+                  {getAbsenceDates().length > 0 && (
+                    <div className="bg-white rounded-lg p-3 border border-red-200">
+                      <div className="text-sm font-semibold text-red-900 mb-2">Ditët e munguara:</div>
+                      <div className="flex flex-wrap gap-2">
+                        {getAbsenceDates().map((date, idx) => (
+                          <span key={idx} className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm">
+                            📅 {new Date(date).toLocaleDateString('sq-AL')}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Perfect Attendance Message */}
+        {getAbsenceCount() === 0 && getTotalDays() > 0 && (
+          <Card className="mb-6 border-green-200 bg-green-50">
+            <CardContent className="p-6">
+              <div className="flex items-center gap-4">
+                <CheckCircle className="w-12 h-12 text-green-500" />
+                <div>
+                  <h3 className="text-lg font-bold text-green-900">
+                    🎉 Prania e Përsosur!
+                  </h3>
+                  <p className="text-green-700">
+                    Urime! Nuk ke asnjë mungesë. Vazhdo kështu! 🌟
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
 
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
