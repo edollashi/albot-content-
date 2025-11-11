@@ -214,56 +214,28 @@ export default function TeacherDashboardClean() {
     return 'bg-red-100 text-red-800';
   };
 
-  const handleExportToExcel = async () => {
+  const handleExportToExcel = () => {
     try {
       toast.info("Duke shkarkuar Excel...");
       
-      const response = await fetch(
-        `${BACKEND_URL}/api/attendance-grades/export/excel/${classroom.id}`
-      );
+      // Simple direct download using window.open
+      const downloadUrl = `${BACKEND_URL}/api/attendance-grades/export/excel/${classroom.id}`;
       
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error("Export failed:", errorText);
-        throw new Error('Failed to export');
-      }
+      // Create invisible iframe for download
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = downloadUrl;
+      document.body.appendChild(iframe);
       
-      // Get the filename from headers
-      const contentDisposition = response.headers.get('Content-Disposition');
-      const classNameForFile = `${classroom.grade}${classroom.section}`;
-      const filename = contentDisposition 
-        ? contentDisposition.split('filename=')[1].replace(/"/g, '')
-        : `Klasa_${classNameForFile}_${new Date().toISOString().split('T')[0]}.xlsx`;
-      
-      console.log("Downloading file:", filename);
-      
-      // Download the file
-      const blob = await response.blob();
-      console.log("Blob size:", blob.size, "bytes");
-      console.log("Blob type:", blob.type);
-      
-      if (blob.size === 0) {
-        throw new Error('File is empty');
-      }
-      
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      
-      // Cleanup
+      // Remove iframe after download starts
       setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
-      }, 100);
+        document.body.removeChild(iframe);
+        toast.success("✓ Excel po shkarkohet! Shiko folder Downloads.");
+      }, 2000);
       
-      toast.success("✓ Excel u shkarkua! Kontrollo Downloads folder.");
     } catch (error) {
       console.error("Error exporting to Excel:", error);
-      toast.error("Gabim: " + error.message);
+      toast.error("Gabim në shkarkimin e Excel");
     }
   };
 
