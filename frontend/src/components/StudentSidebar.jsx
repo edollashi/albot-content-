@@ -9,6 +9,9 @@ const StudentSidebar = ({ user, onLogout }) => {
 
   // Get userId from localStorage if user prop is not available yet
   const userId = user?.id || localStorage.getItem('userId');
+  
+  console.log('StudentSidebar - user:', user);
+  console.log('StudentSidebar - userId:', userId);
 
   const menuItems = [
     {
