@@ -321,6 +321,46 @@ export default function ParentDashboard() {
               </CardContent>
             </Card>
 
+            {/* Visual Reports - Charts */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TrendingUp className="w-5 h-5 text-green-500" />
+                  Përparimi në Kuize
+                </CardTitle>
+                <CardDescription>Rezultatet e {selectedChild.name} gjatë javës</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <PerformanceLineChart data={studentPerformanceData} title="" />
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-blue-500" />
+                  Prania në Shkollë
+                </CardTitle>
+                <CardDescription>Prania e {selectedChild.name} javën e fundit</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <AttendanceLineChart data={studentAttendanceData} title="" />
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Award className="w-5 h-5 text-purple-500" />
+                  Notat sipas Lëndës
+                </CardTitle>
+                <CardDescription>Notat mesatare të {selectedChild.name}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <GradeBarChart data={studentGradesData} title="" />
+              </CardContent>
+            </Card>
+
             {/* Recent Activities */}
             <Card>
               <CardHeader>
