@@ -243,3 +243,201 @@ async def get_class_stats(class_id: str):
         "attendance_records": attendance_count,
         "grade_records": grade_count
     }
+
+
+
+# ============ EXCEL EXPORT ENDPOINT ============
+
+@router.get("/export/excel/{class_id}")
+async def export_class_data_to_excel(class_id: str):
+    """Export attendance and grades for a class to Excel"""
+    
+    # Get class info
+    classroom = await db.classes_clean.find_one({"id": class_id}, {"_id": 0})
+    if not classroom:
+        raise HTTPException(status_code=404, detail="Class not found")
+    
+    # Get students in class
+    students = await db.users_clean.find(
+        {"role": "student", "class_id": class_id},
+        {"_id": 0}
+    ).sort("last_name", 1).to_list(1000)
+    
+    # Get all attendance for class
+    attendance_records = await db.attendance_clean.find(
+        {"class_id": class_id},
+        {"_id": 0}
+    ).sort("date", -1).to_list(10000)
+    
+    # Get all grades for class
+    grade_records = await db.grades_clean.find(
+        {"class_id": class_id},
+        {"_id": 0}
+    ).sort("date", -1).to_list(10000)
+    
+    # Create Excel workbook
+    wb = Workbook()
+    
+    # ===== SHEET 1: Students =====
+    ws_students = wb.active
+    ws_students.title = "Studentët"
+    
+    # Header
+    header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+    header_font = Font(bold=True, color="FFFFFF", size=12)
+    
+    headers_students = ["Nr", "Emri", "Mbiemri", "Email", "Ditëlindja"]
+    for col_num, header in enumerate(headers_students, 1):
+        cell = ws_students.cell(row=1, column=col_num)
+        cell.value = header
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+    
+    # Data
+    for row_num, student in enumerate(students, 2):
+        ws_students.cell(row=row_num, column=1, value=row_num-1)
+        ws_students.cell(row=row_num, column=2, value=student.get("first_name", ""))
+        ws_students.cell(row=row_num, column=3, value=student.get("last_name", ""))
+        ws_students.cell(row=row_num, column=4, value=student.get("email", ""))
+        ws_students.cell(row=row_num, column=5, value=student.get("date_of_birth", ""))
+    
+    # Adjust column widths
+    ws_students.column_dimensions['A'].width = 8
+    ws_students.column_dimensions['B'].width = 15
+    ws_students.column_dimensions['C'].width = 15
+    ws_students.column_dimensions['D'].width = 30
+    ws_students.column_dimensions['E'].width = 15
+    
+    # ===== SHEET 2: Attendance =====
+    ws_attendance = wb.create_sheet("Mungesat")
+    
+    headers_attendance = ["Data", "Studenti", "Statusi", "Shënuar nga", "Shënime"]
+    for col_num, header in enumerate(headers_attendance, 1):
+        cell = ws_attendance.cell(row=1, column=col_num)
+        cell.value = header
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+    
+    # Data
+    status_colors = {
+        "Present": "C6EFCE",  # Green
+        "Absent": "FFC7CE",   # Red
+        "Late": "FFEB9C",     # Yellow
+        "Excused": "BDD7EE"   # Blue
+    }
+    
+    for row_num, record in enumerate(attendance_records, 2):
+        ws_attendance.cell(row=row_num, column=1, value=record.get("date", ""))
+        ws_attendance.cell(row=row_num, column=2, value=record.get("student_name", ""))
+        
+        status_cell = ws_attendance.cell(row=row_num, column=3, value=record.get("status", ""))
+        status = record.get("status", "")
+        if status in status_colors:
+            status_cell.fill = PatternFill(start_color=status_colors[status], 
+                                         end_color=status_colors[status], 
+                                         fill_type="solid")
+        
+        ws_attendance.cell(row=row_num, column=4, value=record.get("marked_by", ""))
+        ws_attendance.cell(row=row_num, column=5, value=record.get("notes", ""))
+    
+    # Adjust column widths
+    ws_attendance.column_dimensions['A'].width = 12
+    ws_attendance.column_dimensions['B'].width = 20
+    ws_attendance.column_dimensions['C'].width = 12
+    ws_attendance.column_dimensions['D'].width = 20
+    ws_attendance.column_dimensions['E'].width = 30
+    
+    # ===== SHEET 3: Grades =====
+    ws_grades = wb.create_sheet("Notat")
+    
+    headers_grades = ["Data", "Studenti", "Lënda", "Nota", "Lloji", "Përshkrimi", "Semestri"]
+    for col_num, header in enumerate(headers_grades, 1):
+        cell = ws_grades.cell(row=1, column=col_num)
+        cell.value = header
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+    
+    # Data
+    grade_colors = {
+        5: "C6EFCE",  # Green - Excellent
+        4: "BDD7EE",  # Blue - Good
+        3: "FFEB9C",  # Yellow - Average
+        2: "FFC7CE",  # Red - Below average
+        1: "FF0000"   # Dark red - Fail
+    }
+    
+    for row_num, record in enumerate(grade_records, 2):
+        ws_grades.cell(row=row_num, column=1, value=record.get("date", ""))
+        ws_grades.cell(row=row_num, column=2, value=record.get("student_name", ""))
+        ws_grades.cell(row=row_num, column=3, value=record.get("subject_name", ""))
+        
+        grade_cell = ws_grades.cell(row=row_num, column=4, value=record.get("grade_value", ""))
+        grade_value = record.get("grade_value")
+        if grade_value in grade_colors:
+            grade_cell.fill = PatternFill(start_color=grade_colors[grade_value], 
+                                         end_color=grade_colors[grade_value], 
+                                         fill_type="solid")
+            if grade_value == 1:
+                grade_cell.font = Font(color="FFFFFF", bold=True)
+        
+        ws_grades.cell(row=row_num, column=5, value=record.get("grade_type", ""))
+        ws_grades.cell(row=row_num, column=6, value=record.get("description", ""))
+        ws_grades.cell(row=row_num, column=7, value=record.get("semester", ""))
+    
+    # Adjust column widths
+    ws_grades.column_dimensions['A'].width = 12
+    ws_grades.column_dimensions['B'].width = 20
+    ws_grades.column_dimensions['C'].width = 18
+    ws_grades.column_dimensions['D'].width = 8
+    ws_grades.column_dimensions['E'].width = 15
+    ws_grades.column_dimensions['F'].width = 25
+    ws_grades.column_dimensions['G'].width = 10
+    
+    # ===== SHEET 4: Summary =====
+    ws_summary = wb.create_sheet("Përmbledhje")
+    
+    # Title
+    ws_summary.cell(row=1, column=1, value=f"Raporti i Klasës: {classroom.get('name', 'N/A')}")
+    ws_summary.cell(row=1, column=1).font = Font(bold=True, size=16)
+    
+    ws_summary.cell(row=2, column=1, value=f"Mësues: {classroom.get('teacher_name', 'N/A')}")
+    ws_summary.cell(row=3, column=1, value=f"Data: {datetime.now(timezone.utc).strftime('%Y-%m-%d')}")
+    
+    # Statistics
+    ws_summary.cell(row=5, column=1, value="Statistika:").font = Font(bold=True, size=12)
+    ws_summary.cell(row=6, column=1, value=f"Total studentë: {len(students)}")
+    ws_summary.cell(row=7, column=1, value=f"Total regjistra mungese: {len(attendance_records)}")
+    ws_summary.cell(row=8, column=1, value=f"Total nota: {len(grade_records)}")
+    
+    # Attendance summary
+    if attendance_records:
+        present_count = sum(1 for r in attendance_records if r.get("status") == "Present")
+        absent_count = sum(1 for r in attendance_records if r.get("status") == "Absent")
+        late_count = sum(1 for r in attendance_records if r.get("status") == "Late")
+        excused_count = sum(1 for r in attendance_records if r.get("status") == "Excused")
+        
+        ws_summary.cell(row=10, column=1, value="Mungesat:").font = Font(bold=True)
+        ws_summary.cell(row=11, column=1, value=f"  Prezent: {present_count}")
+        ws_summary.cell(row=12, column=1, value=f"  Mungoi: {absent_count}")
+        ws_summary.cell(row=13, column=1, value=f"  Me vonesë: {late_count}")
+        ws_summary.cell(row=14, column=1, value=f"  I/E justifikuar: {excused_count}")
+    
+    # Adjust column width
+    ws_summary.column_dimensions['A'].width = 40
+    
+    # Save to BytesIO
+    excel_file = io.BytesIO()
+    wb.save(excel_file)
+    excel_file.seek(0)
+    
+    # Generate filename
+    filename = f"Klasa_{classroom.get('name', 'Data')}_{datetime.now(timezone.utc).strftime('%Y%m%d')}.xlsx"
+    
+    return StreamingResponse(
+        excel_file,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f"attachment; filename={filename}"}
+    )
