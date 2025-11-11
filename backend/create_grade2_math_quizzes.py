@@ -151,7 +151,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 18 - 9?",
                 "question_en": "What is 18 - 9?",
                 "options": ["9", "8", "10", "7"],
-                "correct_answer": "9",
+                "correct_answer": 0,
                 "explanation_sq": "18 - 9 = 9",
                 "explanation_en": "18 - 9 = 9"
             },
@@ -175,7 +175,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 13 - 4?",
                 "question_en": "What is 13 - 4?",
                 "options": ["9", "8", "10", "7"],
-                "correct_answer": "9",
+                "correct_answer": 0,
                 "explanation_sq": "13 - 4 = 9",
                 "explanation_en": "13 - 4 = 9"
             },
