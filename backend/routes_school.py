@@ -966,7 +966,15 @@ async def get_lessons(
 @router.get("/lessons/{lesson_id}")
 async def get_lesson(lesson_id: str):
     """Merr një mësim të plotë me të gjitha slides"""
+    # Try old lessons collection first
     lesson = await db.lessons.find_one({"lesson_id": lesson_id}, {"_id": 0})
+    
+    # If not found, try enhanced_lessons with both id formats
+    if not lesson:
+        lesson = await db.enhanced_lessons.find_one(
+            {"$or": [{"lesson_id": lesson_id}, {"id": lesson_id}]}, 
+            {"_id": 0}
+        )
     
     if not lesson:
         raise HTTPException(status_code=404, detail="Mësimi nuk u gjet")
