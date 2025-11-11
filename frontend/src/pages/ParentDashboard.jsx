@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs"
 import { 
   User, Trophy, TrendingUp, Calendar, BookOpen, 
   CheckCircle, Clock, Star, Award, MessageCircle,
-  BarChart3, Target, Brain, Send
+  BarChart3, Target, Brain, Send, XCircle, AlertCircle
 } from "lucide-react";
 import { toast } from "sonner";
 import AttendanceLineChart from "../components/charts/AttendanceLineChart";
