@@ -9,6 +9,9 @@ import {
   BarChart3, Target, Brain, Send
 } from "lucide-react";
 import { toast } from "sonner";
+import AttendanceLineChart from "../components/charts/AttendanceLineChart";
+import PerformanceLineChart from "../components/charts/PerformanceLineChart";
+import GradeBarChart from "../components/charts/GradeBarChart";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-engage.preview.emergentagent.com";
 
