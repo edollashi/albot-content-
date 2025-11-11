@@ -296,7 +296,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 70 + 20?",
                 "question_en": "What is 70 + 20?",
                 "options": ["90", "85", "95", "80"],
-                "correct_answer": "90",
+                "correct_answer": 0,
                 "explanation_sq": "70 + 20 = 90",
                 "explanation_en": "70 + 20 = 90"
             }
