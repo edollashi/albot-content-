@@ -1,0 +1,378 @@
+import { useState, useEffect } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { Card, CardContent } from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { ArrowLeft, LogOut, Calendar, BookOpen } from "lucide-react";
+import { toast } from "sonner";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-edu-2.preview.emergentagent.com";
+
+export default function ParentDashboardClean() {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const parentId = searchParams.get('parentId');
+  
+  const [parent, setParent] = useState(null);
+  const [children, setChildren] = useState([]);
+  const [selectedChild, setSelectedChild] = useState(null);
+  const [activeTab, setActiveTab] = useState('attendance');
+  const [loading, setLoading] = useState(true);
+  
+  // Data
+  const [attendanceData, setAttendanceData] = useState([]);
+  const [gradesData, setGradesData] = useState([]);
+
+  const subjects = {
+    math: "Matematikë",
+    albanian: "Gjuhë Shqipe",
+    science: "Shkencë",
+    english: "Anglisht",
+    art: "Art",
+    music: "Muzikë",
+    pe: "Edukim Fizik"
+  };
+
+  useEffect(() => {
+    loadParentData();
+  }, [parentId]);
+
+  useEffect(() => {
+    if (selectedChild) {
+      if (activeTab === 'attendance') {
+        loadAttendance();
+      } else {
+        loadGrades();
+      }
+    }
+  }, [selectedChild, activeTab]);
+
+  const loadParentData = async () => {
+    try {
+      // Load parent info
+      const parentRes = await fetch(`${BACKEND_URL}/api/attendance-grades/users/${parentId}`);
+      if (parentRes.ok) {
+        const parentData = await parentRes.json();
+        setParent(parentData);
+        
+        // Load children
+        if (parentData.children_ids && parentData.children_ids.length > 0) {
+          const childrenPromises = parentData.children_ids.map(childId =>
+            fetch(`${BACKEND_URL}/api/attendance-grades/users/${childId}`).then(res => res.json())
+          );
+          const childrenData = await Promise.all(childrenPromises);
+          setChildren(childrenData);
+          if (childrenData.length > 0) {
+            setSelectedChild(childrenData[0]);
+          }
+        }
+      }
+    } catch (error) {
+      console.error("Error loading parent data:", error);
+      toast.error("Gabim në ngarkimin e të dhënave");
+    }
+    setLoading(false);
+  };
+
+  const loadAttendance = async () => {
+    try {
+      const res = await fetch(
+        `${BACKEND_URL}/api/attendance-grades/attendance?student_id=${selectedChild.id}`
+      );
+      if (res.ok) {
+        const data = await res.json();
+        setAttendanceData(data);
+      }
+    } catch (error) {
+      console.error("Error loading attendance:", error);
+    }
+  };
+
+  const loadGrades = async () => {
+    try {
+      const res = await fetch(
+        `${BACKEND_URL}/api/attendance-grades/grades?student_id=${selectedChild.id}`
+      );
+      if (res.ok) {
+        const data = await res.json();
+        setGradesData(data);
+      }
+    } catch (error) {
+      console.error("Error loading grades:", error);
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+    toast.success("U shkëputët me sukses");
+  };
+
+  const getAttendanceStats = () => {
+    const total = attendanceData.length;
+    const present = attendanceData.filter(a => a.status === 'present').length;
+    const absent = attendanceData.filter(a => a.status === 'absent').length;
+    const late = attendanceData.filter(a => a.status === 'late').length;
+    const excused = attendanceData.filter(a => a.status === 'excused').length;
+    
+    return { total, present, absent, late, excused };
+  };
+
+  const getGradesBySubject = () => {
+    const bySubject = {};
+    gradesData.forEach(grade => {
+      if (!bySubject[grade.subject_id]) {
+        bySubject[grade.subject_id] = [];
+      }
+      bySubject[grade.subject_id].push(grade);
+    });
+    return bySubject;
+  };
+
+  const getAverageGrade = (grades) => {
+    if (grades.length === 0) return '-';
+    const sum = grades.reduce((acc, g) => acc + g.grade_value, 0);
+    return (sum / grades.length).toFixed(1);
+  };
+
+  const getGradeColor = (value) => {
+    if (value >= 4) return 'bg-green-100 text-green-800';
+    if (value >= 3) return 'bg-blue-100 text-blue-800';
+    if (value >= 2) return 'bg-yellow-100 text-yellow-800';
+    return 'bg-red-100 text-red-800';
+  };
+
+  const getStatusColor = (status) => {
+    const colors = {
+      present: 'bg-green-100 text-green-800',
+      absent: 'bg-red-100 text-red-800',
+      late: 'bg-yellow-100 text-yellow-800',
+      excused: 'bg-blue-100 text-blue-800'
+    };
+    return colors[status] || 'bg-gray-100 text-gray-800';
+  };
+
+  const getStatusText = (status) => {
+    const texts = {
+      present: 'Prezent',
+      absent: 'Mungon',
+      late: 'Vonë',
+      excused: 'Arsyetuar'
+    };
+    return texts[status] || status;
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 flex items-center justify-center">
+        <div className="text-2xl">Duke ngarkuar...</div>
+      </div>
+    );
+  }
+
+  const stats = getAttendanceStats();
+  const gradesBySubject = getGradesBySubject();
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50">
+      {/* Header */}
+      <div className="bg-white shadow-md sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <button
+              onClick={() => navigate("/")}
+              className="flex items-center text-gray-600 hover:text-gray-900"
+            >
+              <ArrowLeft className="w-5 h-5 mr-2" />
+              Kryefaqja
+            </button>
+            
+            <div className="text-center">
+              <h1 className="text-2xl font-bold text-gray-900">
+                👪 {parent?.first_name} {parent?.last_name}
+              </h1>
+              <p className="text-gray-600">Dashboard Prindi</p>
+            </div>
+
+            <Button
+              onClick={handleLogout}
+              className="bg-red-500 hover:bg-red-600 flex items-center gap-2"
+            >
+              <LogOut className="w-4 h-4" />
+              Dil
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        {/* Children Selection */}
+        {children.length > 0 && (
+          <Card className="mb-6">
+            <CardContent className="p-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Zgjidhni Fëmijën:
+              </label>
+              <select
+                value={selectedChild?.id || ''}
+                onChange={(e) => {
+                  const child = children.find(c => c.id === e.target.value);
+                  setSelectedChild(child);
+                }}
+                className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+              >
+                {children.map(child => (
+                  <option key={child.id} value={child.id}>
+                    {child.first_name} {child.last_name}
+                  </option>
+                ))}
+              </select>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Tabs */}
+        <div className="flex justify-center mb-6">
+          <div className="bg-white rounded-xl shadow-md p-2 inline-flex">
+            <button
+              onClick={() => setActiveTab('attendance')}
+              className={`px-6 py-3 rounded-lg font-semibold transition-all flex items-center gap-2 ${
+                activeTab === 'attendance'
+                  ? 'bg-blue-500 text-white'
+                  : 'text-gray-600 hover:bg-gray-100'
+              }`}
+            >
+              <Calendar className="w-5 h-5" />
+              Mungesat
+            </button>
+            <button
+              onClick={() => setActiveTab('grades')}
+              className={`px-6 py-3 rounded-lg font-semibold transition-all flex items-center gap-2 ${
+                activeTab === 'grades'
+                  ? 'bg-blue-500 text-white'
+                  : 'text-gray-600 hover:bg-gray-100'
+              }`}
+            >
+              <BookOpen className="w-5 h-5" />
+              Notat
+            </button>
+          </div>
+        </div>
+
+        {/* Content */}
+        {activeTab === 'attendance' ? (
+          <div className="space-y-6">
+            {/* Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card>
+                <CardContent className="p-6">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-green-600">{stats.present}</div>
+                    <div className="text-sm text-gray-600">Prezent</div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-red-600">{stats.absent}</div>
+                    <div className="text-sm text-gray-600">Mungon</div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-yellow-600">{stats.late}</div>
+                    <div className="text-sm text-gray-600">Vonë</div>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-blue-600">{stats.excused}</div>
+                    <div className="text-sm text-gray-600">Arsyetuar</div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Attendance List */}
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold mb-4">Historiku i Mungesave</h3>
+                
+                {attendanceData.length === 0 ? (
+                  <p className="text-gray-500 text-center py-8">Nuk ka të dhëna</p>
+                ) : (
+                  <div className="space-y-2">
+                    {attendanceData.slice().reverse().map((record, idx) => (
+                      <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div>
+                          <div className="font-semibold">{record.date}</div>
+                          {record.notes && (
+                            <div className="text-sm text-gray-600">{record.notes}</div>
+                          )}
+                        </div>
+                        <span className={`px-4 py-2 rounded-full text-sm font-semibold ${getStatusColor(record.status)}`}>
+                          {getStatusText(record.status)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {/* Grades by Subject */}
+            {Object.keys(gradesBySubject).length === 0 ? (
+              <Card>
+                <CardContent className="p-8">
+                  <p className="text-gray-500 text-center">Nuk ka nota akoma</p>
+                </CardContent>
+              </Card>
+            ) : (
+              Object.entries(gradesBySubject).map(([subjectId, grades]) => (
+                <Card key={subjectId}>
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-xl font-bold">
+                        {subjects[subjectId] || subjectId}
+                      </h3>
+                      <div className="text-right">
+                        <div className="text-sm text-gray-600">Mesatarja</div>
+                        <div className="text-3xl font-bold text-blue-600">
+                          {getAverageGrade(grades)}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      {grades.map((grade, idx) => (
+                        <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-semibold">{grade.description || grade.grade_type}</div>
+                            <div className="text-sm text-gray-600">{grade.date}</div>
+                          </div>
+                          <span className={`px-4 py-2 rounded-full text-lg font-bold ${getGradeColor(grade.grade_value)}`}>
+                            {grade.grade_value}/5
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
