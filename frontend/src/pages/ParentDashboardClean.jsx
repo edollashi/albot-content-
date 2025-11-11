@@ -279,6 +279,18 @@ export default function ParentDashboardClean() {
           </Card>
         )}
 
+        {/* Message Button */}
+        <div className="mb-6 flex justify-center">
+          <Button
+            onClick={() => setShowMessageModal(true)}
+            disabled={!selectedChild}
+            className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 py-6 text-lg shadow-lg"
+          >
+            <MessageCircle className="w-6 h-6 mr-3" />
+            Dërgo Mesazh për Mësuesin
+          </Button>
+        </div>
+
         {/* Tabs */}
         <div className="flex justify-center mb-6">
           <div className="bg-white rounded-xl shadow-md p-2 inline-flex">
