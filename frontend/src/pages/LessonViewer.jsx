@@ -42,8 +42,8 @@ const LessonViewer = () => {
     if (slide.slide_type === 'question' || slide.slide_type === 'practice') {
       setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
       
-      // Check if correct
-      const correct = answer === slide.correct_answer;
+      // Check if correct with flexible validation
+      const correct = validateAnswer(answer, slide.correct_answer, slide.question_sq);
       setIsCorrect(correct);
       setShowFeedback(true);
       
@@ -54,6 +54,38 @@ const LessonViewer = () => {
       // Save progress to backend
       saveProgress(answer);
     }
+  };
+
+  // Flexible answer validation
+  const validateAnswer = (userAnswer, correctAnswer, question = '') => {
+    // Direct match
+    if (userAnswer === correctAnswer) return true;
+    
+    // For ordering/sorting questions, accept multiple formats
+    const questionLower = (question || '').toLowerCase();
+    if (questionLower.includes('renditi') || questionLower.includes('order')) {
+      // Normalize both answers by removing spaces and symbols
+      const normalizeOrder = (str) => {
+        return String(str)
+          .replace(/\s/g, '') // Remove spaces
+          .replace(/</g, ',')  // Replace < with ,
+          .replace(/>/g, ',')  // Replace > with ,
+          .replace(/,+/g, ',') // Replace multiple commas with single
+          .replace(/^,|,$/g, ''); // Remove leading/trailing commas
+      };
+      
+      const userNormalized = normalizeOrder(userAnswer);
+      const correctNormalized = normalizeOrder(correctAnswer);
+      
+      return userNormalized === correctNormalized;
+    }
+    
+    // For fill-in-the-blank with numbers, be more flexible
+    if (typeof correctAnswer === 'number' && !isNaN(userAnswer)) {
+      return Number(userAnswer) === Number(correctAnswer);
+    }
+    
+    return false;
   };
 
   const saveProgress = async (answer) => {
