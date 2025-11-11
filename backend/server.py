@@ -1140,6 +1140,14 @@ try:
 except Exception as e:
     logging.error(f"Failed to load attendance & grades routes: {e}")
 
+# Include Authentication routes
+try:
+    from routes_auth import router as auth_router
+    app.include_router(auth_router)
+    logging.info("✅ Authentication routes loaded successfully")
+except Exception as e:
+    logging.error(f"Failed to load auth routes: {e}")
+
 # Include enhanced lessons routes (MyMaths + Atom fusion)
 try:
     from routes_enhanced_lessons import router as enhanced_lessons_router
