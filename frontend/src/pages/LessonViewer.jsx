@@ -44,8 +44,9 @@ const LessonViewer = () => {
     }
     
     const slide = lesson.slides[currentSlide];
+    const slideType = slide.slide_type || slide.type;
     
-    if (slide.slide_type === 'question' || slide.slide_type === 'practice') {
+    if (slideType === 'question' || slideType === 'practice') {
       setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
       
       // Check if correct with flexible validation
