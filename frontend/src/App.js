@@ -60,6 +60,7 @@ function App() {
           <Route path="/student/register" element={<StudentRegister />} />
           <Route path="/subjects" element={<SubjectSelection />} />
           <Route path="/module/:moduleId" element={<ModuleView />} />
+          <Route path="/subject-quizzes" element={<QuizSubjectSelect />} />
           <Route path="/subject/:subjectId/quizzes" element={<SubjectQuizzes />} />
           <Route path="/quiz/:quizId" element={<QuizView />} />
           <Route path="/interactive-quiz/:quizId" element={<InteractiveQuizView />} />
