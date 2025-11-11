@@ -37,6 +37,12 @@ const LessonViewer = () => {
   };
 
   const handleAnswer = (answer) => {
+    // Safety check
+    if (!lesson || !lesson.slides || !lesson.slides[currentSlide]) {
+      console.error('Lesson or slide not found');
+      return;
+    }
+    
     const slide = lesson.slides[currentSlide];
     
     if (slide.slide_type === 'question' || slide.slide_type === 'practice') {
