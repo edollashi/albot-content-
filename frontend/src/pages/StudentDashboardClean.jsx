@@ -183,7 +183,7 @@ export default function StudentDashboardClean() {
 
           <Card 
             className="cursor-pointer hover:shadow-lg transition-shadow"
-            onClick={() => toast.info("Së shpejti!")}
+            onClick={() => navigate('/lessons?subject=math&grade=2')}
           >
             <CardContent className="p-8">
               <div className="text-center">
