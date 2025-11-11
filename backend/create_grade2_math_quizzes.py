@@ -135,7 +135,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 15 - 7?",
                 "question_en": "What is 15 - 7?",
                 "options": ["8", "7", "9", "6"],
-                "correct_answer": "8",
+                "correct_answer": 0,
                 "explanation_sq": "15 - 7 = 8",
                 "explanation_en": "15 - 7 = 8"
             },
@@ -159,7 +159,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 14 - 6?",
                 "question_en": "What is 14 - 6?",
                 "options": ["8", "7", "9", "6"],
-                "correct_answer": "8",
+                "correct_answer": 0,
                 "explanation_sq": "14 - 6 = 8",
                 "explanation_en": "14 - 6 = 8"
             },
@@ -167,7 +167,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 16 - 8?",
                 "question_en": "What is 16 - 8?",
                 "options": ["8", "7", "9", "6"],
-                "correct_answer": "8",
+                "correct_answer": 0,
                 "explanation_sq": "16 - 8 = 8",
                 "explanation_en": "16 - 8 = 8"
             },
@@ -183,7 +183,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 17 - 9?",
                 "question_en": "What is 17 - 9?",
                 "options": ["8", "7", "9", "6"],
-                "correct_answer": "8",
+                "correct_answer": 0,
                 "explanation_sq": "17 - 9 = 8",
                 "explanation_en": "17 - 9 = 8"
             },
@@ -191,7 +191,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 11 - 3?",
                 "question_en": "What is 11 - 3?",
                 "options": ["8", "7", "9", "6"],
-                "correct_answer": "8",
+                "correct_answer": 0,
                 "explanation_sq": "11 - 3 = 8",
                 "explanation_en": "11 - 3 = 8"
             },
