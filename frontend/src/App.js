@@ -66,7 +66,8 @@ function App() {
           {/* Lesson Routes (MyMaths-style) */}
           <Route path="/lesson-select" element={<LessonSubjectSelect />} />
           <Route path="/lessons" element={<LessonList />} />
-          <Route path="/lesson/:lessonId" element={<LessonViewer />} />
+          <Route path="/lesson/:lessonId" element={<InteractiveLessonViewer />} />
+          <Route path="/lesson-old/:lessonId" element={<LessonViewer />} />
           
           {/* Enhanced Lessons (MyMaths + Atom Fusion) */}
           <Route path="/enhanced-lessons" element={<EnhancedLessonList />} />
