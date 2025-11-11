@@ -102,7 +102,7 @@ async def create_grade2_quizzes():
                 "question_sq": "Sa është 7 + 7?",
                 "question_en": "What is 7 + 7?",
                 "options": ["14", "13", "15", "12"],
-                "correct_answer": "14",
+                "correct_answer": 0,
                 "explanation_sq": "7 + 7 = 14",
                 "explanation_en": "7 + 7 = 14"
             }
