@@ -55,6 +55,14 @@ export default function StudentDashboardClean() {
         const attendance = await attendanceRes.json();
         setAttendanceData(attendance);
       }
+
+      // Load recommendations
+      const recommendationsRes = await fetch(`${BACKEND_URL}/api/school/recommendations/student/${studentId}`);
+      if (recommendationsRes.ok) {
+        const recs = await recommendationsRes.json();
+        console.log('Recommendations loaded:', recs);
+        setRecommendations(recs);
+      }
     } catch (error) {
       console.error("Error loading student data:", error);
       toast.error("Gabim në ngarkimin e të dhënave");
