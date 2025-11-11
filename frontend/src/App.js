@@ -63,6 +63,7 @@ function App() {
           <Route path="/dashboard/:userId" element={<Dashboard />} />
           
           {/* Lesson Routes (MyMaths-style) */}
+          <Route path="/lesson-select" element={<LessonSubjectSelect />} />
           <Route path="/lessons" element={<LessonList />} />
           <Route path="/lesson/:lessonId" element={<LessonViewer />} />
           
