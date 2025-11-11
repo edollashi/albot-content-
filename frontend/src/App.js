@@ -32,6 +32,7 @@ import TeacherAttendanceGrades from "./pages/TeacherAttendanceGrades";
 import TeacherGradesAttendance from "./pages/TeacherGradesAttendance";
 import TeacherDashboardClean from "./pages/TeacherDashboardClean";
 import ParentDashboardClean from "./pages/ParentDashboardClean";
+import StudentDashboardClean from "./pages/StudentDashboardClean";
 import Login from "./pages/Login";
 import ParentAttendanceGrades from "./pages/ParentAttendanceGrades";
 import TeacherStudentPerformance from "./pages/TeacherStudentPerformance";
