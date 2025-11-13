@@ -86,8 +86,8 @@ export default function SubjectQuizzes() {
           return grade2ApprovedQuizIds.includes(quiz.quiz_id);
         });
         
-        console.log(`Grade ${user.grade}: Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} approved quizzes using whitelist`);
-      } else if (user && user.grade && user.grade === 3) {
+        console.log(`Grade ${currentUser.grade}: Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} approved quizzes using whitelist`);
+      } else if (currentUser && currentUser.grade && (parseInt(currentUser.grade) === 3 || currentUser.grade === 3)) {
         // For Grade 3: Allow easy quizzes, exclude very advanced ones
         filteredQuizzes = quizzesRes.data.filter(quiz => {
           const isEasyOrBeginner = quiz.difficulty === 'easy' || quiz.difficulty === 'beginner';
