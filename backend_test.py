@@ -2152,8 +2152,5 @@ def run_review_requested_tests():
 
 
 if __name__ == "__main__":
-    # Run the specific tests requested in the review
-    review_results = run_review_requested_tests()
-    
-    # Optionally run all tests for comprehensive coverage
-    # results = run_all_tests()
+    # Run login system tests (URGENT)
+    run_login_tests()
