@@ -1172,6 +1172,14 @@ try:
 except Exception as e:
     logging.error(f"Failed to load coins & shop routes: {e}")
 
+# Include Leaderboard routes
+try:
+    from routes_leaderboard import router as leaderboard_router
+    api_router.include_router(leaderboard_router, tags=["leaderboard"])
+    logging.info("✅ Leaderboard routes loaded successfully")
+except Exception as e:
+    logging.error(f"Failed to load leaderboard routes: {e}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
