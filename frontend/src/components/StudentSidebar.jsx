@@ -108,7 +108,14 @@ const StudentSidebar = ({ user, onLogout }) => {
                     <Icon className="w-5 h-5" />
                   </div>
                   {isOpen && (
-                    <span className="font-medium">{item.label}</span>
+                    <div className="flex items-center gap-2 flex-1">
+                      <span className="font-medium">{item.label}</span>
+                      {item.badge && (
+                        <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
                   )}
                 </button>
               );
