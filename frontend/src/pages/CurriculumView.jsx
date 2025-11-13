@@ -13,19 +13,29 @@ export default function CurriculumView() {
   
   // Get teacher's grade level from localStorage or URL params
   const getInitialGrade = () => {
-    const userId = localStorage.getItem('userId');
     const userRole = localStorage.getItem('userRole');
     
-    // If teacher, try to get their grade from userId (e.g., "teacher-teuta-molla" → class-2a-teuta)
+    // If teacher, get their grade from stored data
     if (userRole === 'teacher') {
-      const classGrade = localStorage.getItem('teacherGrade'); // We'll set this during login
-      if (classGrade) return parseInt(classGrade);
-      
-      // For Teuta (Grade 2 teacher), default to 2
-      if (userId && userId.includes('teuta')) return 2;
+      // Try to get from stored teacher data
+      const teacherData = localStorage.getItem('albot_teacher');
+      if (teacherData) {
+        try {
+          const teacher = JSON.parse(teacherData);
+          // Extract grade from class_id (e.g., "class-2a-teuta" → 2)
+          if (teacher.class_id) {
+            const match = teacher.class_id.match(/class-(\d+)/);
+            if (match) {
+              return parseInt(match[1]);
+            }
+          }
+        } catch (e) {
+          console.error('Failed to parse teacher data:', e);
+        }
+      }
     }
     
-    return 4; // Default fallback
+    return 2; // Default to Grade 2 (most common for elementary)
   };
   
   const [grade, setGrade] = useState(getInitialGrade());
