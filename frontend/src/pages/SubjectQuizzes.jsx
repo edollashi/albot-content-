@@ -98,7 +98,12 @@ export default function SubjectQuizzes() {
           'albanian_grade2_letters',     // Shkronjat - Zanore dhe Bashkëtingëllore
           'albanian_grade2_nouns',       // Fjalët - Emrat
           'albanian_grade2_reading',     // Leximi - Fjali të Thjeshta
-          'albanian_grade2_syllables'    // Tingujt dhe Rrokjet
+          'albanian_grade2_syllables',   // Tingujt dhe Rrokjet
+          // TECHNOLOGY - Grade 2 digital literacy
+          'tech_grade2_computer_basics', // Bazat e Kompjuterit
+          'tech_grade2_internet_safety', // Interneti dhe Siguria
+          'tech_grade2_apps_games',      // Aplikacionet dhe Lojërat
+          'tech_grade2_email_messages'   // Email dhe Mesazhet
         ];
         
         filteredQuizzes = quizzesRes.data.filter(quiz => {
