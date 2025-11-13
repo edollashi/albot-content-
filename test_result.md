@@ -103,13 +103,12 @@
 #====================================================================================================
 
 user_problem_statement: |
-  COMPREHENSIVE QUIZ AUDIT AND SYSTEMATIC GENERATION for ALBOT EDU platform:
-  1. Generate complete set of age-appropriate quizzes for ALL age groups (3-5, 6-10, 11-14, 15-18)
-  2. Use AI generation (GPT-4o) to create missing quizzes systematically
-  3. Ensure proper age_group and grade fields are set on all quizzes
-  4. Fix quiz filtering logic to show only age-appropriate content
-  5. Create 10-15 quizzes per subject per age group
-  6. Verify DiasporaHub has complete quiz content
+  FIX GRADE 2 MATH QUIZZES for ALBOT EDU platform:
+  1. User reported that old difficult demo quizzes still appearing for Grade 2 students
+  2. New easy quizzes (Mbledhja deri në 20, Zbritja deri në 20, Mbledhja deri në 100) were created but not showing correctly
+  3. Root cause: correct_answer field format mismatch - database had string values instead of integer indices
+  4. Frontend expects correct_answer to be an integer index (0, 1, 2, 3) to match options array
+  5. Fix applied: Re-ran create_grade2_math_quizzes.py to update database with correct format
   
   Previous features (already implemented):
   - AI-powered quiz generation system using GPT-4o with Emergent LLM key
@@ -117,6 +116,10 @@ user_problem_statement: |
   - Multi-language support for DiasporaHub
   - Mastery tracking and personalized recommendations
   - Gamification with coins and rewards system
+  - Phase 2: Visual reports on Teacher/Parent dashboards
+  - Phase 2: Attendance visibility for parents and students
+  - Phase 2: Teacher-Parent messaging system
+  - Phase 2: Intelligent recommendations engine
 
 backend:
   - task: "Quiz Age-Group Filtering"
