@@ -93,7 +93,12 @@ export default function SubjectQuizzes() {
           'science_grade2_food_health',  // Ushqimi dhe Shëndeti
           'science_grade2_environment',  // Mjedisi dhe Pastrimi
           'science_grade2_day_night',    // Dita dhe Nata
-          'science_grade2_senses'        // Shqisat Tona
+          'science_grade2_senses',       // Shqisat Tona
+          // ALBANIAN - Grade 2 language basics
+          'albanian_grade2_letters',     // Shkronjat - Zanore dhe Bashkëtingëllore
+          'albanian_grade2_nouns',       // Fjalët - Emrat
+          'albanian_grade2_reading',     // Leximi - Fjali të Thjeshta
+          'albanian_grade2_syllables'    // Tingujt dhe Rrokjet
         ];
         
         filteredQuizzes = quizzesRes.data.filter(quiz => {
