@@ -292,7 +292,7 @@ export default function TeacherDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
           <Card className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => navigate("/teacher/messages")}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -326,6 +326,18 @@ export default function TeacherDashboard() {
             </CardHeader>
             <CardContent>
               <p className="text-gray-600">Cakto detyra dhe kuize për nxënësit</p>
+            </CardContent>
+          </Card>
+
+          <Card className="cursor-pointer hover:shadow-lg transition-shadow bg-gradient-to-br from-green-50 to-emerald-50 border-green-200" onClick={() => navigate("/teacher/login-credentials")}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-green-700">
+                <UserCheck className="w-5 h-5" />
+                Të Dhënat e Hyrjes
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-green-600">Shiko kredencialet e studentëve dhe prindërve</p>
             </CardContent>
           </Card>
         </div>
