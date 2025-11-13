@@ -1,4 +1,4 @@
-import { Home, BookOpen, FileText, BarChart3, User, LogOut } from "lucide-react";
+import { Home, BookOpen, FileText, BarChart3, User, LogOut, ShoppingBag } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 
