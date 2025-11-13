@@ -48,13 +48,6 @@ export default function StudentDashboardClean() {
     loadStudentData();
   }, [studentId]);
 
-  // Calculate achievements when data changes
-  useEffect(() => {
-    if (gradesData.length > 0 || attendanceData.length > 0) {
-      calculateAchievements();
-    }
-  }, [gradesData, attendanceData]);
-
   const loadStudentData = async () => {
     try {
       // Load student info
