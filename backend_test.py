@@ -1108,6 +1108,221 @@ def run_login_tests():
     return result
 
 
+def test_grade2_science_quizzes():
+    """Test Grade 2 Science Quizzes - Verification of 4 new quizzes"""
+    print_test_header("Grade 2 Science Quizzes - Verification of 4 New Quizzes")
+    
+    try:
+        # Expected Grade 2 Science quizzes
+        expected_quizzes = [
+            "science_grade2_animals",  # Kafshët Rreth Nesh
+            "science_grade2_plants",   # Bimët Rreth Nesh  
+            "science_grade2_body",     # Trupi Ynë
+            "science_grade2_seasons"   # Stinët dhe Moti
+        ]
+        
+        # Test 1: GET /api/quizzes?subject_id=science&age_group=6-10
+        print_info("Testing GET /api/quizzes?subject_id=science&age_group=6-10 - Science quizzes for Grade 2")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/quizzes",
+            params={"subject_id": "science", "age_group": "6-10"},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            science_quizzes = response.json()
+            print_success("Science quizzes endpoint accessible")
+            
+            if isinstance(science_quizzes, list):
+                total_science_quizzes = len(science_quizzes)
+                print_info(f"Total Science quizzes (age 6-10): {total_science_quizzes}")
+                
+                # Check if we have at least 4 new Grade 2 quizzes
+                if total_science_quizzes >= 4:
+                    print_success(f"✅ Science quizzes available (found {total_science_quizzes}, expected at least 4)")
+                else:
+                    print_error(f"❌ Insufficient Science quizzes (expected at least 4, got {total_science_quizzes})")
+                    return False
+                
+                # Find Grade 2 specific quizzes
+                grade2_quizzes = []
+                found_expected = []
+                
+                for quiz in science_quizzes:
+                    quiz_id = quiz.get("quiz_id") or quiz.get("id")
+                    grade_level = quiz.get("grade_level") or quiz.get("grade")
+                    
+                    # Check if this is a Grade 2 quiz
+                    if grade_level == 2 or (quiz_id and any(expected in quiz_id for expected in expected_quizzes)):
+                        grade2_quizzes.append(quiz)
+                        
+                        # Check if it's one of our expected quizzes
+                        for expected_id in expected_quizzes:
+                            if quiz_id and expected_id in quiz_id:
+                                found_expected.append(expected_id)
+                                print_success(f"✅ Found expected quiz: {quiz_id} - {quiz.get('title_sq', 'N/A')}")
+                
+                print_info(f"Grade 2 Science quizzes found: {len(grade2_quizzes)}")
+                print_info(f"Expected quizzes found: {len(found_expected)}/{len(expected_quizzes)}")
+                
+                # Verify all 4 expected quizzes are present
+                missing_quizzes = [q for q in expected_quizzes if q not in found_expected]
+                if not missing_quizzes:
+                    print_success("✅ All 4 expected Grade 2 Science quizzes are present")
+                else:
+                    print_error(f"❌ Missing expected quizzes: {missing_quizzes}")
+                    return False
+                
+                # Test 2: Verify quiz structure for Grade 2 quizzes
+                print_info("Verifying quiz structure for Grade 2 Science quizzes...")
+                
+                structure_valid = True
+                for quiz in grade2_quizzes:
+                    quiz_id = quiz.get("quiz_id") or quiz.get("id")
+                    
+                    # Check required fields
+                    required_fields = ["title_sq", "title_en", "subject_id", "difficulty", "age_group", "questions"]
+                    missing_fields = [f for f in required_fields if f not in quiz or quiz[f] is None]
+                    
+                    if missing_fields:
+                        print_error(f"❌ Quiz {quiz_id} missing fields: {missing_fields}")
+                        structure_valid = False
+                        continue
+                    
+                    # Verify field values
+                    if quiz.get("subject_id") != "science":
+                        print_error(f"❌ Quiz {quiz_id} has wrong subject_id: {quiz.get('subject_id')}")
+                        structure_valid = False
+                    
+                    if quiz.get("difficulty") != "easy":
+                        print_error(f"❌ Quiz {quiz_id} has wrong difficulty: {quiz.get('difficulty')} (expected 'easy')")
+                        structure_valid = False
+                    
+                    if quiz.get("age_group") != "6-10":
+                        print_error(f"❌ Quiz {quiz_id} has wrong age_group: {quiz.get('age_group')} (expected '6-10')")
+                        structure_valid = False
+                    
+                    grade_level = quiz.get("grade_level") or quiz.get("grade")
+                    if grade_level != 2:
+                        print_warning(f"⚠ Quiz {quiz_id} grade_level: {grade_level} (expected 2)")
+                    
+                    # Check questions count (should be 8 for new quizzes)
+                    questions = quiz.get("questions", [])
+                    if len(questions) == 8:
+                        print_success(f"✅ Quiz {quiz_id} has correct number of questions: {len(questions)}")
+                    else:
+                        print_warning(f"⚠ Quiz {quiz_id} has {len(questions)} questions (expected 8)")
+                
+                if structure_valid:
+                    print_success("✅ All Grade 2 Science quizzes have proper structure")
+                else:
+                    print_error("❌ Some Grade 2 Science quizzes have structure issues")
+                    return False
+                
+                # Test 3: Verify question format for sample quiz
+                print_info("Verifying question format for 'Kafshët Rreth Nesh' quiz...")
+                
+                animals_quiz = None
+                for quiz in grade2_quizzes:
+                    quiz_id = quiz.get("quiz_id") or quiz.get("id")
+                    title = quiz.get("title_sq", "")
+                    if "science_grade2_animals" in (quiz_id or "") or "Kafshët Rreth Nesh" in title:
+                        animals_quiz = quiz
+                        break
+                
+                if animals_quiz:
+                    print_success(f"✅ Found 'Kafshët Rreth Nesh' quiz: {animals_quiz.get('quiz_id') or animals_quiz.get('id')}")
+                    
+                    questions = animals_quiz.get("questions", [])
+                    if questions:
+                        first_question = questions[0]
+                        
+                        # Check question structure
+                        required_q_fields = ["question_sq", "question_en", "options", "correct_answer", "explanation_sq", "explanation_en"]
+                        missing_q_fields = [f for f in required_q_fields if f not in first_question]
+                        
+                        if not missing_q_fields:
+                            print_success("✅ Questions have proper structure")
+                            
+                            # Check specific question content
+                            question_sq = first_question.get("question_sq", "")
+                            if "Ku jeton peshku?" in question_sq:
+                                print_success("✅ Found expected first question: 'Ku jeton peshku?'")
+                            else:
+                                print_info(f"First question: {question_sq}")
+                            
+                            # Check options
+                            options = first_question.get("options", [])
+                            expected_options = ["Në ujë", "Në tokë", "Në pemë", "Në ajër"]
+                            
+                            if len(options) == 4:
+                                print_success("✅ Question has 4 options")
+                                print_info(f"Options: {options}")
+                                
+                                # Check if expected options are present
+                                if all(opt in options for opt in expected_options):
+                                    print_success("✅ All expected options found")
+                                else:
+                                    print_info("Options differ from expected but structure is correct")
+                            else:
+                                print_error(f"❌ Expected 4 options, got {len(options)}")
+                                return False
+                            
+                            # Check correct_answer is integer
+                            correct_answer = first_question.get("correct_answer")
+                            if isinstance(correct_answer, int) and 0 <= correct_answer <= 3:
+                                print_success(f"✅ Correct answer is valid integer: {correct_answer}")
+                            else:
+                                print_error(f"❌ Invalid correct_answer: {correct_answer} (expected integer 0-3)")
+                                return False
+                                
+                        else:
+                            print_error(f"❌ Questions missing fields: {missing_q_fields}")
+                            return False
+                    else:
+                        print_error("❌ Animals quiz has no questions")
+                        return False
+                else:
+                    print_warning("⚠ Could not find 'Kafshët Rreth Nesh' quiz for detailed verification")
+                
+                # Test 4: Check total Science quiz count
+                print_info("Checking total Science quiz count...")
+                
+                response = requests.get(
+                    f"{BACKEND_URL}/quizzes",
+                    params={"subject_id": "science"},
+                    timeout=15
+                )
+                
+                if response.status_code == 200:
+                    all_science_quizzes = response.json()
+                    total_science = len(all_science_quizzes)
+                    print_info(f"Total Science quizzes (all ages): {total_science}")
+                    
+                    if total_science >= 16:  # 12 existing + 4 new = 16 minimum
+                        print_success(f"✅ Total Science quizzes sufficient: {total_science} (expected at least 16)")
+                    else:
+                        print_warning(f"⚠ Total Science quizzes: {total_science} (expected at least 16)")
+                
+                print_success("✅ Grade 2 Science Quizzes verification PASSED")
+                return True
+                
+            else:
+                print_error("Science quizzes response is not a list")
+                return False
+        else:
+            print_error(f"Science quizzes API failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+            
+    except Exception as e:
+        print_error(f"Grade 2 Science Quizzes test failed with exception: {str(e)}")
+        return False
+
+
 def run_all_tests():
     """Run all backend tests"""
     print(f"\n{BLUE}{'='*80}{RESET}")
@@ -1117,6 +1332,9 @@ def run_all_tests():
     print(f"{BLUE}{'='*80}{RESET}")
     
     results = {}
+    
+    # Run Grade 2 Science Quizzes test (CURRENT PRIORITY)
+    results["Grade 2 Science Quizzes"] = test_grade2_science_quizzes()
     
     # Run login system test first (URGENT PRIORITY)
     results["Login System"] = test_login_system()
