@@ -33,7 +33,7 @@ export default function SubjectQuizzes() {
         
         // Determine age group based on grade or use default
         const ageGroup = userData.grade <= 5 ? "6-10" : userData.grade <= 10 ? "11-14" : "15-18";
-        loadQuizzes(ageGroup);
+        loadQuizzes(ageGroup, userData);  // Pass userData to loadQuizzes
       } else {
         // No userId provided - redirect to login
         toast.error("Ju lutem bëni login!");
