@@ -106,7 +106,8 @@ export default function StudentDashboardClean() {
     if (quizCount >= 5) totalXP += 150;
 
     // Star Student
-    const overallAverageNum = parseFloat(overallAverage);
+    const overallAverageNum = gradesData.length > 0 ? 
+      parseFloat((gradesData.reduce((acc, g) => acc + g.grade_value, 0) / gradesData.length).toFixed(1)) : 0;
     newAchievements.star_student = overallAverageNum >= 4.0;
     if (overallAverageNum >= 4.0) totalXP += 200;
 
