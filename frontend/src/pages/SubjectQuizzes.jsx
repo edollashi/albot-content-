@@ -46,7 +46,7 @@ export default function SubjectQuizzes() {
     }
   };
 
-  const loadQuizzes = async (ageGroup) => {
+  const loadQuizzes = async (ageGroup, userData = null) => {
     try {
       // Load subject info
       const subjectRes = await axios.get(`${API}/subjects`, {
@@ -65,7 +65,8 @@ export default function SubjectQuizzes() {
       
       // Filter quizzes based on user's grade
       let filteredQuizzes = quizzesRes.data;
-      if (user && user.grade && user.grade <= 2) {
+      const currentUser = userData || user;
+      if (currentUser && currentUser.grade && (parseInt(currentUser.grade) <= 2 || currentUser.grade <= 2)) {
         // For Grade 1-2: Use WHITELIST approach for reliability
         // Only allow specific quiz_ids that are appropriate for very young students
         const grade2ApprovedQuizIds = [
