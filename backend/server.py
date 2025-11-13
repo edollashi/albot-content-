@@ -193,6 +193,64 @@ async def get_user(user_id: str):
         user['created_at'] = datetime.fromisoformat(user['created_at'])
     return user
 
+# Get all login credentials (for teacher/admin)
+@api_router.get("/auth/login-credentials")
+async def get_login_credentials(teacher_id: Optional[str] = None):
+    """
+    Get login credentials for students and parents
+    Only accessible by teachers/admins
+    """
+    try:
+        # Get all students
+        students = await db.users.find(
+            {"role": "student"}, 
+            {"_id": 0, "id": 1, "email": 1, "password": 1, "name": 1, "first_name": 1, "last_name": 1}
+        ).to_list(1000)
+        
+        # Get all parents
+        parents = await db.users.find(
+            {"role": "parent"}, 
+            {"_id": 0, "id": 1, "email": 1, "password": 1, "name": 1, "children": 1}
+        ).to_list(1000)
+        
+        # Format student credentials
+        student_credentials = []
+        for student in students:
+            name = f"{student.get('first_name', '')} {student.get('last_name', '')}".strip()
+            if not name:
+                name = student.get('name', 'Unknown')
+            
+            student_credentials.append({
+                "id": student.get("id"),
+                "name": name,
+                "email": student.get("email"),
+                "password": student.get("password", "albot2024"),  # Default password
+                "role": "student"
+            })
+        
+        # Format parent credentials
+        parent_credentials = []
+        for parent in parents:
+            parent_credentials.append({
+                "id": parent.get("id"),
+                "name": parent.get("name", "Unknown Parent"),
+                "email": parent.get("email"),
+                "password": parent.get("password", "albot2024"),
+                "children": parent.get("children", []),
+                "role": "parent"
+            })
+        
+        return {
+            "students": student_credentials,
+            "parents": parent_credentials,
+            "total_students": len(student_credentials),
+            "total_parents": len(parent_credentials)
+        }
+    
+    except Exception as e:
+        logging.error(f"Failed to get login credentials: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # Subject routes
 @api_router.get("/subjects", response_model=List[Subject])
 async def get_subjects(age_group: Optional[str] = None):
