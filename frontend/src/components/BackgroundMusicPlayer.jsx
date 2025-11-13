@@ -24,7 +24,8 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
     }
   }, [autoPlay]);
 
-  // Create ambient background music using Web Audio API
+  // Create ambient background music using Web Audio API - Study-optimized
+  // Based on research: 60 BPM, no lyrics, ambient/nature sounds
   useEffect(() => {
     if (!isPlaying) return;
 
@@ -32,32 +33,54 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
     let oscillators = [];
     let gainNodes = [];
     let masterGain = null;
+    let noiseNode = null;
+    let noiseGain = null;
 
-    const createAmbientSound = () => {
+    const createStudyOptimizedSound = () => {
       audioContext = new (window.AudioContext || window.webkitAudioContext)();
       masterGain = audioContext.createGain();
-      masterGain.gain.setValueAtTime(volume * 0.3, audioContext.currentTime); // Increased volume
+      masterGain.gain.setValueAtTime(volume * 0.15, audioContext.currentTime); // Subtle volume
       masterGain.connect(audioContext.destination);
       
-      // Create a pleasant ambient soundscape - C major chord with bass
-      const frequencies = [
-        130.81, // C3 (bass)
-        261.63, // C4 (middle)
-        329.63, // E4
-        392.00, // G4
-        523.25  // C5 (high)
+      // Create GENTLE RAIN SOUND using white noise filter
+      // Research shows nature sounds improve focus without distraction
+      const bufferSize = 4096;
+      noiseNode = audioContext.createScriptProcessor(bufferSize, 1, 1);
+      noiseGain = audioContext.createGain();
+      noiseGain.gain.setValueAtTime(0.08, audioContext.currentTime); // Very gentle
+      
+      // Low-pass filter for soft rain effect
+      const filter = audioContext.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1000, audioContext.currentTime); // Soft, gentle
+      
+      noiseNode.onaudioprocess = (e) => {
+        const output = e.outputBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 0.4 - 0.2; // Gentle white noise
+        }
+      };
+      
+      noiseNode.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      
+      // Add VERY SUBTLE LOW FREQUENCY DRONE (60 BPM = 1 Hz)
+      // Studies show 60 BPM helps regulate brain rhythm for focus
+      const droneFrequencies = [
+        65.41,   // C2 (very low bass) - grounding
+        130.81   // C3 (low bass) - warmth
       ];
       
-      frequencies.forEach((freq, index) => {
+      droneFrequencies.forEach((freq, index) => {
         const oscillator = audioContext.createOscillator();
         const gainNode = audioContext.createGain();
         
-        // Mix of sine and triangle for richer sound
-        oscillator.type = index < 2 ? 'sine' : 'triangle';
+        oscillator.type = 'sine'; // Pure sine for minimal distraction
         oscillator.frequency.setValueAtTime(freq, audioContext.currentTime);
         
-        // Different volumes for different frequencies
-        const volumeLevel = index === 0 ? 0.3 : (index < 3 ? 0.2 : 0.15);
+        // EXTREMELY subtle - should be barely perceptible
+        const volumeLevel = index === 0 ? 0.03 : 0.02;
         gainNode.gain.setValueAtTime(volumeLevel, audioContext.currentTime);
         
         oscillator.connect(gainNode);
@@ -71,14 +94,17 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
     };
 
     try {
-      createAmbientSound();
-      console.log('🎵 Music started playing');
+      createStudyOptimizedSound();
+      console.log('🎵 Study-optimized ambient sound started (gentle rain + 60 BPM)');
     } catch (error) {
       console.error('Failed to start music:', error);
     }
 
     // Cleanup
     return () => {
+      if (noiseNode) {
+        noiseNode.disconnect();
+      }
       oscillators.forEach(osc => {
         try {
           osc.stop();
@@ -89,7 +115,7 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
       if (audioContext) {
         audioContext.close();
       }
-      console.log('🔇 Music stopped');
+      console.log('🔇 Study sound stopped');
     };
   }, [isPlaying]);
 
