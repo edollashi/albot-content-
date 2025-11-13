@@ -946,6 +946,168 @@ def run_tech_quiz_tests():
     return result
 
 
+def test_login_system():
+    """Test Login System - URGENT: User Cannot Login"""
+    print_test_header("URGENT: Login System Testing - User Cannot Login")
+    
+    try:
+        # Test credentials from review request
+        test_credentials = [
+            ("aldi@student.albot.edu", "albot2024", "Aldi (Grade 2 Student)"),
+            ("aldi@student.albot.edu", "password123", "Aldi (Alternative Password)"),
+            ("ameis.levonja@student.albot.edu", "albot2024", "Ameis (Grade 2 Student)"),
+            ("ameis.levonja@student.albot.edu", "password123", "Ameis (Alternative Password)"),
+            ("teuta.molle@albot.edu", "albot2024", "Teuta (Teacher Demo)")
+        ]
+        
+        login_results = []
+        
+        for email, password, description in test_credentials:
+            print_info(f"Testing login: {description}")
+            print_info(f"  Email: {email}")
+            print_info(f"  Password: {password}")
+            
+            try:
+                login_data = {
+                    "email": email,
+                    "password": password
+                }
+                
+                response = requests.post(
+                    f"{BACKEND_URL}/auth/login",
+                    json=login_data,
+                    timeout=15
+                )
+                
+                print_info(f"  Status Code: {response.status_code}")
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    print_success(f"  ✅ LOGIN SUCCESS for {description}")
+                    
+                    # Check response structure
+                    if "access_token" in data and "user" in data:
+                        print_success(f"  ✅ Response has access_token and user data")
+                        user = data["user"]
+                        print_info(f"  User ID: {user.get('id', 'N/A')}")
+                        print_info(f"  Name: {user.get('first_name', 'N/A')} {user.get('last_name', 'N/A')}")
+                        print_info(f"  Role: {user.get('role', 'N/A')}")
+                        print_info(f"  Grade: {user.get('grade', 'N/A')}")
+                        login_results.append((description, True, "Success"))
+                    else:
+                        print_error(f"  ❌ Response missing access_token or user data")
+                        login_results.append((description, False, "Missing token/user data"))
+                        
+                elif response.status_code == 401:
+                    print_error(f"  ❌ LOGIN FAILED: 401 Unauthorized")
+                    try:
+                        error_data = response.json()
+                        error_detail = error_data.get("detail", "Unknown error")
+                        print_error(f"  Error: {error_detail}")
+                        login_results.append((description, False, f"401: {error_detail}"))
+                    except:
+                        print_error(f"  Error: Could not parse error response")
+                        login_results.append((description, False, "401: Parse error"))
+                        
+                elif response.status_code == 500:
+                    print_error(f"  ❌ LOGIN FAILED: 500 Internal Server Error")
+                    print_error(f"  Response: {response.text}")
+                    login_results.append((description, False, "500: Server error"))
+                    
+                else:
+                    print_error(f"  ❌ LOGIN FAILED: {response.status_code}")
+                    print_error(f"  Response: {response.text}")
+                    login_results.append((description, False, f"{response.status_code}: {response.text[:100]}"))
+                    
+            except requests.exceptions.Timeout:
+                print_error(f"  ❌ LOGIN FAILED: Request timeout")
+                login_results.append((description, False, "Timeout"))
+            except Exception as e:
+                print_error(f"  ❌ LOGIN FAILED: {str(e)}")
+                login_results.append((description, False, f"Exception: {str(e)}"))
+            
+            print()  # Add spacing between tests
+        
+        # Print summary of all login attempts
+        print_info("LOGIN TEST SUMMARY:")
+        print_info("=" * 60)
+        
+        successful_logins = 0
+        failed_logins = 0
+        
+        for description, success, message in login_results:
+            if success:
+                print_success(f"✅ {description}: {message}")
+                successful_logins += 1
+            else:
+                print_error(f"❌ {description}: {message}")
+                failed_logins += 1
+        
+        print_info(f"\nTotal: {successful_logins} successful, {failed_logins} failed")
+        
+        # Check for bcrypt issues
+        print_info("\nChecking for bcrypt/password hashing issues...")
+        
+        # Test if bcrypt warning is causing issues
+        try:
+            import bcrypt
+            print_info(f"bcrypt module version: {getattr(bcrypt, '__version__', 'Unknown')}")
+            
+            # Test basic bcrypt functionality
+            test_password = "test123"
+            hashed = bcrypt.hashpw(test_password.encode('utf-8'), bcrypt.gensalt())
+            verified = bcrypt.checkpw(test_password.encode('utf-8'), hashed)
+            
+            if verified:
+                print_success("✅ bcrypt basic functionality working")
+            else:
+                print_error("❌ bcrypt verification failed")
+                
+        except Exception as e:
+            print_error(f"❌ bcrypt test failed: {str(e)}")
+        
+        # Determine overall result
+        if successful_logins > 0:
+            print_success("✅ Login System test PARTIALLY PASSED - Some accounts work")
+            return True
+        else:
+            print_error("❌ Login System test FAILED - No accounts can login")
+            return False
+            
+    except Exception as e:
+        print_error(f"Login system test failed with exception: {str(e)}")
+        return False
+
+
+def run_login_tests():
+    """Run only the login system tests"""
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBOT EDU - URGENT LOGIN SYSTEM TESTING{RESET}")
+    print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
+    print(f"{BLUE}Issue: User Cannot Login to Application{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    result = test_login_system()
+    
+    # Print summary
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}LOGIN TEST SUMMARY{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    if result:
+        print(f"{GREEN}✓ Login System: PARTIALLY WORKING{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+        print(f"{GREEN}SOME LOGIN TESTS PASSED! ✅{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+    else:
+        print(f"{RED}✗ Login System: COMPLETELY BROKEN{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+        print(f"{RED}ALL LOGIN TESTS FAILED! ❌{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+    
+    return result
+
+
 def run_all_tests():
     """Run all backend tests"""
     print(f"\n{BLUE}{'='*80}{RESET}")
@@ -956,7 +1118,10 @@ def run_all_tests():
     
     results = {}
     
-    # Run tech quiz test first (priority)
+    # Run login system test first (URGENT PRIORITY)
+    results["Login System"] = test_login_system()
+    
+    # Run tech quiz test (priority)
     results["Technology & Coding Quiz System"] = test_tech_quiz_system()
     
     # Run existing tests
