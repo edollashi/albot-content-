@@ -66,6 +66,7 @@ function App() {
           <Route path="/quiz/:quizId" element={<QuizView />} />
           <Route path="/interactive-quiz/:quizId" element={<InteractiveQuizView />} />
           <Route path="/times-table-rock-stars" element={<TimesTableRockStars />} />
+          <Route path="/shop" element={<Shop />} />
           <Route path="/dashboard/:userId" element={<Dashboard />} />
           
           {/* Lesson Routes (MyMaths-style) */}
