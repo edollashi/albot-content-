@@ -56,11 +56,11 @@ def test_science_lessons():
             }
         ]
         
-        # Test 1: GET /api/enhanced-lessons?subject_id=science&grade=2
-        print_info("Testing GET /api/enhanced-lessons?subject_id=science&grade=2")
+        # Test 1: GET /api/school/enhanced-lessons?subject_id=science&grade=2
+        print_info("Testing GET /api/school/enhanced-lessons?subject_id=science&grade=2")
         
         response = requests.get(
-            f"{BACKEND_URL}/enhanced-lessons",
+            f"{BACKEND_URL}/school/enhanced-lessons",
             params={"subject_id": "science", "grade": 2},
             timeout=15
         )
