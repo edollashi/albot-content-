@@ -289,6 +289,53 @@ export default function StudentDashboardClean() {
           </Card>
         </div>
 
+        {/* Level Progress Section */}
+        <div className="mb-6">
+          <LevelProgress currentXP={userXP} level={userLevel} />
+        </div>
+
+        {/* Achievements Section */}
+        <Card className="mb-6 bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200">
+          <CardContent className="p-6">
+            <div className="flex items-center gap-3 mb-6">
+              <Award className="w-8 h-8 text-amber-600" />
+              <div>
+                <h3 className="text-2xl font-bold text-amber-900">Arritjet e Tua</h3>
+                <p className="text-sm text-amber-700">Çlironi medaljë të reja duke bërë kuize dhe duke mësuar!</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-6 justify-items-center">
+              <AchievementBadge type="perfect_score" earned={achievements.perfect_score} size="md" />
+              <AchievementBadge type="fast_learner" earned={achievements.fast_learner} size="md" />
+              <AchievementBadge type="star_student" earned={achievements.star_student} size="md" />
+              <AchievementBadge type="perfect_attendance" earned={achievements.perfect_attendance} size="md" />
+              <AchievementBadge type="quiz_master" earned={achievements.quiz_master} size="md" />
+              <AchievementBadge type="rising_star" earned={achievements.rising_star} size="md" />
+            </div>
+
+            {/* Achievement progress stats */}
+            <div className="mt-6 pt-6 border-t border-amber-200">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                <div>
+                  <div className="text-3xl font-bold text-amber-900">
+                    {Object.values(achievements).filter(a => a).length}/6
+                  </div>
+                  <div className="text-sm text-amber-700">Arritje të Fituara</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold text-purple-900">{userLevel}</div>
+                  <div className="text-sm text-purple-700">Niveli Aktual</div>
+                </div>
+                <div className="hidden sm:block">
+                  <div className="text-3xl font-bold text-green-900">{userXP}</div>
+                  <div className="text-sm text-green-700">Total XP</div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Attendance Details - Only show if there are absences */}
         {getAbsenceCount() > 0 && (
           <Card className="mb-6 border-red-200 bg-red-50">
