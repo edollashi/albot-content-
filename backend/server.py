@@ -348,6 +348,58 @@ async def submit_quiz(submission: QuizSubmission):
         "progress_id": progress.id
     }
 
+# Certificate Generation
+@api_router.post("/generate-certificate")
+async def generate_certificate(request: dict):
+    """Generate PDF certificate for quiz completion"""
+    from certificate_generator import CertificateGenerator
+    from fastapi.responses import Response
+    
+    try:
+        # Extract data from request
+        student_name = request.get("student_name")
+        quiz_title = request.get("quiz_title")
+        score = request.get("score", 0)
+        organization_name = request.get("organization_name", "ALBOT EDU")
+        completion_date_str = request.get("completion_date")
+        
+        # Parse completion date
+        if completion_date_str:
+            completion_date = datetime.fromisoformat(completion_date_str.replace('Z', '+00:00'))
+        else:
+            completion_date = datetime.now(timezone.utc)
+        
+        # Initialize certificate generator
+        cert_generator = CertificateGenerator(fonts_path="fonts")
+        
+        # Generate certificate
+        pdf_bytes = cert_generator.generate_certificate_to_bytes(
+            student_name=student_name,
+            quiz_title=quiz_title,
+            score=score,
+            organization_name=organization_name,
+            completion_date=completion_date
+        )
+        
+        # Create filename
+        filename = f"Certificate_{student_name.replace(' ', '_')}_{int(completion_date.timestamp())}.pdf"
+        
+        # Return PDF file for download
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f"attachment; filename={filename}"
+            }
+        )
+    
+    except Exception as e:
+        logging.error(f"Certificate generation failed: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to generate certificate: {str(e)}"
+        )
+
 # AI Feedback
 @api_router.post("/ai-feedback")
 async def get_feedback(request: AIFeedbackRequest):
