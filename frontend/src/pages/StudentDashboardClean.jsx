@@ -78,11 +78,68 @@ export default function StudentDashboardClean() {
         console.log('Recommendations loaded:', recs);
         setRecommendations(recs);
       }
+
+      // Recalculate achievements after data loads
+      recalculateAchievements();
     } catch (error) {
       console.error("Error loading student data:", error);
       toast.error("Gabim në ngarkimin e të dhënave");
     }
     setLoading(false);
+  };
+
+  // Helper to recalculate achievements (called after data loads)
+  const recalculateAchievements = () => {
+    if (gradesData.length === 0 && attendanceData.length === 0) return;
+    
+    const newAchievements = { ...achievements };
+    let totalXP = 0;
+
+    // Perfect Score
+    const hasPerfectScore = gradesData.some(g => g.grade_value === 5.0);
+    newAchievements.perfect_score = hasPerfectScore;
+    if (hasPerfectScore) totalXP += 100;
+
+    // Fast Learner
+    const quizCount = gradesData.length;
+    newAchievements.fast_learner = quizCount >= 5;
+    if (quizCount >= 5) totalXP += 150;
+
+    // Star Student
+    const overallAverageNum = parseFloat(overallAverage);
+    newAchievements.star_student = overallAverageNum >= 4.0;
+    if (overallAverageNum >= 4.0) totalXP += 200;
+
+    // Perfect Attendance
+    const absenceCount = getAbsenceCount();
+    newAchievements.perfect_attendance = absenceCount === 0 && getTotalDays() > 0;
+    if (newAchievements.perfect_attendance) totalXP += 250;
+
+    // Quiz Master
+    newAchievements.quiz_master = quizCount >= 10;
+    if (quizCount >= 10) totalXP += 300;
+
+    // Rising Star
+    if (gradesData.length >= 3) {
+      const recentGrades = gradesData.slice(-3);
+      const olderGrades = gradesData.slice(0, -3);
+      if (olderGrades.length > 0) {
+        const recentAvg = recentGrades.reduce((sum, g) => sum + g.grade_value, 0) / recentGrades.length;
+        const olderAvg = olderGrades.reduce((sum, g) => sum + g.grade_value, 0) / olderGrades.length;
+        newAchievements.rising_star = recentAvg > olderAvg;
+        if (newAchievements.rising_star) totalXP += 175;
+      }
+    }
+
+    // Additional XP
+    totalXP += quizCount * 20;
+
+    // Calculate level
+    const calculatedLevel = Math.floor(totalXP / 100) + 1;
+
+    setAchievements(newAchievements);
+    setUserXP(totalXP);
+    setUserLevel(calculatedLevel);
   };
 
   const handleLogout = () => {
