@@ -65,27 +65,49 @@ export default function SubjectQuizzes() {
       
       // Filter quizzes based on user's grade
       let filteredQuizzes = quizzesRes.data;
-      if (user && user.grade && user.grade <= 3) {
-        // For Grade 1-3 students, only show quizzes specifically for their grade level
-        // Exclude quizzes with large numbers (3-digit, 5-digit) that are too advanced
+      if (user && user.grade && user.grade <= 2) {
+        // For Grade 1-2 students, be very selective - only basic arithmetic
+        // Prioritize quizzes with grade_level field matching their grade
         filteredQuizzes = quizzesRes.data.filter(quiz => {
           // First check difficulty
           const isEasyOrBeginner = quiz.difficulty === 'easy' || quiz.difficulty === 'beginner';
           if (!isEasyOrBeginner) return false;
           
-          // Check if quiz has grade_level field matching current grade
+          // Strongly prefer quizzes marked for this grade level
           if (quiz.grade_level === user.grade) {
             return true;
           }
           
-          // Exclude quizzes with advanced content
+          // For Grade 1-2, only allow very basic topics
+          const title = (quiz.title_sq || quiz.title_en || '').toLowerCase();
+          const quiz_id = quiz.quiz_id || '';
+          
+          // Exclude anything too advanced for Grade 2
+          const isAdvanced = 
+            title.includes('3-shifrorë') ||       // 3-digit numbers
+            title.includes('5-shifrorë') ||       // 5-digit numbers
+            title.includes('bartje') ||           // carrying/borrowing
+            title.includes('shumëzim') ||         // multiplication (too early)
+            title.includes('shumëfishim') ||      // multiplication
+            title.includes('pjesëtim') ||         // division (too early)
+            title.includes('rrumbullakosje') ||   // rounding (too advanced)
+            title.includes('sipërfaqja') ||       // area (too advanced)
+            title.includes('perimetri') ||        // perimeter (too advanced)
+            quiz_id.includes('quick');            // quick math drills (may be too fast)
+          
+          return !isAdvanced;
+        });
+        console.log(`Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} basic quizzes for Grade ${user.grade}`);
+      } else if (user && user.grade && user.grade === 3) {
+        // For Grade 3, allow easy quizzes but still exclude very advanced ones
+        filteredQuizzes = quizzesRes.data.filter(quiz => {
+          const isEasyOrBeginner = quiz.difficulty === 'easy' || quiz.difficulty === 'beginner';
+          if (!isEasyOrBeginner) return false;
+          
           const title = (quiz.title_sq || quiz.title_en || '').toLowerCase();
           const isAdvanced = 
-            title.includes('3-shifrorë') ||  // 3-digit numbers
-            title.includes('5-shifrorë') ||  // 5-digit numbers
-            title.includes('bartje') ||       // carrying/borrowing
-            title.includes('shumëfishim') ||  // multiplication (for Grade 2)
-            title.includes('pjesëtim');       // division (for Grade 2)
+            title.includes('5-shifrorë') ||       // 5-digit numbers
+            title.includes('bartje');             // carrying/borrowing
           
           return !isAdvanced;
         });
