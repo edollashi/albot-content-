@@ -424,6 +424,9 @@ export default function InteractiveQuizView() {
           )}
         </CardContent>
       </Card>
+
+      {/* Background Music Player */}
+      {!quizCompleted && <BackgroundMusicPlayer autoPlay={false} />}
     </div>
   );
 }
