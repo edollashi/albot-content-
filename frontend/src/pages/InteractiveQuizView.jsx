@@ -131,52 +131,119 @@ export default function InteractiveQuizView() {
   // Completion Screen
   if (quizCompleted) {
     const percentage = Math.round((score / quiz.questions.length) * 100);
-    const message = percentage >= 80 ? "🎉 Fantastike!" : percentage >= 60 ? "👍 Shumë mirë!" : "💪 Vazhdo të mësosh!";
+    const isPerfect = percentage === 100;
+    const isGreat = percentage >= 80;
+    const isGood = percentage >= 60;
+    
+    const message = isPerfect ? "🏆 PERFEKT!" : isGreat ? "🎉 Fantastike!" : isGood ? "👍 Shumë mirë!" : "💪 Vazhdo të mësosh!";
+    const emoji = isPerfect ? "🏆" : isGreat ? "🎊" : isGood ? "🌟" : "💪";
     
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100 p-4 flex items-center justify-center">
-        <Card className="max-w-2xl w-full shadow-2xl">
-          <CardContent className="pt-8 pb-8 text-center">
-            <div className="text-9xl mb-6 animate-bounce">🎊</div>
-            <h2 className="text-4xl font-bold mb-4 text-purple-600">{message}</h2>
-            <p className="text-2xl text-gray-700 mb-8">Mbarove kuizin!</p>
+      <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100 p-4 flex items-center justify-center relative overflow-hidden">
+        {/* Background sparkles */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {[...Array(20)].map((_, i) => (
+            <div 
+              key={i}
+              className="absolute animate-sparkle"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                fontSize: `${20 + Math.random() * 40}px`,
+                animationDelay: `${Math.random() * 2}s`
+              }}
+            >
+              ⭐
+            </div>
+          ))}
+        </div>
+
+        {/* Confetti for great performance */}
+        {isGreat && (
+          <Confetti
+            width={window.innerWidth}
+            height={window.innerHeight}
+            recycle={true}
+            numberOfPieces={100}
+            gravity={0.2}
+          />
+        )}
+
+        <Card className="max-w-3xl w-full shadow-2xl animate-bounce-in relative z-10">
+          <CardContent className="pt-10 pb-10 text-center">
+            {/* Trophy/Star animation */}
+            <div className="text-9xl mb-6 animate-float">{emoji}</div>
             
-            <div className="grid grid-cols-3 gap-4 mb-8">
-              <div className="bg-yellow-50 rounded-xl p-6 border-2 border-yellow-200">
-                <div className="text-5xl mb-2">🪙</div>
-                <div className="text-3xl font-bold text-yellow-600">{coins}</div>
-                <div className="text-sm text-gray-600">Monedha</div>
+            {/* Message with gradient text */}
+            <h2 className="text-5xl font-bold mb-4 gradient-text">{message}</h2>
+            <p className="text-2xl text-gray-700 mb-2">Mbarove kuizin:</p>
+            <p className="text-3xl font-bold text-purple-600 mb-8">{quiz.title_sq}</p>
+            
+            {/* Stats cards with animations */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-8 border-4 border-yellow-300 shadow-xl transform hover:scale-105 transition-all">
+                <div className="text-6xl mb-3 coin-flip">🪙</div>
+                <div className="text-4xl font-bold text-yellow-700">{coins}</div>
+                <div className="text-base text-yellow-600 font-semibold mt-2">Monedha fituar</div>
               </div>
-              <div className="bg-green-50 rounded-xl p-6 border-2 border-green-200">
-                <div className="text-5xl mb-2">✅</div>
-                <div className="text-3xl font-bold text-green-600">{score}/{quiz.questions.length}</div>
-                <div className="text-sm text-gray-600">Të sakta</div>
+              
+              <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 border-4 border-green-300 shadow-xl transform hover:scale-105 transition-all">
+                <div className="text-6xl mb-3">✅</div>
+                <div className="text-4xl font-bold text-green-700">{score}/{quiz.questions.length}</div>
+                <div className="text-base text-green-600 font-semibold mt-2">Përgjigje të sakta</div>
               </div>
-              <div className="bg-purple-50 rounded-xl p-6 border-2 border-purple-200">
-                <div className="text-5xl mb-2">📊</div>
-                <div className="text-3xl font-bold text-purple-600">{percentage}%</div>
-                <div className="text-sm text-gray-600">Përqindje</div>
+              
+              <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 border-4 border-purple-300 shadow-xl transform hover:scale-105 transition-all">
+                <div className="text-6xl mb-3">📊</div>
+                <div className="text-4xl font-bold text-purple-700">{percentage}%</div>
+                <div className="text-base text-purple-600 font-semibold mt-2">Përqindje suksesi</div>
               </div>
             </div>
 
-            <div className="flex gap-4 justify-center">
+            {/* Achievement badge for great performance */}
+            {isGreat && (
+              <div className="mb-8 p-6 bg-gradient-to-r from-amber-100 to-amber-200 rounded-2xl border-4 border-amber-400 animate-pulse-glow">
+                <div className="flex items-center justify-center gap-4">
+                  <Award className="w-12 h-12 text-amber-600" />
+                  <div className="text-left">
+                    <div className="text-2xl font-bold text-amber-800">
+                      {isPerfect ? "Arritje e Përsosur! 🏆" : "Arritje e Shkëlqyer! ⭐"}
+                    </div>
+                    <div className="text-amber-700">
+                      {isPerfect ? "100% - Ti je kampion!" : "Mbi 80% - Shumë mirë!"}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Action buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg"
-                onClick={() => navigate('/subjects')}
-                className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-8"
+                onClick={() => navigate(-1)}
+                className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-10 py-6 text-xl font-bold shadow-xl transform hover:scale-105 transition-all"
               >
-                <Home className="w-5 h-5 mr-2" />
-                Kthehu në Lëndë
+                <Home className="w-6 h-6 mr-2" />
+                Kthehu në Kuize
               </Button>
               <Button 
                 size="lg"
                 variant="outline"
                 onClick={() => window.location.reload()}
-                className="px-8"
+                className="px-10 py-6 text-xl font-bold border-2 hover:bg-gray-50 transform hover:scale-105 transition-all"
               >
-                Përsërit Kuizin
+                🔄 Përsërit Kuizin
               </Button>
             </div>
+
+            {/* Motivational message */}
+            <p className="mt-8 text-lg text-gray-600 italic">
+              {isPerfect ? "🌟 Ti je yll! Vazhdo kështu!" : 
+               isGreat ? "💫 Po bën përparim të shkëlqyer!" :
+               isGood ? "📈 Vazhdo të mësosh, po përmirësohesh!" :
+               "💪 Mos u dorëzo! Çdo përpjekje të çon më afër suksesit!"}
+            </p>
           </CardContent>
         </Card>
       </div>
