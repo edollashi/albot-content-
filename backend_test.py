@@ -1108,6 +1108,260 @@ def run_login_tests():
     return result
 
 
+def test_grade2_science_lessons():
+    """Test Grade 2 Science Lessons - Verification of 3 new interactive lessons"""
+    print_test_header("Grade 2 Science Lessons - Verification of 3 New Interactive Lessons")
+    
+    try:
+        # Expected Grade 2 Science lessons from review request
+        expected_lessons = [
+            {
+                "lesson_id": "science_klasa2_kafshet",
+                "title_sq": "Kafshët Rreth Nesh",
+                "slides": 12
+            },
+            {
+                "lesson_id": "science_klasa2_bimet", 
+                "title_sq": "Bimët Rreth Nesh",
+                "slides": 10
+            },
+            {
+                "lesson_id": "science_klasa2_trupi",
+                "title_sq": "Trupi Ynë dhe Shqisat", 
+                "slides": 12
+            }
+        ]
+        
+        # Test 1: GET /api/enhanced-lessons?subject_id=science&grade=2
+        print_info("Testing GET /api/enhanced-lessons?subject_id=science&grade=2 - Science lessons for Grade 2")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/enhanced-lessons",
+            params={"subject_id": "science", "grade": 2},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            science_lessons = response.json()
+            print_success("Enhanced lessons API endpoint accessible")
+            
+            if isinstance(science_lessons, list):
+                total_lessons = len(science_lessons)
+                print_info(f"Total Science lessons (Grade 2): {total_lessons}")
+                
+                # Check if we have the 3 expected lessons
+                if total_lessons >= 3:
+                    print_success(f"✅ Science lessons available (found {total_lessons}, expected 3)")
+                else:
+                    print_error(f"❌ Insufficient Science lessons (expected 3, got {total_lessons})")
+                    return False
+                
+                # Verify each expected lesson is present
+                found_lessons = []
+                total_slides = 0
+                
+                for expected in expected_lessons:
+                    lesson_found = False
+                    for lesson in science_lessons:
+                        lesson_id = lesson.get("lesson_id") or lesson.get("id")
+                        title_sq = lesson.get("title_sq", "")
+                        
+                        if (lesson_id == expected["lesson_id"] or 
+                            expected["lesson_id"] in (lesson_id or "") or
+                            expected["title_sq"] in title_sq):
+                            
+                            lesson_found = True
+                            found_lessons.append(lesson)
+                            
+                            # Count slides
+                            slides = lesson.get("slides", [])
+                            slide_count = len(slides)
+                            total_slides += slide_count
+                            
+                            print_success(f"✅ Found lesson: {lesson_id} - {title_sq}")
+                            print_info(f"   Slides: {slide_count} (expected ~{expected['slides']})")
+                            
+                            # Verify lesson structure
+                            required_fields = ["lesson_id", "title_sq", "subject_id", "grade", "difficulty", "slides"]
+                            missing_fields = [f for f in required_fields if f not in lesson]
+                            
+                            if not missing_fields:
+                                print_success(f"   ✅ Lesson has all required fields")
+                            else:
+                                print_error(f"   ❌ Lesson missing fields: {missing_fields}")
+                                return False
+                            
+                            # Verify field values
+                            if lesson.get("subject_id") != "science":
+                                print_error(f"   ❌ Wrong subject_id: {lesson.get('subject_id')} (expected 'science')")
+                                return False
+                            
+                            if lesson.get("grade") != 2:
+                                print_error(f"   ❌ Wrong grade: {lesson.get('grade')} (expected 2)")
+                                return False
+                            
+                            if lesson.get("difficulty") != "beginner":
+                                print_error(f"   ❌ Wrong difficulty: {lesson.get('difficulty')} (expected 'beginner')")
+                                return False
+                            
+                            break
+                    
+                    if not lesson_found:
+                        print_error(f"❌ Missing expected lesson: {expected['lesson_id']} - {expected['title_sq']}")
+                        return False
+                
+                print_success(f"✅ All 3 expected Science lessons found")
+                print_info(f"Total slides across all lessons: {total_slides} (expected ~34)")
+                
+                if total_slides >= 30:  # Allow some flexibility
+                    print_success(f"✅ Total slide count acceptable: {total_slides}")
+                else:
+                    print_warning(f"⚠ Total slides lower than expected: {total_slides} (expected ~34)")
+                
+                # Test 2: Verify slide types and structure
+                print_info("Verifying slide types and structure...")
+                
+                for lesson in found_lessons:
+                    lesson_id = lesson.get("lesson_id") or lesson.get("id")
+                    slides = lesson.get("slides", [])
+                    
+                    if not slides:
+                        print_error(f"❌ Lesson {lesson_id} has no slides")
+                        return False
+                    
+                    teaching_slides = 0
+                    question_slides = 0
+                    
+                    for slide in slides:
+                        slide_type = slide.get("type")
+                        
+                        if slide_type == "teaching":
+                            teaching_slides += 1
+                            # Verify teaching slide structure
+                            if "title_sq" in slide and "content_sq" in slide:
+                                pass  # Good structure
+                            else:
+                                print_error(f"❌ Teaching slide missing title_sq or content_sq in {lesson_id}")
+                                return False
+                                
+                        elif slide_type == "question":
+                            question_slides += 1
+                            # Verify question slide structure
+                            required_q_fields = ["question_sq", "options", "correct_answer"]
+                            missing_q_fields = [f for f in required_q_fields if f not in slide]
+                            
+                            if missing_q_fields:
+                                print_error(f"❌ Question slide missing fields {missing_q_fields} in {lesson_id}")
+                                return False
+                            
+                            # Verify options array
+                            options = slide.get("options", [])
+                            if not isinstance(options, list) or len(options) < 2:
+                                print_error(f"❌ Invalid options array in question slide in {lesson_id}")
+                                return False
+                    
+                    print_success(f"   ✅ {lesson_id}: {teaching_slides} teaching slides, {question_slides} question slides")
+                
+                # Test 3: Sample lesson check - "Kafshët Rreth Nesh"
+                print_info("Detailed verification of 'Kafshët Rreth Nesh' lesson...")
+                
+                animals_lesson = None
+                for lesson in found_lessons:
+                    lesson_id = lesson.get("lesson_id") or lesson.get("id")
+                    title_sq = lesson.get("title_sq", "")
+                    
+                    if ("kafshet" in (lesson_id or "").lower() or 
+                        "kafshët" in title_sq.lower()):
+                        animals_lesson = lesson
+                        break
+                
+                if animals_lesson:
+                    print_success(f"✅ Found 'Kafshët Rreth Nesh' lesson for detailed check")
+                    
+                    slides = animals_lesson.get("slides", [])
+                    if len(slides) >= 10:  # Should be ~12 but allow flexibility
+                        print_success(f"✅ Lesson has sufficient slides: {len(slides)}")
+                    else:
+                        print_warning(f"⚠ Lesson has fewer slides than expected: {len(slides)}")
+                    
+                    # Check first slide is intro (teaching type)
+                    if slides:
+                        first_slide = slides[0]
+                        if first_slide.get("type") == "teaching":
+                            print_success("✅ First slide is teaching type (intro)")
+                        else:
+                            print_warning(f"⚠ First slide type: {first_slide.get('type')} (expected 'teaching')")
+                    
+                    # Look for expected question content
+                    found_animal_question = False
+                    for slide in slides:
+                        if slide.get("type") == "question":
+                            question_sq = slide.get("question_sq", "")
+                            if "kafshë" in question_sq.lower() and ("shtëpi" in question_sq.lower() or "kemi" in question_sq.lower()):
+                                print_success(f"✅ Found expected animal question: {question_sq}")
+                                found_animal_question = True
+                                break
+                    
+                    if not found_animal_question:
+                        print_info("Expected animal question not found, but lesson structure is valid")
+                    
+                    # Check for summary slide at end
+                    if slides:
+                        last_slide = slides[-1]
+                        title = last_slide.get("title_sq", "").lower()
+                        content = last_slide.get("content_sq", "").lower()
+                        
+                        if ("përmbledhje" in title or "përfundim" in title or 
+                            "përmbledhje" in content or "mësuam" in content):
+                            print_success("✅ Found summary slide at end")
+                        else:
+                            print_info("Summary slide not clearly identified, but structure is valid")
+                
+                else:
+                    print_warning("⚠ Could not find 'Kafshët Rreth Nesh' lesson for detailed verification")
+                
+                # Test 4: Test individual lesson endpoints
+                print_info("Testing individual lesson endpoints...")
+                
+                for lesson in found_lessons:
+                    lesson_id = lesson.get("lesson_id") or lesson.get("id")
+                    
+                    response = requests.get(
+                        f"{BACKEND_URL}/enhanced-lessons/{lesson_id}",
+                        timeout=15
+                    )
+                    
+                    if response.status_code == 200:
+                        individual_lesson = response.json()
+                        print_success(f"✅ Individual lesson endpoint working: {lesson_id}")
+                        
+                        # Verify it's the same lesson
+                        if individual_lesson.get("lesson_id") == lesson_id:
+                            print_success(f"   ✅ Lesson data matches")
+                        else:
+                            print_warning(f"   ⚠ Lesson ID mismatch")
+                    else:
+                        print_error(f"❌ Individual lesson endpoint failed for {lesson_id}: {response.status_code}")
+                        return False
+                
+                print_success("✅ Grade 2 Science Lessons verification PASSED")
+                return True
+                
+            else:
+                print_error("Enhanced lessons response is not a list")
+                return False
+        else:
+            print_error(f"Enhanced lessons API failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+            
+    except Exception as e:
+        print_error(f"Grade 2 Science Lessons test failed with exception: {str(e)}")
+        return False
+
+
 def test_grade2_science_quizzes():
     """Test Grade 2 Science Quizzes - Verification of 4 new quizzes"""
     print_test_header("Grade 2 Science Quizzes - Verification of 4 New Quizzes")
