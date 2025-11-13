@@ -66,11 +66,30 @@ export default function SubjectQuizzes() {
       // Filter quizzes based on user's grade
       let filteredQuizzes = quizzesRes.data;
       if (user && user.grade && user.grade <= 3) {
-        // For young students (Grade 1-3), only show EASY quizzes
-        filteredQuizzes = quizzesRes.data.filter(quiz => 
-          quiz.difficulty === 'easy' || quiz.difficulty === 'beginner'
-        );
-        console.log(`Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} easy quizzes for Grade ${user.grade}`);
+        // For Grade 1-3 students, only show quizzes specifically for their grade level
+        // Exclude quizzes with large numbers (3-digit, 5-digit) that are too advanced
+        filteredQuizzes = quizzesRes.data.filter(quiz => {
+          // First check difficulty
+          const isEasyOrBeginner = quiz.difficulty === 'easy' || quiz.difficulty === 'beginner';
+          if (!isEasyOrBeginner) return false;
+          
+          // Check if quiz has grade_level field matching current grade
+          if (quiz.grade_level === user.grade) {
+            return true;
+          }
+          
+          // Exclude quizzes with advanced content
+          const title = (quiz.title_sq || quiz.title_en || '').toLowerCase();
+          const isAdvanced = 
+            title.includes('3-shifrorë') ||  // 3-digit numbers
+            title.includes('5-shifrorë') ||  // 5-digit numbers
+            title.includes('bartje') ||       // carrying/borrowing
+            title.includes('shumëfishim') ||  // multiplication (for Grade 2)
+            title.includes('pjesëtim');       // division (for Grade 2)
+          
+          return !isAdvanced;
+        });
+        console.log(`Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} age-appropriate quizzes for Grade ${user.grade}`);
       }
       
       setQuizzes(filteredQuizzes);
