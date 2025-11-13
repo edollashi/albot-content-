@@ -70,6 +70,7 @@ function App() {
           <Route path="/times-table-rock-stars" element={<TimesTableRockStars />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
+          <Route path="/stats" element={<DetailedStats />} />
           <Route path="/dashboard/:userId" element={<Dashboard />} />
           
           {/* Lesson Routes (MyMaths-style) */}
