@@ -551,7 +551,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Authentication System - Login API"
+    - "Grade 2 Science Quizzes - New Quiz Creation"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
