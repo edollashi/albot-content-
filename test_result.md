@@ -563,6 +563,7 @@ metadata:
 
 test_plan:
   current_focus:
+    - "Grade 2 Science Lessons - Interactive MyMaths-Style Lessons"
     - "Grade 2 Science Quizzes - New Quiz Creation"
   stuck_tasks: []
   test_all: false
