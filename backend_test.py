@@ -1919,6 +1919,9 @@ def run_review_requested_tests():
     
     results = {}
     
+    # PRIORITY TEST: Grade 2 Math Quizzes Data Format Fix (CRITICAL)
+    results["Grade 2 Math Quizzes Data Format Fix"] = test_grade2_math_quizzes_format()
+    
     # Run the new ALBOT EDU features tests
     new_features_results = run_new_albot_edu_tests()
     results.update(new_features_results)
