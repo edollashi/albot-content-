@@ -70,20 +70,30 @@ export default function SubjectQuizzes() {
         // For Grade 1-2: Use WHITELIST approach for reliability
         // Only allow specific quiz_ids that are appropriate for very young students
         const grade2ApprovedQuizIds = [
-          // MATH - Grade 2 specific quizzes
+          // MATH - Grade 2 basic arithmetic
           'math_grade2_addition_20',
           'math_grade2_subtraction_20',
           'math_grade2_addition_100',
-          // MATH - Basic foundational topics suitable for Grade 2
+          'math_grade2_odd_even',        // Numrat Tek dhe Çift
+          'math_grade2_compare',         // Krahasimi i Numrave
+          'math_grade2_place_value',     // Njësitë dhe Dhjetëshet
+          'math_grade2_word_problems',   // Probleme të Thjeshta
+          'math_grade2_skip_counting',   // Numërimi me Hapa
+          // MATH - Basic foundational topics
           'math_4_u5_q1',  // Matjet - Gjatësia
           'math_4_u6_q1',  // Matjet - Masa
           'math_4_u7_q1',  // Matja e Kohës
           'math_4_u8_q1',  // Figurat Gjeometrike
-          // SCIENCE - Grade 2 specific quizzes
-          'science_grade2_animals',    // Kafshët Rreth Nesh
-          'science_grade2_plants',     // Bimët Rreth Nesh
-          'science_grade2_body',       // Trupi Ynë
-          'science_grade2_seasons'     // Stinët dhe Moti
+          // SCIENCE - Grade 2 nature & animals
+          'science_grade2_animals',      // Kafshët Rreth Nesh
+          'science_grade2_plants',       // Bimët Rreth Nesh
+          'science_grade2_body',         // Trupi Ynë
+          'science_grade2_seasons',      // Stinët dhe Moti
+          'science_grade2_water',        // Uji
+          'science_grade2_food_health',  // Ushqimi dhe Shëndeti
+          'science_grade2_environment',  // Mjedisi dhe Pastrimi
+          'science_grade2_day_night',    // Dita dhe Nata
+          'science_grade2_senses'        // Shqisat Tona
         ];
         
         filteredQuizzes = quizzesRes.data.filter(quiz => {
