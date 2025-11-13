@@ -144,8 +144,8 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
         <Music className="w-6 h-6 text-white animate-pulse" />
         
         {/* Status Text */}
-        <div className="text-white text-sm font-medium min-w-[80px]">
-          {isPlaying ? "🎵 Duke luajtur" : "🔇 E fikur"}
+        <div className="text-white text-sm font-medium min-w-[100px]">
+          {isPlaying ? "🌧️ Shi i lehtë" : "🔇 Pa tingull"}
         </div>
         
         {/* Toggle Button - Large and obvious */}
