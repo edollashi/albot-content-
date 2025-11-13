@@ -1164,6 +1164,14 @@ try:
 except Exception as e:
     logging.error(f"Failed to load DiasporaHub routes: {e}")
 
+# Include Coins & Shop routes
+try:
+    from routes_coins_shop import router as coins_shop_router
+    api_router.include_router(coins_shop_router, prefix="/coins-shop", tags=["coins-shop"])
+    logging.info("✅ Coins & Shop routes loaded successfully")
+except Exception as e:
+    logging.error(f"Failed to load coins & shop routes: {e}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
