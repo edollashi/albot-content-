@@ -5,7 +5,7 @@ import { API } from "../App";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
-import { Users, BookOpen, Award, TrendingUp, Plus, School, BarChart3, Calendar, MessageCircle } from "lucide-react";
+import { Users, BookOpen, Award, TrendingUp, Plus, School, BarChart3, Calendar, MessageCircle, UserCheck } from "lucide-react";
 import { toast } from "sonner";
 import AttendanceLineChart from "../components/charts/AttendanceLineChart";
 import GradeBarChart from "../components/charts/GradeBarChart";
