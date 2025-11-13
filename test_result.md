@@ -336,6 +336,18 @@ frontend:
         agent: "main"
         comment: "✅ ABSENCES TRACKING ADDED - Enhanced parent dashboard with detailed absence information as requested by user. New features: (1) Absence Card in stats overview - Shows X/30 absences with color coding (red for absences, green for perfect attendance), displays attendance percentage, (2) Detailed Attendance Panel in right column - Shows total days, absences count, attendance percentage in large format, (3) Absence Dates List - When child has absences, displays specific dates in red-highlighted section, (4) Perfect Attendance Message - When no absences, shows green congratulatory message with emoji. System dynamically updates based on selected child. Verified working with screenshots showing both scenarios (Andi: 2 absences, Sara: 0 absences)."
 
+  - task: "Grade 2 Math Quizzes - Data Format Fix"
+    implemented: true
+    working: true
+    file: "/app/backend/create_grade2_math_quizzes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "✅ CRITICAL BUG FIXED - User reported old difficult demo quizzes still showing for Grade 2 students instead of new easy quizzes. Root cause identified: Database had correct_answer stored as string values (e.g., '8') instead of integer indices (e.g., 0). Frontend InteractiveQuizView.jsx expects correct_answer to be integer index to match options array. Fix: Re-ran create_grade2_math_quizzes.py script which deletes old quizzes and inserts new ones with correct format. Verified all 3 Grade 2 quizzes now have correct_answer as integer type (0, 1, 2, 3). Quizzes affected: (1) Mbledhja deri në 20, (2) Zbritja deri në 20, (3) Mbledhja deri në 100. All are difficulty='easy', age_group='6-10', grade_level=2. SubjectQuizzes.jsx filters to show only easy/beginner quizzes for Grade 1-3 students."
+
   - task: "Times Table Rock Stars - Multiple Table Selection"
     implemented: true
     working: true
