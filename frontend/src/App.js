@@ -44,7 +44,7 @@ import TeacherMessages from "./pages/TeacherMessages";
 import TeacherMainDashboard from "./pages/TeacherMainDashboard";
 import { Toaster } from "./components/ui/sonner";
 
-const BACKEND_URL = "https://albot-engage.preview.emergentagent.com";
+const BACKEND_URL = "https://albot-edu-dashboard.preview.emergentagent.com";
 export const API = `${BACKEND_URL}/api`;
 
 function App() {

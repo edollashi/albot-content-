@@ -11,7 +11,7 @@ import {
   CheckCircle, XCircle, Clock, Zap, Brain
 } from "lucide-react";
 
-const BACKEND_URL = "https://albot-engage.preview.emergentagent.com";
+const BACKEND_URL = "https://albot-edu-dashboard.preview.emergentagent.com";
 
 export default function ProgressAnalytics() {
   const navigate = useNavigate();

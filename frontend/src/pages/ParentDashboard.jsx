@@ -13,7 +13,7 @@ import AttendanceLineChart from "../components/charts/AttendanceLineChart";
 import PerformanceLineChart from "../components/charts/PerformanceLineChart";
 import GradeBarChart from "../components/charts/GradeBarChart";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-engage.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-edu-dashboard.preview.emergentagent.com";
 
 export default function ParentDashboard() {
   const navigate = useNavigate();

@@ -6,7 +6,7 @@ import { ArrowLeft, LogOut, BookOpen, Trophy, Brain, Calendar, CheckCircle, XCir
 import { toast } from "sonner";
 import StudentSidebar from "../components/StudentSidebar";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-engage.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albot-edu-dashboard.preview.emergentagent.com";
 
 export default function StudentDashboardClean() {
   const [searchParams] = useSearchParams();
