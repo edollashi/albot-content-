@@ -40,6 +40,13 @@ const StudentSidebar = ({ user, onLogout }) => {
       badge: "🆕"
     },
     {
+      icon: Trophy,
+      label: "Renditja",
+      path: "/leaderboard",
+      color: "bg-yellow-500",
+      badge: "🔥"
+    },
+    {
       icon: BarChart3,
       label: "Notat e Mia",
       path: userId ? `/student/dashboard?studentId=${userId}` : "/",
