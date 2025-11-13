@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = "https://albot-edu-dashboard.preview.emergentagent.com";
+const BACKEND_URL = "https://quiz-gamify.preview.emergentagent.com";
 
 export default function AIQuizGenerator() {
   const navigate = useNavigate();

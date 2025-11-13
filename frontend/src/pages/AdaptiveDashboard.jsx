@@ -8,7 +8,7 @@ import {
   BarChart3, CheckCircle2, AlertCircle
 } from "lucide-react";
 
-const BACKEND_URL = "https://albot-edu-dashboard.preview.emergentagent.com";
+const BACKEND_URL = "https://quiz-gamify.preview.emergentagent.com";
 
 export default function AdaptiveDashboard() {
   const navigate = useNavigate();

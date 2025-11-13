@@ -8,7 +8,7 @@ import requests
 import json
 
 # Backend URL
-BACKEND_URL = "https://albot-edu-dashboard.preview.emergentagent.com/api"
+BACKEND_URL = "https://quiz-gamify.preview.emergentagent.com/api"
 
 # Color codes
 GREEN = '\033[92m'
