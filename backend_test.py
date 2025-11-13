@@ -2369,6 +2369,37 @@ def run_review_requested_tests():
     return results
 
 
+def run_grade2_science_tests():
+    """Run only the Grade 2 Science quiz tests"""
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBOT EDU - Grade 2 Science Quizzes Verification{RESET}")
+    print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
+    print(f"{BLUE}Testing 4 New Science Quizzes for Grade 2 Students{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    result = test_grade2_science_quizzes()
+    
+    # Print summary
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}GRADE 2 SCIENCE QUIZ TEST SUMMARY{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    if result:
+        print(f"{GREEN}✓ Grade 2 Science Quizzes: PASSED{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+        print(f"{GREEN}GRADE 2 SCIENCE QUIZ VERIFICATION PASSED! ✅{RESET}")
+        print(f"{GREEN}All 4 new Science quizzes are working correctly{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+    else:
+        print(f"{RED}✗ Grade 2 Science Quizzes: FAILED{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+        print(f"{RED}GRADE 2 SCIENCE QUIZ VERIFICATION FAILED! ❌{RESET}")
+        print(f"{RED}Issues found with new Science quizzes{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+    
+    return result
+
+
 if __name__ == "__main__":
-    # Run login system tests (URGENT)
-    run_login_tests()
+    # Run Grade 2 Science quiz verification as requested
+    run_grade2_science_tests()
