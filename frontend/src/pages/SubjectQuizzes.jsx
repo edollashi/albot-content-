@@ -101,7 +101,7 @@ export default function SubjectQuizzes() {
           
           return !isAdvanced;
         });
-        console.log(`Grade ${user.grade}: Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} age-appropriate quizzes`);
+        console.log(`Grade ${currentUser.grade}: Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} age-appropriate quizzes`);
       }
       
       setQuizzes(filteredQuizzes);
