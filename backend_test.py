@@ -2626,6 +2626,288 @@ def run_review_requested_tests():
     return results
 
 
+def test_quiz_answer_randomization():
+    """Test Quiz Answer Randomization - Verify correct answers are NOT always in position 0"""
+    print_test_header("Quiz Answer Randomization - Verification Test")
+    
+    try:
+        # Test 1: Math Grade 2 Quiz - math_grade2_addition_20
+        print_info("Testing Math Grade 2 Quiz: math_grade2_addition_20")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/quizzes/math_grade2_addition_20",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            math_quiz = response.json()
+            print_success("Math Grade 2 quiz endpoint accessible")
+            
+            # Check first 5 questions for randomization
+            questions = math_quiz.get("questions", [])
+            if len(questions) >= 5:
+                print_success(f"Quiz has {len(questions)} questions (checking first 5)")
+                
+                correct_answer_positions = []
+                
+                for i in range(min(5, len(questions))):
+                    question = questions[i]
+                    correct_answer = question.get("correct_answer")
+                    options = question.get("options", [])
+                    question_text = question.get("question_sq", "N/A")
+                    
+                    print_info(f"  Question {i+1}: {question_text}")
+                    print_info(f"    Options: {options}")
+                    print_info(f"    Correct Answer Index: {correct_answer}")
+                    
+                    # Verify correct_answer is integer
+                    if isinstance(correct_answer, int):
+                        print_success(f"    ✅ Correct answer is integer type: {correct_answer}")
+                        correct_answer_positions.append(correct_answer)
+                        
+                        # Verify correct_answer points to valid option
+                        if 0 <= correct_answer < len(options):
+                            correct_option = options[correct_answer]
+                            print_success(f"    ✅ Points to valid option: '{correct_option}'")
+                            
+                            # For math questions, verify the answer makes sense
+                            if "Sa është" in question_text and "?" in question_text:
+                                # Extract math expression
+                                try:
+                                    math_part = question_text.split("Sa është")[1].split("?")[0].strip()
+                                    if "+" in math_part:
+                                        parts = math_part.split("+")
+                                        if len(parts) == 2:
+                                            num1 = int(parts[0].strip())
+                                            num2 = int(parts[1].strip())
+                                            expected_answer = num1 + num2
+                                            if str(expected_answer) == correct_option:
+                                                print_success(f"    ✅ Math answer is correct: {num1} + {num2} = {expected_answer}")
+                                            else:
+                                                print_error(f"    ❌ Math answer incorrect: {num1} + {num2} = {expected_answer}, but option is '{correct_option}'")
+                                                return False
+                                except:
+                                    print_info(f"    Could not verify math calculation for: {math_part}")
+                        else:
+                            print_error(f"    ❌ Invalid correct_answer index: {correct_answer} (options length: {len(options)})")
+                            return False
+                    else:
+                        print_error(f"    ❌ Correct answer is not integer: {type(correct_answer)} - {correct_answer}")
+                        return False
+                
+                # Check for randomization - correct answers should NOT all be 0
+                print_info(f"Correct answer positions for first 5 questions: {correct_answer_positions}")
+                
+                unique_positions = set(correct_answer_positions)
+                all_zeros = all(pos == 0 for pos in correct_answer_positions)
+                
+                if all_zeros:
+                    print_error("❌ RANDOMIZATION FAILED: All correct answers are in position 0")
+                    return False
+                elif len(unique_positions) == 1:
+                    print_error(f"❌ RANDOMIZATION FAILED: All correct answers are in position {list(unique_positions)[0]}")
+                    return False
+                else:
+                    print_success(f"✅ RANDOMIZATION WORKING: Found answers in positions {sorted(unique_positions)}")
+                
+            else:
+                print_error(f"Quiz has insufficient questions: {len(questions)} (need at least 5)")
+                return False
+        else:
+            print_error(f"Math Grade 2 quiz not found: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+        
+        # Test 2: Science Grade 2 Quiz - science_grade2_animals
+        print_info("\nTesting Science Grade 2 Quiz: science_grade2_animals")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/quizzes/science_grade2_animals",
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            science_quiz = response.json()
+            print_success("Science Grade 2 quiz endpoint accessible")
+            
+            # Check first 5 questions for randomization
+            questions = science_quiz.get("questions", [])
+            if len(questions) >= 5:
+                print_success(f"Quiz has {len(questions)} questions (checking first 5)")
+                
+                correct_answer_positions = []
+                
+                for i in range(min(5, len(questions))):
+                    question = questions[i]
+                    correct_answer = question.get("correct_answer")
+                    options = question.get("options", [])
+                    question_text = question.get("question_sq", "N/A")
+                    
+                    print_info(f"  Question {i+1}: {question_text}")
+                    print_info(f"    Options: {options}")
+                    print_info(f"    Correct Answer Index: {correct_answer}")
+                    
+                    # Verify correct_answer is integer
+                    if isinstance(correct_answer, int):
+                        print_success(f"    ✅ Correct answer is integer type: {correct_answer}")
+                        correct_answer_positions.append(correct_answer)
+                        
+                        # Verify correct_answer points to valid option
+                        if 0 <= correct_answer < len(options):
+                            correct_option = options[correct_answer]
+                            print_success(f"    ✅ Points to valid option: '{correct_option}'")
+                            
+                            # For "Ku jeton peshku?" question, verify answer is "Në ujë"
+                            if "Ku jeton peshku" in question_text:
+                                if correct_option == "Në ujë":
+                                    print_success(f"    ✅ Fish habitat answer is correct: '{correct_option}'")
+                                else:
+                                    print_error(f"    ❌ Fish habitat answer incorrect: expected 'Në ujë', got '{correct_option}'")
+                                    return False
+                        else:
+                            print_error(f"    ❌ Invalid correct_answer index: {correct_answer} (options length: {len(options)})")
+                            return False
+                    else:
+                        print_error(f"    ❌ Correct answer is not integer: {type(correct_answer)} - {correct_answer}")
+                        return False
+                
+                # Check for randomization
+                print_info(f"Correct answer positions for first 5 questions: {correct_answer_positions}")
+                
+                unique_positions = set(correct_answer_positions)
+                all_zeros = all(pos == 0 for pos in correct_answer_positions)
+                
+                if all_zeros:
+                    print_error("❌ RANDOMIZATION FAILED: All correct answers are in position 0")
+                    return False
+                elif len(unique_positions) == 1:
+                    print_error(f"❌ RANDOMIZATION FAILED: All correct answers are in position {list(unique_positions)[0]}")
+                    return False
+                else:
+                    print_success(f"✅ RANDOMIZATION WORKING: Found answers in positions {sorted(unique_positions)}")
+                
+            else:
+                print_error(f"Quiz has insufficient questions: {len(questions)} (need at least 5)")
+                return False
+        else:
+            print_error(f"Science Grade 2 quiz not found: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+        
+        # Test 3: Distribution Check - Sample 10 random quiz questions
+        print_info("\nTesting Distribution Across Multiple Quizzes")
+        
+        # Get all Grade 2 quizzes
+        response = requests.get(
+            f"{BACKEND_URL}/quizzes",
+            params={"age_group": "6-10"},
+            timeout=15
+        )
+        
+        if response.status_code == 200:
+            all_quizzes = response.json()
+            grade2_quizzes = [q for q in all_quizzes if q.get("difficulty") == "easy"]
+            
+            print_info(f"Found {len(grade2_quizzes)} easy quizzes for distribution test")
+            
+            if len(grade2_quizzes) >= 3:
+                all_positions = []
+                questions_checked = 0
+                
+                # Sample questions from multiple quizzes
+                for quiz in grade2_quizzes[:5]:  # Check up to 5 quizzes
+                    questions = quiz.get("questions", [])
+                    quiz_title = quiz.get("title_sq", "Unknown")
+                    
+                    # Take first 2 questions from each quiz
+                    for i in range(min(2, len(questions))):
+                        question = questions[i]
+                        correct_answer = question.get("correct_answer")
+                        
+                        if isinstance(correct_answer, int) and 0 <= correct_answer <= 3:
+                            all_positions.append(correct_answer)
+                            questions_checked += 1
+                            print_info(f"  {quiz_title} Q{i+1}: position {correct_answer}")
+                        
+                        if questions_checked >= 10:
+                            break
+                    
+                    if questions_checked >= 10:
+                        break
+                
+                print_info(f"Distribution check: {questions_checked} questions sampled")
+                print_info(f"Answer positions found: {all_positions}")
+                
+                # Count distribution
+                position_counts = {0: 0, 1: 0, 2: 0, 3: 0}
+                for pos in all_positions:
+                    if pos in position_counts:
+                        position_counts[pos] += 1
+                
+                print_info(f"Position distribution: {position_counts}")
+                
+                # Check if distribution shows variety (not all in one position)
+                non_zero_positions = sum(1 for count in position_counts.values() if count > 0)
+                
+                if non_zero_positions >= 2:
+                    print_success(f"✅ DISTRIBUTION GOOD: Answers found in {non_zero_positions} different positions")
+                else:
+                    print_error(f"❌ DISTRIBUTION POOR: Answers only in {non_zero_positions} position(s)")
+                    return False
+                
+                # Check that not all answers are in position 0
+                if position_counts[0] == len(all_positions):
+                    print_error("❌ DISTRIBUTION FAILED: All answers still in position 0")
+                    return False
+                else:
+                    print_success("✅ DISTRIBUTION PASSED: Not all answers in position 0")
+            
+            else:
+                print_warning("Insufficient easy quizzes for distribution test")
+        
+        print_success("✅ Quiz Answer Randomization test PASSED")
+        return True
+        
+    except Exception as e:
+        print_error(f"Quiz randomization test failed with exception: {str(e)}")
+        return False
+
+
+def run_quiz_randomization_test():
+    """Run only the quiz answer randomization test"""
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBOT EDU - Quiz Answer Randomization Testing{RESET}")
+    print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
+    print(f"{BLUE}Verifying that correct answers are randomized across positions{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    result = test_quiz_answer_randomization()
+    
+    # Print summary
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}QUIZ RANDOMIZATION TEST SUMMARY{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    if result:
+        print(f"{GREEN}✓ Quiz Answer Randomization: PASSED{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+        print(f"{GREEN}RANDOMIZATION TEST PASSED! ✅{RESET}")
+        print(f"{GREEN}Correct answers are properly randomized across positions{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+    else:
+        print(f"{RED}✗ Quiz Answer Randomization: FAILED{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+        print(f"{RED}RANDOMIZATION TEST FAILED! ❌{RESET}")
+        print(f"{RED}Correct answers may still be in fixed positions{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+    
+    return result
+
+
 def run_grade2_science_tests():
     """Run only the Grade 2 Science quiz tests"""
     print(f"\n{BLUE}{'='*80}{RESET}")
