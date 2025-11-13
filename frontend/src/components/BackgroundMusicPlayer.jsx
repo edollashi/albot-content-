@@ -26,55 +26,77 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
 
   // Create ambient background music using Web Audio API
   useEffect(() => {
-    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    const oscillators = [];
-    const gainNodes = [];
+    if (!isPlaying) return;
+
+    let audioContext = null;
+    let oscillators = [];
+    let gainNodes = [];
+    let masterGain = null;
 
     const createAmbientSound = () => {
-      // Create a calming ambient soundscape with multiple oscillators
-      const frequencies = [220, 275, 330, 440]; // A minor chord
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioContext.createGain();
+      masterGain.gain.setValueAtTime(volume * 0.3, audioContext.currentTime); // Increased volume
+      masterGain.connect(audioContext.destination);
+      
+      // Create a pleasant ambient soundscape - C major chord with bass
+      const frequencies = [
+        130.81, // C3 (bass)
+        261.63, // C4 (middle)
+        329.63, // E4
+        392.00, // G4
+        523.25  // C5 (high)
+      ];
       
       frequencies.forEach((freq, index) => {
         const oscillator = audioContext.createOscillator();
         const gainNode = audioContext.createGain();
         
-        oscillator.type = 'sine';
+        // Mix of sine and triangle for richer sound
+        oscillator.type = index < 2 ? 'sine' : 'triangle';
         oscillator.frequency.setValueAtTime(freq, audioContext.currentTime);
         
-        // Very soft volume for ambient effect
-        gainNode.gain.setValueAtTime(volume * 0.1, audioContext.currentTime);
+        // Different volumes for different frequencies
+        const volumeLevel = index === 0 ? 0.3 : (index < 3 ? 0.2 : 0.15);
+        gainNode.gain.setValueAtTime(volumeLevel, audioContext.currentTime);
         
         oscillator.connect(gainNode);
-        gainNode.connect(audioContext.destination);
+        gainNode.connect(masterGain);
         
         oscillators.push(oscillator);
         gainNodes.push(gainNode);
+        
+        oscillator.start();
       });
-
-      return { oscillators, gainNodes, audioContext };
     };
 
-    let sound = null;
-
-    if (isPlaying) {
-      sound = createAmbientSound();
-      sound.oscillators.forEach(osc => osc.start());
+    try {
+      createAmbientSound();
+      console.log('🎵 Music started playing');
+    } catch (error) {
+      console.error('Failed to start music:', error);
     }
 
     // Cleanup
     return () => {
-      if (sound) {
-        sound.oscillators.forEach(osc => {
-          try {
-            osc.stop();
-          } catch (e) {
-            // Ignore if already stopped
-          }
-        });
-        sound.audioContext.close();
+      oscillators.forEach(osc => {
+        try {
+          osc.stop();
+        } catch (e) {
+          // Already stopped
+        }
+      });
+      if (audioContext) {
+        audioContext.close();
       }
+      console.log('🔇 Music stopped');
     };
-  }, [isPlaying, volume]);
+  }, [isPlaying]);
+
+  // Update volume when it changes
+  useEffect(() => {
+    // Volume updates are handled by creating new context when isPlaying changes
+  }, [volume]);
 
   const toggleMusic = () => {
     const newState = !isPlaying;
