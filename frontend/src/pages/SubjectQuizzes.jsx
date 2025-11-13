@@ -70,15 +70,20 @@ export default function SubjectQuizzes() {
         // For Grade 1-2: Use WHITELIST approach for reliability
         // Only allow specific quiz_ids that are appropriate for very young students
         const grade2ApprovedQuizIds = [
-          // Grade 2 specific quizzes
+          // MATH - Grade 2 specific quizzes
           'math_grade2_addition_20',
           'math_grade2_subtraction_20',
           'math_grade2_addition_100',
-          // Basic foundational topics suitable for Grade 2
+          // MATH - Basic foundational topics suitable for Grade 2
           'math_4_u5_q1',  // Matjet - Gjatësia
           'math_4_u6_q1',  // Matjet - Masa
           'math_4_u7_q1',  // Matja e Kohës
-          'math_4_u8_q1'   // Figurat Gjeometrike
+          'math_4_u8_q1',  // Figurat Gjeometrike
+          // SCIENCE - Grade 2 specific quizzes
+          'science_grade2_animals',    // Kafshët Rreth Nesh
+          'science_grade2_plants',     // Bimët Rreth Nesh
+          'science_grade2_body',       // Trupi Ynë
+          'science_grade2_seasons'     // Stinët dhe Moti
         ];
         
         filteredQuizzes = quizzesRes.data.filter(quiz => {
