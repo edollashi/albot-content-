@@ -1910,6 +1910,34 @@ def run_new_albot_edu_tests():
     return results
 
 
+def run_grade2_math_test():
+    """Run only the Grade 2 Math Quizzes data format test"""
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBOT EDU - Grade 2 Math Quizzes Data Format Fix Verification{RESET}")
+    print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    result = test_grade2_math_quizzes_format()
+    
+    # Print summary
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}GRADE 2 MATH TEST SUMMARY{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    if result:
+        print(f"{GREEN}✓ Grade 2 Math Quizzes Data Format Fix: PASSED{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+        print(f"{GREEN}GRADE 2 MATH TEST PASSED! ✅{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+    else:
+        print(f"{RED}✗ Grade 2 Math Quizzes Data Format Fix: FAILED{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+        print(f"{RED}GRADE 2 MATH TEST FAILED! ❌{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+    
+    return result
+
+
 def run_review_requested_tests():
     """Run the specific tests requested in the review"""
     print(f"\n{BLUE}{'='*80}{RESET}")
