@@ -279,14 +279,14 @@ export default function InteractiveQuizView() {
               const isCorrect = index === question.correct_answer;
               const showResult = showFeedback && isSelected;
 
-              let buttonClass = "h-auto py-6 text-xl font-semibold transition-all transform hover:scale-105";
+              let buttonClass = "h-auto py-6 text-xl font-semibold transition-all duration-300 transform";
               
               if (showResult) {
                 buttonClass += isCorrect 
-                  ? " bg-green-500 text-white border-green-600 animate-pulse" 
-                  : " bg-red-500 text-white border-red-600 shake";
+                  ? " bg-gradient-to-r from-green-400 to-green-600 text-white border-green-600 animate-pulse scale-105 shadow-2xl" 
+                  : " bg-gradient-to-r from-red-400 to-red-600 text-white border-red-600 animate-shake";
               } else {
-                buttonClass += " bg-white hover:bg-blue-50 border-2 border-gray-300";
+                buttonClass += " bg-gradient-to-br from-white to-gray-50 hover:from-blue-50 hover:to-purple-50 border-2 border-gray-300 hover:border-blue-400 hover:scale-105 hover:shadow-xl";
               }
 
               return (
