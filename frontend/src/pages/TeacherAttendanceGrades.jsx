@@ -159,24 +159,26 @@ const TeacherAttendanceGrades = () => {
 
   const addGrade = async (studentId, score, notes = '') => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/attendance-grades/grades`, {
+      // teacher_id duhet të jetë query parameter
+      const response = await fetch(`${BACKEND_URL}/api/attendance-grades/grades?teacher_id=${teacherId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           student_id: studentId,
           class_id: selectedClass.id,
-          teacher_id: teacherId,
           subject_id: selectedSubject,
           grade_type: gradeType,
-          score: parseFloat(score),
-          max_score: 100,
-          weight: 1.0,
-          notes: notes,
+          grade_value: parseFloat(score),
+          description: notes,
           date: new Date().toISOString().split('T')[0]
         })
       });
       
-      if (!response.ok) throw new Error('Failed to add grade');
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Grade API error:', errorText);
+        throw new Error('Failed to add grade');
+      }
       
       toast.success('Nota u shtua me sukses!');
       fetchGrades(); // Refresh
