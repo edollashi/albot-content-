@@ -189,9 +189,18 @@ export default function InteractiveQuizView() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-blue-100 p-4">
       {confetti && (
-        <div className="fixed inset-0 pointer-events-none flex items-center justify-center z-50">
-          <div className="text-9xl animate-bounce">🎉</div>
-        </div>
+        <>
+          <Confetti
+            width={window.innerWidth}
+            height={window.innerHeight}
+            recycle={false}
+            numberOfPieces={200}
+            gravity={0.3}
+          />
+          <div className="fixed inset-0 pointer-events-none flex items-center justify-center z-50">
+            <div className="text-9xl animate-bounce">🎉</div>
+          </div>
+        </>
       )}
 
       {/* Header with progress and rewards */}
