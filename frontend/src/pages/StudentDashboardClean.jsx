@@ -21,6 +21,18 @@ export default function StudentDashboardClean() {
   const [attendanceData, setAttendanceData] = useState([]);
   const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
+  
+  // New state for gamification
+  const [userLevel, setUserLevel] = useState(1);
+  const [userXP, setUserXP] = useState(0);
+  const [achievements, setAchievements] = useState({
+    perfect_score: false,
+    fast_learner: false,
+    star_student: false,
+    perfect_attendance: false,
+    quiz_master: false,
+    rising_star: false
+  });
 
   const subjects = {
     math: "Matematikë",
