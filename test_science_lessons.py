@@ -177,7 +177,7 @@ def test_science_lessons():
                     lesson_id = lesson.get("lesson_id") or lesson.get("id")
                     
                     response = requests.get(
-                        f"{BACKEND_URL}/enhanced-lessons/{lesson_id}",
+                        f"{BACKEND_URL}/school/enhanced-lessons/{lesson_id}",
                         timeout=15
                     )
                     
