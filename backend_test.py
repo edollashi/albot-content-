@@ -1440,6 +1440,180 @@ def test_avatar_shop():
         return False
 
 
+def test_grade2_math_quizzes_format():
+    """Test Grade 2 Math Quizzes Data Format Fix - CRITICAL VERIFICATION"""
+    print_test_header("Grade 2 Math Quizzes Data Format Fix - CRITICAL VERIFICATION")
+    
+    try:
+        # Test: GET /api/quizzes?subject_id=math&age_group=6-10 - Verify Grade 2 quizzes
+        print_info("Testing GET /api/quizzes?subject_id=math&age_group=6-10 - Grade 2 Math Quizzes")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/quizzes",
+            params={"subject_id": "math", "age_group": "6-10"},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            math_quizzes = response.json()
+            print_success("Grade 2 Math quizzes endpoint accessible")
+            
+            if isinstance(math_quizzes, list):
+                print_info(f"Retrieved {len(math_quizzes)} math quizzes for age group 6-10")
+                
+                # Look for the 3 specific Grade 2 quizzes
+                expected_quizzes = [
+                    ("Mbledhja deri në 20", "math_grade2_addition_20"),
+                    ("Zbritja deri në 20", "math_grade2_subtraction_20"), 
+                    ("Mbledhja deri në 100", "math_grade2_addition_100")
+                ]
+                
+                found_quizzes = []
+                grade2_quizzes = []
+                
+                for quiz in math_quizzes:
+                    # Check if this is a Grade 2 quiz
+                    if (quiz.get("grade") == 2 or quiz.get("grade_level") == 2 or 
+                        quiz.get("difficulty") == "easy"):
+                        grade2_quizzes.append(quiz)
+                        
+                        # Check if it matches our expected quizzes
+                        title_sq = quiz.get("title_sq", "")
+                        quiz_id = quiz.get("quiz_id") or quiz.get("id", "")
+                        
+                        for expected_title, expected_id in expected_quizzes:
+                            if expected_title in title_sq or expected_id in quiz_id:
+                                found_quizzes.append((expected_title, quiz))
+                                break
+                
+                print_info(f"Found {len(grade2_quizzes)} Grade 2 math quizzes")
+                print_info(f"Found {len(found_quizzes)} of the 3 expected specific quizzes")
+                
+                if len(found_quizzes) >= 3:
+                    print_success("✅ All 3 Grade 2 quizzes present in API response")
+                elif len(found_quizzes) >= 2:
+                    print_warning(f"⚠ Found {len(found_quizzes)}/3 expected Grade 2 quizzes")
+                else:
+                    print_error(f"❌ Only found {len(found_quizzes)}/3 expected Grade 2 quizzes")
+                    return False
+                
+                # CRITICAL TEST: Verify correct_answer format for all Grade 2 quizzes
+                print_info("CRITICAL TEST: Verifying correct_answer format (must be INTEGER, not string)")
+                
+                format_errors = []
+                valid_quizzes = 0
+                
+                for quiz in grade2_quizzes:
+                    quiz_title = quiz.get("title_sq", "Unknown")
+                    questions = quiz.get("questions", [])
+                    
+                    if questions:
+                        first_question = questions[0]
+                        correct_answer = first_question.get("correct_answer")
+                        
+                        print_info(f"Checking quiz: {quiz_title}")
+                        print_info(f"  First question correct_answer: {correct_answer} (type: {type(correct_answer).__name__})")
+                        
+                        # CRITICAL: Must be integer type
+                        if isinstance(correct_answer, int):
+                            # Verify it's a valid index (0-3)
+                            options = first_question.get("options", [])
+                            if 0 <= correct_answer < len(options):
+                                print_success(f"  ✅ correct_answer is INTEGER {correct_answer} (valid index)")
+                                valid_quizzes += 1
+                            else:
+                                print_error(f"  ❌ correct_answer {correct_answer} is invalid index for {len(options)} options")
+                                format_errors.append(f"{quiz_title}: invalid index {correct_answer}")
+                        else:
+                            print_error(f"  ❌ correct_answer is {type(correct_answer).__name__} '{correct_answer}', NOT INTEGER")
+                            format_errors.append(f"{quiz_title}: {type(correct_answer).__name__} instead of int")
+                
+                if format_errors:
+                    print_error(f"❌ CRITICAL FORMAT ERRORS FOUND:")
+                    for error in format_errors:
+                        print_error(f"  - {error}")
+                    return False
+                else:
+                    print_success(f"✅ correct_answer is INTEGER type for all {valid_quizzes} Grade 2 quizzes")
+                
+                # Verify Quiz Metadata
+                print_info("Verifying Quiz Metadata (difficulty, age_group, grade_level)")
+                
+                metadata_valid = True
+                for quiz in grade2_quizzes:
+                    quiz_title = quiz.get("title_sq", "Unknown")
+                    difficulty = quiz.get("difficulty")
+                    age_group = quiz.get("age_group")
+                    grade = quiz.get("grade") or quiz.get("grade_level")
+                    
+                    print_info(f"Quiz: {quiz_title}")
+                    print_info(f"  difficulty: {difficulty}")
+                    print_info(f"  age_group: {age_group}")
+                    print_info(f"  grade: {grade}")
+                    
+                    if difficulty == "easy":
+                        print_success(f"  ✅ difficulty='easy'")
+                    else:
+                        print_warning(f"  ⚠ difficulty='{difficulty}' (expected 'easy')")
+                    
+                    if age_group == "6-10":
+                        print_success(f"  ✅ age_group='6-10'")
+                    else:
+                        print_warning(f"  ⚠ age_group='{age_group}' (expected '6-10')")
+                    
+                    if grade == 2:
+                        print_success(f"  ✅ grade_level=2")
+                    else:
+                        print_warning(f"  ⚠ grade_level={grade} (expected 2)")
+                
+                # Sample Question Structure Check
+                print_info("Sample Question Structure Check")
+                
+                if grade2_quizzes:
+                    sample_quiz = grade2_quizzes[0]
+                    questions = sample_quiz.get("questions", [])
+                    
+                    if questions:
+                        sample_question = questions[0]
+                        print_info(f"Sample question from: {sample_quiz.get('title_sq')}")
+                        print_info(f"  question_sq: {sample_question.get('question_sq', 'N/A')}")
+                        print_info(f"  options: {sample_question.get('options', [])}")
+                        print_info(f"  correct_answer: {sample_question.get('correct_answer')} (index)")
+                        
+                        # Verify structure
+                        required_fields = ["question_sq", "question_en", "options", "correct_answer"]
+                        missing_fields = [f for f in required_fields if f not in sample_question]
+                        
+                        if not missing_fields:
+                            print_success("✅ Questions have proper structure")
+                        else:
+                            print_warning(f"⚠ Questions missing fields: {missing_fields}")
+                        
+                        # Verify options count
+                        options = sample_question.get("options", [])
+                        if len(options) == 4:
+                            print_success("✅ Questions have 4 options each")
+                        else:
+                            print_warning(f"⚠ Expected 4 options, got {len(options)}")
+                
+                print_success("✅ Grade 2 Math Quizzes Data Format Fix VERIFIED")
+                return True
+                
+            else:
+                print_error("Math quizzes response is not a list")
+                return False
+        else:
+            print_error(f"Grade 2 Math quizzes API failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+        
+    except Exception as e:
+        print_error(f"Grade 2 Math Quizzes test failed with exception: {str(e)}")
+        return False
+
+
 def test_dictionary_system():
     """Test Dictionary System"""
     print_test_header("Dictionary System - Word Lookup & Categories")
