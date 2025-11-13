@@ -10,7 +10,25 @@ import { toast } from "sonner";
 
 export default function CurriculumView() {
   const navigate = useNavigate();
-  const [grade, setGrade] = useState(4);
+  
+  // Get teacher's grade level from localStorage or URL params
+  const getInitialGrade = () => {
+    const userId = localStorage.getItem('userId');
+    const userRole = localStorage.getItem('userRole');
+    
+    // If teacher, try to get their grade from userId (e.g., "teacher-teuta-molla" → class-2a-teuta)
+    if (userRole === 'teacher') {
+      const classGrade = localStorage.getItem('teacherGrade'); // We'll set this during login
+      if (classGrade) return parseInt(classGrade);
+      
+      // For Teuta (Grade 2 teacher), default to 2
+      if (userId && userId.includes('teuta')) return 2;
+    }
+    
+    return 4; // Default fallback
+  };
+  
+  const [grade, setGrade] = useState(getInitialGrade());
   const [curriculum, setCurriculum] = useState({});
   const [hours, setHours] = useState(null);
   const [loading, setLoading] = useState(true);
