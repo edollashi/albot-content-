@@ -2940,5 +2940,5 @@ def run_grade2_science_tests():
 
 
 if __name__ == "__main__":
-    # Run Grade 2 Science quiz verification as requested
-    run_grade2_science_tests()
+    # Run the quiz randomization test specifically for this review
+    run_quiz_randomization_test()
