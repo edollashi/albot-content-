@@ -132,20 +132,23 @@ const TeacherAttendanceGrades = () => {
         [studentId]: status
       });
       
-      const response = await fetch(`${BACKEND_URL}/api/attendance-grades/attendance`, {
+      // teacher_id duhet të jetë query parameter, jo në body
+      const response = await fetch(`${BACKEND_URL}/api/attendance-grades/attendance?teacher_id=${teacherId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           student_id: studentId,
           class_id: selectedClass.id,
-          teacher_id: teacherId,
           date: selectedDate,
-          attendance_type: 'daily',
           status: status
         })
       });
       
-      if (!response.ok) throw new Error('Failed to mark attendance');
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Attendance API error:', errorText);
+        throw new Error('Failed to mark attendance');
+      }
       
       toast.success(`Mungesa e shënuar: ${status}`);
     } catch (error) {
