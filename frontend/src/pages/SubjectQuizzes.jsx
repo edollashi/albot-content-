@@ -66,52 +66,41 @@ export default function SubjectQuizzes() {
       // Filter quizzes based on user's grade
       let filteredQuizzes = quizzesRes.data;
       if (user && user.grade && user.grade <= 2) {
-        // For Grade 1-2 students, be very selective - only basic arithmetic
-        // Prioritize quizzes with grade_level field matching their grade
+        // For Grade 1-2: Use WHITELIST approach for reliability
+        // Only allow specific quiz_ids that are appropriate for very young students
+        const grade2ApprovedQuizIds = [
+          // Grade 2 specific quizzes
+          'math_grade2_addition_20',
+          'math_grade2_subtraction_20',
+          'math_grade2_addition_100',
+          // Basic foundational topics suitable for Grade 2
+          'math_4_u5_q1',  // Matjet - Gjatësia
+          'math_4_u6_q1',  // Matjet - Masa
+          'math_4_u7_q1',  // Matja e Kohës
+          'math_4_u8_q1'   // Figurat Gjeometrike
+        ];
+        
         filteredQuizzes = quizzesRes.data.filter(quiz => {
-          // First check difficulty
-          const isEasyOrBeginner = quiz.difficulty === 'easy' || quiz.difficulty === 'beginner';
-          if (!isEasyOrBeginner) return false;
-          
-          // Strongly prefer quizzes marked for this grade level
-          if (quiz.grade_level === user.grade) {
-            return true;
-          }
-          
-          // For Grade 1-2, only allow very basic topics
-          const title = (quiz.title_sq || quiz.title_en || '').toLowerCase();
-          const quiz_id = quiz.quiz_id || '';
-          
-          // Exclude anything too advanced for Grade 2
-          const isAdvanced = 
-            title.includes('3-shifrorë') ||       // 3-digit numbers
-            title.includes('5-shifrorë') ||       // 5-digit numbers
-            title.includes('bartje') ||           // carrying/borrowing
-            title.includes('shumëzim') ||         // multiplication (too early)
-            title.includes('shumëfishim') ||      // multiplication
-            title.includes('pjesëtim') ||         // division (too early)
-            title.includes('rrumbullakosje') ||   // rounding (too advanced)
-            title.includes('sipërfaqja') ||       // area (too advanced)
-            title.includes('perimetri') ||        // perimeter (too advanced)
-            quiz_id.includes('quick');            // quick math drills (may be too fast)
-          
-          return !isAdvanced;
+          // Only allow quizzes in the approved whitelist
+          return grade2ApprovedQuizIds.includes(quiz.quiz_id);
         });
-        console.log(`Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} basic quizzes for Grade ${user.grade}`);
+        
+        console.log(`Grade ${user.grade}: Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} approved quizzes using whitelist`);
       } else if (user && user.grade && user.grade === 3) {
-        // For Grade 3, allow easy quizzes but still exclude very advanced ones
+        // For Grade 3: Allow easy quizzes, exclude very advanced ones
         filteredQuizzes = quizzesRes.data.filter(quiz => {
           const isEasyOrBeginner = quiz.difficulty === 'easy' || quiz.difficulty === 'beginner';
           if (!isEasyOrBeginner) return false;
           
-          const title = (quiz.title_sq || quiz.title_en || '').toLowerCase();
+          const quiz_id = quiz.quiz_id || '';
+          // Exclude 5-digit operations and advanced multiplication
           const isAdvanced = 
-            title.includes('5-shifrorë') ||       // 5-digit numbers
-            title.includes('bartje');             // carrying/borrowing
+            quiz_id.includes('u1_q5') ||  // 5-digit operations
+            quiz_id.includes('u3_q4');    // Advanced multiplication
           
           return !isAdvanced;
         });
-        console.log(`Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} age-appropriate quizzes for Grade ${user.grade}`);
+        console.log(`Grade ${user.grade}: Filtered ${quizzesRes.data.length} quizzes to ${filteredQuizzes.length} age-appropriate quizzes`);
       }
       
       setQuizzes(filteredQuizzes);
