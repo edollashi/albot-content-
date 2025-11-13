@@ -23,6 +23,7 @@ import ProgressAnalytics from "./pages/ProgressAnalytics";
 import TeacherAssignments from "./pages/TeacherAssignments";
 import AvatarShop from "./pages/AvatarShop";
 import MyRobot from "./pages/MyRobot";
+import Shop from "./pages/Shop";
 import SubjectQuizzes from "./pages/SubjectQuizzes";
 import QuizSubjectSelect from "./pages/QuizSubjectSelect";
 import LessonViewer from "./pages/LessonViewer";
