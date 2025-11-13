@@ -338,9 +338,9 @@ frontend:
 
   - task: "Grade 2 Math Quizzes - Data Format Fix"
     implemented: true
-    working: true
-    file: "/app/backend/create_grade2_math_quizzes.py"
-    stuck_count: 0
+    working: false
+    file: "/app/backend/create_grade2_math_quizzes.py, /app/frontend/src/pages/SubjectQuizzes.jsx"
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
@@ -353,6 +353,9 @@ frontend:
       - working: true
         agent: "testing"
         comment: "✅ FRONTEND VERIFICATION COMPLETED - Comprehensive end-to-end testing of Grade 2 student Aldi quiz experience completed successfully. CRITICAL VERIFICATION RESULTS: (1) ✅ LOGIN SUCCESS: Aldi (aldi@student.albot.edu / albot2024) successfully logged in and redirected to student dashboard. (2) ✅ NAVIGATION SUCCESS: Successfully navigated Dashboard → Kuizet → Matematikë → Quiz List. (3) ✅ ALL 3 EXPECTED QUIZZES FOUND: 'Mbledhja deri në 20', 'Zbritja deri në 20', 'Mbledhja deri në 100' all visible in quiz list. (4) ✅ DIFFICULTY FILTERING WORKING: Found 20 'E Lehtë' (Easy) badges, 0 'E Vështirë' (Hard) badges - Grade 2 filtering working correctly. (5) ✅ QUIZ FORMAT WORKING: Started 'Mbledhja deri në 20' quiz, question 'Sa është 5 + 3?' displayed with 4 answer options [8, 7, 9, 6]. (6) ✅ CORRECT_ANSWER FORMAT VERIFIED: Clicked answer '8', received 'SAKTË! 🎉' feedback and 'Vazhdo' button appeared - integer format working perfectly. (7) ✅ USER EXPERIENCE: ALBOT character present, Albanian language throughout, age-appropriate interface. CONCLUSION: The user-reported issue has been completely resolved - Grade 2 student Aldi now sees only easy math quizzes with proper functionality. No old difficult demo quizzes visible."
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL REGRESSION FOUND - Grade 2 quiz filtering is NOT working as expected. COMPREHENSIVE TESTING RESULTS: (1) ✅ LOGIN & NAVIGATION: Aldi successfully logged in and navigated to Math quizzes page. (2) ❌ QUIZ COUNT ISSUE: Shows 27 quizzes instead of expected 7. Page displays '27 kuize të disponueshme'. (3) ❌ ADVANCED QUIZZES VISIBLE: Found prohibited advanced quizzes including 'Veprime me Numra 5-shifrorë', 'Mbledhja e Numrave 3-shifrorë', 'Shumëzimi 2-shifror me 2-shifror', 'Shumëzim i Shpejtë', 'Pjesëtim i Shpejtë', 'Rrumbullakosje'. (4) ✅ GRADE 2 QUIZZES PRESENT: Backend API confirms 'Mbledhja deri në 20', 'Zbritja deri në 20', 'Mbledhja deri në 100' exist but mixed with advanced ones. (5) 🔍 ROOT CAUSE IDENTIFIED: Frontend filtering logic in SubjectQuizzes.jsx (lines 68-115) has two issues: (a) Grade 2 quizzes have grade_level=null instead of grade_level=2, so they fall back to title-based filtering. (b) Title-based filtering fails because it searches for '3-shifrorë' but actual titles contain '3-shifrorë' (Albanian character ë mismatch). CONCLUSION: The stricter filtering mentioned in review request is NOT implemented. Aldi sees all 27 math quizzes including advanced ones that should be excluded for Grade 2."
 
   - task: "Times Table Rock Stars - Multiple Table Selection"
     implemented: true
