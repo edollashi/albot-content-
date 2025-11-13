@@ -33,6 +33,13 @@ const StudentSidebar = ({ user, onLogout }) => {
       color: "bg-green-500"
     },
     {
+      icon: ShoppingBag,
+      label: "Shop",
+      path: "/shop",
+      color: "bg-pink-500",
+      badge: "🆕"
+    },
+    {
       icon: BarChart3,
       label: "Notat e Mia",
       path: userId ? `/student/dashboard?studentId=${userId}` : "/",
