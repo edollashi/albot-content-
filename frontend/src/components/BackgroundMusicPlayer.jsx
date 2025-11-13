@@ -89,26 +89,36 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg border border-gray-200">
-      {/* Music Icon */}
-      <Music className="w-4 h-4 text-purple-600" />
-      
-      {/* Toggle Button */}
-      <button
-        onClick={toggleMusic}
-        className="p-2 hover:bg-purple-50 rounded-full transition-colors"
-        title={isPlaying ? "Fikni muzikën" : "Ndizni muzikën"}
-      >
-        {isPlaying ? (
-          <Volume2 className="w-5 h-5 text-purple-600" />
-        ) : (
-          <VolumeX className="w-5 h-5 text-gray-400" />
-        )}
-      </button>
+    <div className="fixed bottom-6 right-6 z-[999] flex flex-col items-end gap-2">
+      {/* Music Control Panel */}
+      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3">
+        {/* Music Icon - Always visible */}
+        <Music className="w-6 h-6 text-white animate-pulse" />
+        
+        {/* Status Text */}
+        <div className="text-white text-sm font-medium min-w-[80px]">
+          {isPlaying ? "🎵 Duke luajtur" : "🔇 E fikur"}
+        </div>
+        
+        {/* Toggle Button - Large and obvious */}
+        <button
+          onClick={toggleMusic}
+          className={`p-3 rounded-full transition-all transform hover:scale-110 ${
+            isPlaying 
+              ? 'bg-white text-purple-600 shadow-lg' 
+              : 'bg-white/30 text-white hover:bg-white/50'
+          }`}
+          title={isPlaying ? "Fikni muzikën" : "Ndizni muzikën"}
+        >
+          {isPlaying ? (
+            <Volume2 className="w-6 h-6" />
+          ) : (
+            <VolumeX className="w-6 h-6" />
+          )}
+        </button>
 
-      {/* Volume Slider (only show when playing) */}
-      {isPlaying && (
-        <div className="flex items-center gap-2">
+        {/* Volume Slider - Always visible */}
+        <div className="flex items-center gap-2 bg-white/20 px-3 py-2 rounded-full">
           <input
             type="range"
             min="0"
@@ -116,10 +126,21 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
             step="0.1"
             value={volume}
             onChange={handleVolumeChange}
-            className="w-20 h-2 bg-purple-200 rounded-lg appearance-none cursor-pointer accent-purple-600"
+            disabled={!isPlaying}
+            className="w-24 h-2 bg-white/30 rounded-lg appearance-none cursor-pointer accent-white"
+            style={{
+              opacity: isPlaying ? 1 : 0.5
+            }}
             title="Volumet"
           />
-          <span className="text-xs text-gray-500 w-8">{Math.round(volume * 100)}%</span>
+          <span className="text-white text-sm font-bold w-10">{Math.round(volume * 100)}%</span>
+        </div>
+      </div>
+      
+      {/* Help Text */}
+      {!isPlaying && (
+        <div className="bg-yellow-100 text-yellow-800 px-3 py-2 rounded-lg text-xs shadow-lg border border-yellow-300 animate-bounce">
+          👆 Kliko për të dëgjuar muzikë!
         </div>
       )}
     </div>
