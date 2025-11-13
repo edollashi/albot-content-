@@ -523,8 +523,10 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
-  stuck_tasks: []
+  current_focus:
+    - "Grade 2 Math Quizzes - Data Format Fix"
+  stuck_tasks:
+    - "Grade 2 Math Quizzes - Data Format Fix"
   test_all: false
   test_priority: "high_first"
 
