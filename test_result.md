@@ -528,8 +528,7 @@ metadata:
 test_plan:
   current_focus:
     - "Grade 2 Math Quizzes - Data Format Fix"
-  stuck_tasks:
-    - "Grade 2 Math Quizzes - Data Format Fix"
+  stuck_tasks: []
   test_all: false
   test_priority: "high_first"
 
