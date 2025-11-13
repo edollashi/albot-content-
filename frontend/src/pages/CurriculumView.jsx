@@ -96,15 +96,16 @@ export default function CurriculumView() {
       </div>
 
       <div className="container mx-auto px-4 py-8">
-        {/* Grade Selector */}
+        {/* Grade Selector - Now includes all grades 1-9 */}
         <div className="mb-8">
           <label className="block text-sm font-semibold mb-2">Zgjidh Klasën:</label>
-          <div className="flex gap-2">
-            {[4, 5, 6, 7, 8, 9].map(g => (
+          <div className="flex gap-2 flex-wrap">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => (
               <Button
                 key={g}
                 variant={grade === g ? "default" : "outline"}
                 onClick={() => setGrade(g)}
+                className={grade === g ? "bg-blue-600 hover:bg-blue-700" : ""}
               >
                 Klasa {g}
               </Button>
