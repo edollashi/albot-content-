@@ -515,13 +515,8 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Avatar Shop System"
-    - "Dashboard - Coins & Shop Integration"
-    - "Quiz Completion - Coins Reward"
-  stuck_tasks:
-    - "Avatar Shop System"
-    - "Dashboard - Coins & Shop Integration"
-    - "Quiz Completion - Coins Reward"
+    - "Grade 2 Math Quizzes - Data Format Fix"
+  stuck_tasks: []
   test_all: false
   test_priority: "high_first"
 
