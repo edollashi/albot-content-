@@ -1587,6 +1587,9 @@ def run_all_tests():
     
     results = {}
     
+    # Run Grade 2 Science Lessons test (CURRENT PRIORITY)
+    results["Grade 2 Science Lessons"] = test_grade2_science_lessons()
+    
     # Run Grade 2 Science Quizzes test (CURRENT PRIORITY)
     results["Grade 2 Science Quizzes"] = test_grade2_science_quizzes()
     
