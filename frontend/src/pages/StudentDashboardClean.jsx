@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { Card, CardContent } from "../components/ui/card";
 import { Button } from "../components/ui/button";
-import { ArrowLeft, LogOut, BookOpen, Trophy, Brain, Calendar, CheckCircle, XCircle, Lightbulb, ArrowRight, Star, Award, Zap } from "lucide-react";
+import { ArrowLeft, LogOut, BookOpen, Trophy, Brain, Calendar, CheckCircle, XCircle, Lightbulb, ArrowRight, Star, Award, Zap, BarChart3 } from "lucide-react";
 import { toast } from "sonner";
 import StudentSidebar from "../components/StudentSidebar";
 import AchievementBadge from "../components/AchievementBadge";
