@@ -202,58 +202,6 @@ export default function StudentDashboardClean() {
       .slice(0, 5); // Show max 5 dates
   };
 
-  // Calculate achievements and XP
-  const calculateAchievements = () => {
-    const newAchievements = { ...achievements };
-    let totalXP = 0;
-
-    // Perfect Score: User got 100% on a quiz (check if any grade is 5.0)
-    const hasPerfectScore = gradesData.some(g => g.grade_value === 5.0);
-    newAchievements.perfect_score = hasPerfectScore;
-    if (hasPerfectScore) totalXP += 100;
-
-    // Fast Learner: Completed 5+ quizzes
-    const quizCount = gradesData.length;
-    newAchievements.fast_learner = quizCount >= 5;
-    if (quizCount >= 5) totalXP += 150;
-
-    // Star Student: Overall average > 4.0
-    const overallAverageNum = parseFloat(overallAverage);
-    newAchievements.star_student = overallAverageNum >= 4.0;
-    if (overallAverageNum >= 4.0) totalXP += 200;
-
-    // Perfect Attendance: No absences
-    const absenceCount = getAbsenceCount();
-    newAchievements.perfect_attendance = absenceCount === 0 && getTotalDays() > 0;
-    if (newAchievements.perfect_attendance) totalXP += 250;
-
-    // Quiz Master: Completed 10+ quizzes
-    newAchievements.quiz_master = quizCount >= 10;
-    if (quizCount >= 10) totalXP += 300;
-
-    // Rising Star: Consistent improvement (check if recent grades are better)
-    if (gradesData.length >= 3) {
-      const recentGrades = gradesData.slice(-3);
-      const olderGrades = gradesData.slice(0, -3);
-      if (olderGrades.length > 0) {
-        const recentAvg = recentGrades.reduce((sum, g) => sum + g.grade_value, 0) / recentGrades.length;
-        const olderAvg = olderGrades.reduce((sum, g) => sum + g.grade_value, 0) / olderGrades.length;
-        newAchievements.rising_star = recentAvg > olderAvg;
-        if (newAchievements.rising_star) totalXP += 175;
-      }
-    }
-
-    // Additional XP from quiz scores
-    totalXP += quizCount * 20; // 20 XP per quiz
-
-    // Calculate level based on XP
-    const calculatedLevel = Math.floor(totalXP / 100) + 1;
-
-    setAchievements(newAchievements);
-    setUserXP(totalXP);
-    setUserLevel(calculatedLevel);
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 flex items-center justify-center">
