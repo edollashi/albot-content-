@@ -4,7 +4,8 @@ import axios from "axios";
 import { API } from "../App";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-import { CheckCircle, XCircle, Star, Trophy, Coins, ArrowLeft, Home } from "lucide-react";
+import { CheckCircle, XCircle, Star, Trophy, Coins, ArrowLeft, Home, Sparkles, Award, Target } from "lucide-react";
+import Confetti from 'react-confetti';
 
 /**
  * Interactive Quiz Component for Young Children (Ages 3-10)
