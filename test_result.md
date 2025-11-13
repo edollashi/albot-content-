@@ -539,7 +539,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Grade 2 Math Quizzes - Data Format Fix"
+    - "Authentication System - Login API"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
