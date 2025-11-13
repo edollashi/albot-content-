@@ -288,6 +288,18 @@ export default function StudentDashboardClean() {
           </Card>
         </div>
 
+        {/* Quick Stats Button */}
+        <div className="mb-6">
+          <Button
+            onClick={() => navigate('/stats')}
+            className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white py-6 text-lg font-bold shadow-xl flex items-center justify-center gap-3"
+          >
+            <BarChart3 className="w-6 h-6" />
+            Shiko Statistika të Detajuara
+            <ArrowRight className="w-6 h-6" />
+          </Button>
+        </div>
+
         {/* Level Progress Section */}
         <div className="mb-6">
           <LevelProgress currentXP={userXP} level={userLevel} />
