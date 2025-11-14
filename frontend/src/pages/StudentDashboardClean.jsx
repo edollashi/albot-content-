@@ -83,7 +83,8 @@ export default function StudentDashboardClean() {
       // Load completed quizzes
       const quizzesRes = await fetch(`${BACKEND_URL}/api/progress/${studentId}`);
       if (quizzesRes.ok) {
-        const progress = await quizzesRes.json();
+        const data = await quizzesRes.json();
+        const progress = data.progress || data; // Handle both formats
         console.log('✅ Loaded progress:', progress.length, 'quizzes');
         // Sort by date, most recent first
         const sorted = progress.sort((a, b) => new Date(b.completed_at || b.timestamp) - new Date(a.completed_at || a.timestamp));
