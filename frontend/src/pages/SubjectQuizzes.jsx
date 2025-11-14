@@ -87,13 +87,23 @@ export default function SubjectQuizzes() {
           // SCIENCE - Grade 2 nature & animals
           'science_grade2_animals',      // Kafshët Rreth Nesh
           'science_grade2_plants',       // Bimët Rreth Nesh
-          'science_grade2_body',         // Trupi Ynë
-          'science_grade2_seasons',      // Stinët dhe Moti
-          'science_grade2_water',        // Uji
-          'science_grade2_food_health',  // Ushqimi dhe Shëndeti
-          'science_grade2_environment',  // Mjedisi dhe Pastrimi
-          'science_grade2_day_night',    // Dita dhe Nata
-          'science_grade2_senses',       // Shqisat Tona
+          // SCIENCE - Grade 2 (expanded)
+          'science_grade2_body',         // Trupi Ynë (old)
+          'science_grade2_seasons',      // Stinët dhe Moti (old)
+          'science_grade2_water',        // Uji (old)
+          'science_grade2_food_health',  // Ushqimi dhe Shëndeti (old)
+          'science_grade2_environment',  // Mjedisi dhe Pastrimi (old)
+          'science_grade2_day_night',    // Dita dhe Nata (old)
+          'science_grade2_senses',       // Shqisat Tona (old)
+          // NEW Science Quizzes
+          'science_grade2_body_organs',  // Trupi Ynë dhe Organet
+          'science_grade2_five_senses',  // Pesë Shqisat Tona
+          'science_grade2_healthy_food', // Ushqimi i Shëndetshëm
+          'science_grade2_animals_habitats', // Kafshët dhe Habitatet
+          'science_grade2_plants_parts', // Bimët dhe Pjesët e Tyre
+          'science_grade2_water_cycle',  // Uji dhe Cikli i Ujit
+          'science_grade2_sun_moon_stars', // Dielli, Hëna dhe Yjet
+          'science_grade2_seasons'
           // ALBANIAN - Grade 2 language basics
           'albanian_grade2_letters',     // Shkronjat - Zanore dhe Bashkëtingëllore
           'albanian_grade2_nouns',       // Fjalët - Emrat
