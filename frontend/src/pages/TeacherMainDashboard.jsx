@@ -271,7 +271,7 @@ export default function TeacherMainDashboard() {
 
         {/* Quick Actions */}
         <h2 className="text-2xl font-bold mb-6">Veprime të Shpejta</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
           <Card 
             className="cursor-pointer hover:shadow-lg transition-shadow border-2 border-purple-200 hover:border-purple-400"
             onClick={() => navigate('/teacher/messages')}
