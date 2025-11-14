@@ -171,13 +171,6 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
           />
         )}
       </div>
-      
-      {/* Help Text */}
-      {!isPlaying && (
-        <div className="bg-yellow-100 text-yellow-800 px-3 py-2 rounded-lg text-xs shadow-lg border border-yellow-300 animate-bounce">
-          👆 Kliko për të dëgjuar muzikë!
-        </div>
-      )}
     </div>
   );
 }
