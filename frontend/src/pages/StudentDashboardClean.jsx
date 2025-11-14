@@ -497,6 +497,66 @@ export default function StudentDashboardClean() {
           </Card>
         </div>
 
+        {/* Recently Completed Quizzes */}
+        {completedQuizzes.length > 0 && (
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-2xl font-bold flex items-center gap-2">
+                <CheckCircle className="w-6 h-6 text-green-600" />
+                Kuizet e Bëra
+              </h2>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => navigate('/detailed-stats')}
+              >
+                Shiko të Gjitha <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+            
+            <Card>
+              <CardContent className="p-6">
+                <div className="space-y-3">
+                  {completedQuizzes.map((quiz, idx) => (
+                    <div 
+                      key={idx} 
+                      className="flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                          quiz.percentage >= 80 ? 'bg-green-100 text-green-600' :
+                          quiz.percentage >= 60 ? 'bg-yellow-100 text-yellow-600' :
+                          'bg-red-100 text-red-600'
+                        }`}>
+                          {quiz.percentage >= 80 ? '🌟' : quiz.percentage >= 60 ? '👍' : '📖'}
+                        </div>
+                        <div>
+                          <div className="font-semibold">{quiz.quiz_title || 'Kuiz'}</div>
+                          <div className="text-sm text-gray-500">
+                            {new Date(quiz.completed_at).toLocaleDateString('sq-AL')}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className={`text-2xl font-bold ${
+                          quiz.percentage >= 80 ? 'text-green-600' :
+                          quiz.percentage >= 60 ? 'text-yellow-600' :
+                          'text-red-600'
+                        }`}>
+                          {quiz.percentage}%
+                        </div>
+                        <div className="text-sm text-gray-500">
+                          {quiz.score}/{quiz.total}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
         {/* Grades by Subject */}
         <div className="space-y-6">
           <h2 className="text-2xl font-bold">Notat e Mia</h2>
