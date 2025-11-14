@@ -140,33 +140,25 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
     <div className="fixed top-20 right-4 z-[999] flex flex-col items-end gap-2">
       {/* Music Control Panel - Compact */}
       <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-2 rounded-xl shadow-lg border border-white flex items-center gap-2">
-        {/* Music Icon - Always visible */}
-        <Music className="w-6 h-6 text-white animate-pulse" />
-        
-        {/* Status Text */}
-        <div className="text-white text-sm font-medium min-w-[100px]">
-          {isPlaying ? "🌧️ Shi i lehtë" : "🔇 Pa tingull"}
-        </div>
-        
-        {/* Toggle Button - Large and obvious */}
+        {/* Toggle Button - Compact */}
         <button
           onClick={toggleMusic}
-          className={`p-3 rounded-full transition-all transform hover:scale-110 ${
+          className={`p-2 rounded-full transition-all ${
             isPlaying 
-              ? 'bg-white text-purple-600 shadow-lg' 
-              : 'bg-white/30 text-white hover:bg-white/50'
+              ? 'bg-white text-purple-600' 
+              : 'bg-white/30 text-white'
           }`}
           title={isPlaying ? "Fikni muzikën" : "Ndizni muzikën"}
         >
           {isPlaying ? (
-            <Volume2 className="w-6 h-6" />
+            <Volume2 className="w-4 h-4" />
           ) : (
-            <VolumeX className="w-6 h-6" />
+            <VolumeX className="w-4 h-4" />
           )}
         </button>
 
-        {/* Volume Slider - Always visible */}
-        <div className="flex items-center gap-2 bg-white/20 px-3 py-2 rounded-full">
+        {/* Volume - Only when playing */}
+        {isPlaying && (
           <input
             type="range"
             min="0"
@@ -174,15 +166,10 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
             step="0.1"
             value={volume}
             onChange={handleVolumeChange}
-            disabled={!isPlaying}
-            className="w-24 h-2 bg-white/30 rounded-lg appearance-none cursor-pointer accent-white"
-            style={{
-              opacity: isPlaying ? 1 : 0.5
-            }}
+            className="w-16 h-1 bg-white/30 rounded-lg cursor-pointer accent-white"
             title="Volumet"
           />
-          <span className="text-white text-sm font-bold w-10">{Math.round(volume * 100)}%</span>
-        </div>
+        )}
       </div>
       
       {/* Help Text */}
