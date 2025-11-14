@@ -70,15 +70,22 @@ export default function SubjectQuizzes() {
         // For Grade 1-2: Use WHITELIST approach for reliability
         // Only allow specific quiz_ids that are appropriate for very young students
         const grade2ApprovedQuizIds = [
-          // MATH - Grade 2 basic arithmetic
-          'math_grade2_addition_20',
-          'math_grade2_subtraction_20',
+          // MATH - Grade 2 (expanded with 6 new quizzes)
+          'math_grade2_addition_10',     // Mbledhja deri në 10
+          'math_grade2_addition_20',     // Mbledhja deri në 20
+          'math_grade2_subtraction_10',  // Zbritja deri në 10
+          // NEW Math Quizzes
+          'math_grade2_subtraction_20',  // Zbritja deri në 20
+          'math_grade2_numbers_100',     // Numrat deri në 100
+          'math_grade2_comparison',      // Krahasimi i Numrave
+          'math_grade2_word_problems',   // Problemet e Thjeshta
+          'math_grade2_multiplication',  // Shumëzimi me 2, 5, 10
+          'math_grade2_measurement',     // Matjet Bazike
           'math_grade2_addition_100',
           'math_grade2_odd_even',        // Numrat Tek dhe Çift
           'math_grade2_compare',         // Krahasimi i Numrave
           'math_grade2_place_value',     // Njësitë dhe Dhjetëshet
-          'math_grade2_word_problems',   // Probleme të Thjeshta
-          'math_grade2_skip_counting',   // Numërimi me Hapa
+          'math_grade2_skip_counting'    // Numërimi me Hapa
           // MATH - Basic foundational topics
           'math_4_u5_q1',  // Matjet - Gjatësia
           'math_4_u6_q1',  // Matjet - Masa
