@@ -41,4 +41,3 @@ for q in quizzes:
     print(f"✅ {q['title_sq']}")
 
 print(f"\n✅ Created {len(quizzes)} new quizzes!")
-EOF
