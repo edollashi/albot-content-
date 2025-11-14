@@ -502,8 +502,8 @@ export default function StudentDashboardClean() {
           </Card>
         </div>
 
-        {/* Recently Completed Quizzes */}
-        {completedQuizzes.length > 0 && (
+        {/* Recently Completed Quizzes - ALWAYS SHOW */}
+        {true && (
           <div className="mb-8">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-2xl font-bold flex items-center gap-2">
