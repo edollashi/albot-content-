@@ -298,7 +298,7 @@ const InteractiveLessonViewer = () => {
               Mësime të Tjera 📚
             </button>
             <button
-              onClick={() => navigate('/student-dashboard')}
+              onClick={() => window.location.href = '/student-dashboard'}
               className="px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-bold text-lg hover:scale-105 transform transition-all shadow-lg"
             >
               Dashboard 🏠
