@@ -521,8 +521,13 @@ export default function StudentDashboardClean() {
             
             <Card>
               <CardContent className="p-6">
-                <div className="space-y-3">
-                  {completedQuizzes.map((quiz, idx) => (
+                {completedQuizzes.length === 0 ? (
+                  <div className="text-center text-gray-500 py-4">
+                    Nuk ka kuize të bëra akoma. Fillo një kuiz!
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {completedQuizzes.map((quiz, idx) => (
                     <div 
                       key={idx} 
                       className="flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors"
