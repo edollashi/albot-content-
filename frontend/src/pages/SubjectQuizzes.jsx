@@ -85,7 +85,7 @@ export default function SubjectQuizzes() {
           'math_grade2_odd_even',        // Numrat Tek dhe Çift
           'math_grade2_compare',         // Krahasimi i Numrave
           'math_grade2_place_value',     // Njësitë dhe Dhjetëshet
-          'math_grade2_skip_counting'    // Numërimi me Hapa
+          'math_grade2_skip_counting',   // Numërimi me Hapa
           // MATH - Basic foundational topics
           'math_4_u5_q1',  // Matjet - Gjatësia
           'math_4_u6_q1',  // Matjet - Masa
