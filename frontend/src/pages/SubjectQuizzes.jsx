@@ -120,7 +120,12 @@ export default function SubjectQuizzes() {
           'tech_grade2_computer_basics', // Bazat e Kompjuterit
           'tech_grade2_internet_safety', // Interneti dhe Siguria
           'tech_grade2_apps_games',      // Aplikacionet dhe Lojërat
-          'tech_grade2_email_messages'   // Email dhe Mesazhet
+          'tech_grade2_email_messages',   // Email dhe Mesazhet
+          // ENGLISH - Grade 2
+          'english_grade2_colors',
+          'english_grade2_numbers',
+          // CULTURE - Grade 2
+          'culture_grade2_albania'
         ];
         
         filteredQuizzes = quizzesRes.data.filter(quiz => {
