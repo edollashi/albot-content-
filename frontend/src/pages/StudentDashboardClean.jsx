@@ -84,9 +84,13 @@ export default function StudentDashboardClean() {
       const quizzesRes = await fetch(`${BACKEND_URL}/api/progress/${studentId}`);
       if (quizzesRes.ok) {
         const progress = await quizzesRes.json();
+        console.log('✅ Loaded progress:', progress.length, 'quizzes');
         // Sort by date, most recent first
-        const sorted = progress.sort((a, b) => new Date(b.completed_at) - new Date(a.completed_at));
+        const sorted = progress.sort((a, b) => new Date(b.completed_at || b.timestamp) - new Date(a.completed_at || a.timestamp));
         setCompletedQuizzes(sorted.slice(0, 10)); // Show last 10 quizzes
+        console.log('✅ Set completedQuizzes:', sorted.length);
+      } else {
+        console.error('❌ Failed to load progress:', quizzesRes.status);
       }
 
       // Recalculate achievements after data loads
