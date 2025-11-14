@@ -88,20 +88,21 @@ export default function InteractiveQuizView() {
 
   const handleNext = async () => {
     if (isLastQuestion) {
-      setQuizCompleted(true);
-      
-      // Submit quiz results to backend
+      // Submit FIRST, then show completion
       try {
         const answers = userAnswers.map(a => a === null ? -1 : a);
+        console.log('Submitting quiz:', {user_id: userId, quiz_id: quizId, answers});
         const response = await axios.post(`${API}/quizzes/submit`, {
           user_id: userId,
           quiz_id: quizId,
           answers: answers
         });
-        console.log('Quiz submitted:', response.data);
+        console.log('✅ Quiz submitted successfully:', response.data);
       } catch (error) {
-        console.error('Failed to submit quiz:', error);
+        console.error('❌ Failed to submit quiz:', error.response?.data || error.message);
       }
+      
+      setQuizCompleted(true);
     } else {
       setCurrentQuestion(currentQuestion + 1);
       setSelectedAnswer(null);
