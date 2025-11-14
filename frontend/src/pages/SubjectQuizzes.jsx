@@ -110,7 +110,7 @@ export default function SubjectQuizzes() {
           'science_grade2_plants_parts', // Bimët dhe Pjesët e Tyre
           'science_grade2_water_cycle',  // Uji dhe Cikli i Ujit
           'science_grade2_sun_moon_stars', // Dielli, Hëna dhe Yjet
-          'science_grade2_seasons'
+          'science_grade2_seasons',      // Stinët e Vitit
           // ALBANIAN - Grade 2 language basics
           'albanian_grade2_letters',     // Shkronjat - Zanore dhe Bashkëtingëllore
           'albanian_grade2_nouns',       // Fjalët - Emrat
