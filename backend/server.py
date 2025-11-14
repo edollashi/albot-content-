@@ -356,9 +356,10 @@ async def get_quiz_by_id(quiz_id: str):
 # Submit quiz
 @api_router.post("/quizzes/submit")
 async def submit_quiz(submission: QuizSubmission):
-    quiz = await db.quizzes.find_one({"id": submission.quiz_id}, {"_id": 0})
+    # Try both 'id' and 'quiz_id' fields
+    quiz = await db.quizzes.find_one({"$or": [{"id": submission.quiz_id}, {"quiz_id": submission.quiz_id}]}, {"_id": 0})
     if not quiz:
-        raise HTTPException(status_code=404, detail="Quiz not found")
+        raise HTTPException(status_code=404, detail=f"Quiz not found: {submission.quiz_id}")
     
     # Calculate score
     score = 0
