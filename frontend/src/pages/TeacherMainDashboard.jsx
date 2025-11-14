@@ -321,6 +321,21 @@ export default function TeacherMainDashboard() {
               <p className="text-gray-600">Shiko kurrikulën zyrtare për të gjitha klasat</p>
             </CardContent>
           </Card>
+
+          <Card 
+            className="cursor-pointer hover:shadow-lg transition-shadow border-2 border-emerald-200 hover:border-emerald-400 bg-gradient-to-br from-emerald-50 to-green-50"
+            onClick={() => navigate('/teacher/login-credentials')}
+          >
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Users className="w-5 h-5 text-emerald-600" />
+                Të Dhënat e Hyrjes
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600">Shiko kredencialet e studentëve dhe prindërve</p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>
