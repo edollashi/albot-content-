@@ -137,7 +137,7 @@ export default function BackgroundMusicPlayer({ autoPlay = false }) {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[999] flex flex-col items-end gap-2">
+    <div className="fixed top-20 right-4 z-[999] flex flex-col items-end gap-2">
       {/* Music Control Panel */}
       <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3">
         {/* Music Icon - Always visible */}
