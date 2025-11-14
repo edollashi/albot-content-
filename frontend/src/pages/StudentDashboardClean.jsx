@@ -80,6 +80,15 @@ export default function StudentDashboardClean() {
         setRecommendations(recs);
       }
 
+      // Load completed quizzes
+      const quizzesRes = await fetch(`${BACKEND_URL}/api/progress/${studentId}`);
+      if (quizzesRes.ok) {
+        const progress = await quizzesRes.json();
+        // Sort by date, most recent first
+        const sorted = progress.sort((a, b) => new Date(b.completed_at) - new Date(a.completed_at));
+        setCompletedQuizzes(sorted.slice(0, 10)); // Show last 10 quizzes
+      }
+
       // Recalculate achievements after data loads
       recalculateAchievements();
     } catch (error) {
