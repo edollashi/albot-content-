@@ -86,9 +86,22 @@ export default function InteractiveQuizView() {
     // NDRYSIM: Nuk kalon automatikisht, përdoruesi duhet të klikojë "Vazhdo"
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (isLastQuestion) {
       setQuizCompleted(true);
+      
+      // Submit quiz results to backend
+      try {
+        const answers = userAnswers.map(a => a === null ? -1 : a);
+        const response = await axios.post(`${API}/quizzes/submit`, {
+          user_id: userId,
+          quiz_id: quizId,
+          answers: answers
+        });
+        console.log('Quiz submitted:', response.data);
+      } catch (error) {
+        console.error('Failed to submit quiz:', error);
+      }
     } else {
       setCurrentQuestion(currentQuestion + 1);
       setSelectedAnswer(null);
