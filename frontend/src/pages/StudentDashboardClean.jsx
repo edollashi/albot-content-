@@ -46,8 +46,50 @@ export default function StudentDashboardClean() {
   };
 
   useEffect(() => {
-    loadStudentData();
+    if (studentId) {
+      loadStudentData();
+      loadProgressAndStats();
+    }
   }, [studentId]);
+  
+  const loadProgressAndStats = async () => {
+    try {
+      // Load progress
+      const progressRes = await fetch(`${BACKEND_URL}/api/progress/${studentId}`);
+      if (progressRes.ok) {
+        const data = await progressRes.json();
+        const progressList = data.progress || [];
+        console.log('Progress loaded:', progressList.length, 'quizzes');
+        
+        // Update completed quizzes
+        const sorted = progressList.sort((a, b) => 
+          new Date(b.completed_at || b.timestamp) - new Date(a.completed_at || a.timestamp)
+        );
+        setCompletedQuizzes(sorted.slice(0, 10));
+        
+        // Calculate XP and level from progress
+        const totalXP = progressList.length * 10;
+        const level = Math.floor(totalXP / 100) + 1;
+        setUserXP(totalXP);
+        setUserLevel(level);
+        
+        // Calculate achievements
+        const perfectScores = progressList.filter(p => p.percentage === 100).length;
+        const totalQuizzes = progressList.length;
+        
+        setAchievements({
+          perfect_score: perfectScores > 0,
+          fast_learner: totalQuizzes >= 3,
+          star_student: perfectScores >= 2,
+          perfect_attendance: false, // Based on attendance data
+          quiz_master: totalQuizzes >= 5,
+          rising_star: totalXP >= 50
+        });
+      }
+    } catch (error) {
+      console.error('Error loading progress:', error);
+    }
+  };
 
   const loadStudentData = async () => {
     try {
