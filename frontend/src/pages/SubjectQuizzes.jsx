@@ -113,6 +113,10 @@ export default function SubjectQuizzes() {
           'science_grade2_seasons',      // Stinët e Vitit
           // ALBANIAN - Grade 2 language basics
           'albanian_grade2_letters',     // Shkronjat - Zanore dhe Bashkëtingëllore
+          'albanian_grade2_reading_comprehension', // Kuptimi i Lexuarit
+          'albanian_grade2_grammar',     // Gramatika
+          'albanian_grade2_phonetics',   // Tingujt dhe Shkronjat
+          'albanian_grade2_sentences',   // Ndërtimi i Fjalive
           'albanian_grade2_nouns',       // Fjalët - Emrat
           'albanian_grade2_reading',     // Leximi - Fjali të Thjeshta
           'albanian_grade2_syllables',   // Tingujt dhe Rrokjet
