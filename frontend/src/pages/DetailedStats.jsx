@@ -38,21 +38,22 @@ export default function DetailedStats() {
 
   const loadDetailedStats = async () => {
     try {
-      // Load grades
-      const gradesRes = await fetch(`${API}/school/grades?student_id=${userId}`);
-      let grades = [];
-      if (gradesRes.ok) {
-        const data = await gradesRes.json();
-        grades = data.grades || [];
+      // Load progress (quiz results)
+      const progressRes = await fetch(`${API}/progress/${userId}`);
+      let progressList = [];
+      if (progressRes.ok) {
+        const data = await progressRes.json();
+        progressList = data.progress || [];
+        console.log('Loaded progress:', progressList.length, 'quizzes');
       }
 
-      // Calculate stats
-      const totalQuizzes = grades.length;
-      const averageScore = grades.length > 0 
-        ? (grades.reduce((sum, g) => sum + g.grade_value, 0) / grades.length * 20)
+      // Calculate stats from progress
+      const totalQuizzes = progressList.length;
+      const averageScore = progressList.length > 0 
+        ? (progressList.reduce((sum, p) => sum + p.percentage, 0) / progressList.length)
         : 0;
       
-      const perfectQuizzes = grades.filter(g => g.grade_value === 5.0).length;
+      const perfectQuizzes = progressList.filter(p => p.percentage === 100).length;
 
       // Performance by subject
       const bySubject = {};
