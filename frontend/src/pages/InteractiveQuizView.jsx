@@ -257,7 +257,7 @@ export default function InteractiveQuizView() {
                 size="lg"
                 onClick={() => {
                   // Navigate to dashboard and force reload
-                  navigate(`/student-dashboard?studentId=${userId || 'student-2a-01'}`);
+                  navigate(`/student/dashboard?studentId=${userId || 'student-2a-01'}&refresh=true`);
                   setTimeout(() => window.location.reload(), 100);
                 }}
                 className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-10 py-6 text-xl font-bold shadow-xl transform hover:scale-105 transition-all"
