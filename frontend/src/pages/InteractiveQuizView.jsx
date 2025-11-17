@@ -88,7 +88,7 @@ export default function InteractiveQuizView() {
 
   const handleNext = async () => {
     if (isLastQuestion) {
-      // Submit FIRST, then show completion
+      // Submit quiz and get results
       try {
         const answers = userAnswers.map(a => a === null ? -1 : a);
         console.log('Submitting quiz:', {user_id: userId, quiz_id: quizId, answers});
@@ -98,6 +98,14 @@ export default function InteractiveQuizView() {
           answers: answers
         });
         console.log('✅ Quiz submitted successfully:', response.data);
+        
+        // Store results to show in completion screen
+        window.localStorage.setItem('lastQuizResult', JSON.stringify({
+          score: response.data.score,
+          total: response.data.total,
+          percentage: response.data.percentage,
+          timestamp: new Date().toISOString()
+        }));
       } catch (error) {
         console.error('❌ Failed to submit quiz:', error.response?.data || error.message);
       }
