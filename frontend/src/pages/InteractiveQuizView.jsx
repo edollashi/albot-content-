@@ -73,6 +73,11 @@ export default function InteractiveQuizView() {
 
     setSelectedAnswer(answerIndex);
     setShowFeedback(true);
+    
+    // Save the user's answer
+    const newAnswers = [...userAnswers];
+    newAnswers[currentQuestion] = answerIndex;
+    setUserAnswers(newAnswers);
 
     const isCorrect = answerIndex === question.correct_answer;
 
