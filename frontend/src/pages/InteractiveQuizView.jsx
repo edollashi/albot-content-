@@ -248,8 +248,9 @@ export default function InteractiveQuizView() {
               <Button 
                 size="lg"
                 onClick={() => {
-                  // Force reload dashboard to show updated stats
-                  window.location.href = `/student-dashboard?studentId=${userId}&refresh=${Date.now()}`;
+                  // Navigate to dashboard and force reload
+                  navigate(`/student-dashboard?studentId=${userId || 'student-2a-01'}`);
+                  setTimeout(() => window.location.reload(), 100);
                 }}
                 className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-10 py-6 text-xl font-bold shadow-xl transform hover:scale-105 transition-all"
               >
