@@ -379,12 +379,50 @@ export default function InteractiveQuizView() {
         </CardHeader>
 
         <CardContent className="p-8">
-          {/* Question */}
-          <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-gray-800 mb-4">
-              {question.question_sq}
-            </h3>
-          </div>
+          {/* Reading Text (if present) */}
+          {(() => {
+            const questionText = question.question_sq || '';
+            const hasReadingText = questionText.includes('📖 LEXO TEKSTIN:');
+            
+            if (hasReadingText) {
+              const parts = questionText.split('\n\n');
+              const readingSection = parts.find(p => p.includes('📖 LEXO TEKSTIN:'));
+              const actualQuestion = parts[parts.length - 1];
+              
+              return (
+                <>
+                  {/* Reading Passage */}
+                  <div className="mb-8 bg-gradient-to-br from-blue-50 to-purple-50 p-6 rounded-2xl border-4 border-blue-300 shadow-lg">
+                    <div className="text-center mb-4">
+                      <div className="text-5xl mb-2">📖</div>
+                      <h4 className="text-xl font-bold text-blue-700">Lexo Tekstin me Kujdes!</h4>
+                    </div>
+                    <div className="bg-white rounded-xl p-6 shadow-inner">
+                      <p className="text-lg leading-relaxed text-gray-800 whitespace-pre-line">
+                        {readingSection.replace('📖 LEXO TEKSTIN:', '').trim()}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  {/* Question */}
+                  <div className="text-center mb-8">
+                    <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                      {actualQuestion}
+                    </h3>
+                  </div>
+                </>
+              );
+            }
+            
+            // Normal question without reading text
+            return (
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                  {questionText}
+                </h3>
+              </div>
+            );
+          })()}
 
           {/* Answer Options */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
