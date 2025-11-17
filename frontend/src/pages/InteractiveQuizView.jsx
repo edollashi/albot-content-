@@ -28,6 +28,7 @@ export default function InteractiveQuizView() {
   const [coins, setCoins] = useState(0);
   const [confetti, setConfetti] = useState(false);
   const [quizCompleted, setQuizCompleted] = useState(false);
+  const [userAnswers, setUserAnswers] = useState([]);
 
   useEffect(() => {
     loadQuiz();
