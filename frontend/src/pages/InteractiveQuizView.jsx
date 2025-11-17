@@ -244,11 +244,22 @@ export default function InteractiveQuizView() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg"
+                onClick={() => {
+                  // Force reload dashboard to show updated stats
+                  window.location.href = `/student-dashboard?studentId=${userId}&refresh=${Date.now()}`;
+                }}
+                className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-10 py-6 text-xl font-bold shadow-xl transform hover:scale-105 transition-all"
+              >
+                <BarChart3 className="w-6 h-6 mr-2" />
+                Shiko Dashboard
+              </Button>
+              <Button 
+                size="lg"
                 onClick={() => navigate(-1)}
                 className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-10 py-6 text-xl font-bold shadow-xl transform hover:scale-105 transition-all"
               >
                 <Home className="w-6 h-6 mr-2" />
-                Kthehu në Kuize
+                Kuize të Tjera
               </Button>
               <Button 
                 size="lg"
@@ -256,7 +267,7 @@ export default function InteractiveQuizView() {
                 onClick={() => window.location.reload()}
                 className="px-10 py-6 text-xl font-bold border-2 hover:bg-gray-50 transform hover:scale-105 transition-all"
               >
-                🔄 Përsërit Kuizin
+                🔄 Përsërit
               </Button>
             </div>
 
