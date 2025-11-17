@@ -50,7 +50,7 @@ export default function StudentDashboardClean() {
       loadStudentData();
       loadProgressAndStats();
     }
-  }, [studentId]);
+  }, [studentId, searchParams.get('refresh')]); // Reload when refresh param changes
   
   const loadProgressAndStats = async () => {
     try {
