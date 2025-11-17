@@ -38,6 +38,8 @@ export default function InteractiveQuizView() {
     try {
       const response = await axios.get(`${API}/quizzes/${quizId}`);
       setQuiz(response.data);
+      // Initialize userAnswers array with nulls
+      setUserAnswers(new Array(response.data.questions.length).fill(null));
       setLoading(false);
     } catch (error) {
       console.error("Error loading quiz:", error);
