@@ -124,7 +124,7 @@ export default function TimesTableRockStars() {
     if (userData && coinsEarned > 0) {
       try {
         const user = JSON.parse(userData);
-        const BACKEND_URL = "https://quiz-gamify.preview.emergentagent.com";
+        const BACKEND_URL = "https://learning-platform-23.preview.emergentagent.com";
         await fetch(`${BACKEND_URL}/api/school/avatar/${user.id}/add-coins?amount=${coinsEarned}&source=times_table&description=Times Table Rock Stars: ${questionsAnswered} pyetje të sakta&quiz_score=${score}`, {
           method: "POST"
         });

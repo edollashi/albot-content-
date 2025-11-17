@@ -18,7 +18,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Backend API
-API_URL = "https://quiz-gamify.preview.emergentagent.com/api"
+API_URL = "https://learning-platform-23.preview.emergentagent.com/api"
 
 
 async def create_all_demo_classes():

@@ -147,7 +147,7 @@ export default function QuizView() {
       
       // Award coins via API
       try {
-        const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://quiz-gamify.preview.emergentagent.com";
+        const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learning-platform-23.preview.emergentagent.com";
         await fetch(`${BACKEND_URL}/api/school/avatar/${user.id}/add-coins?amount=${coinsEarned}&source=quiz_completion&description=Kuiz i plotësuar: ${quiz.title_sq}&quiz_score=${percentage}`, {
           method: "POST"
         });

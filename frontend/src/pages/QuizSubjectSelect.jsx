@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import StudentSidebar from "../components/StudentSidebar";
 import { useState, useEffect } from "react";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://quiz-gamify.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learning-platform-23.preview.emergentagent.com";
 
 export default function QuizSubjectSelect() {
   const navigate = useNavigate();
