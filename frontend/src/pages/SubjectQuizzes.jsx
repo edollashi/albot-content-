@@ -117,6 +117,7 @@ export default function SubjectQuizzes() {
           'albanian_grade2_grammar',     // Gramatika
           'albanian_grade2_phonetics',   // Tingujt dhe Shkronjat
           'albanian_grade2_sentences',   // Ndërtimi i Fjalive
+          'albanian_grade2_advanced',    // Gjuhë Shqipe - Përparim
           'albanian_grade2_nouns',       // Fjalët - Emrat
           'albanian_grade2_reading',     // Leximi - Fjali të Thjeshta
           'albanian_grade2_syllables',   // Tingujt dhe Rrokjet
