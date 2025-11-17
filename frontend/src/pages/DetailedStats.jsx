@@ -55,16 +55,25 @@ export default function DetailedStats() {
       
       const perfectQuizzes = progressList.filter(p => p.percentage === 100).length;
 
-      // Performance by subject
+      // Performance by subject from quiz_id
       const bySubject = {};
-      grades.forEach(g => {
-        const subject = g.subject_name_sq || g.subject_id || 'Tjetër';
-        if (!bySubject[subject]) {
-          bySubject[subject] = { total: 0, sum: 0, count: 0 };
+      progressList.forEach(p => {
+        // Extract subject from quiz_id (e.g., math_grade2_addition_20 -> math)
+        const quizId = p.quiz_id || '';
+        const subject = quizId.split('_')[0] || 'other';
+        const subjectName = subject === 'math' ? 'Matematikë' :
+                           subject === 'science' ? 'Shkencë' :
+                           subject === 'english' ? 'Anglisht' :
+                           subject === 'culture' ? 'Kulturë' :
+                           subject === 'tech' ? 'Teknologji' :
+                           'Tjetër';
+        
+        if (!bySubject[subjectName]) {
+          bySubject[subjectName] = { total: 0, sum: 0, count: 0 };
         }
-        bySubject[subject].sum += g.grade_value;
-        bySubject[subject].count += 1;
-        bySubject[subject].total = (bySubject[subject].sum / bySubject[subject].count) * 20;
+        bySubject[subjectName].sum += p.percentage;
+        bySubject[subjectName].count += 1;
+        bySubject[subjectName].total = bySubject[subjectName].sum / bySubject[subjectName].count;
       });
 
       const performanceBySubject = Object.keys(bySubject).map(subject => ({
