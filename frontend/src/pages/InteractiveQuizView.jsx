@@ -16,6 +16,9 @@ import '../styles/quiz-animations.css';
 export default function InteractiveQuizView() {
   const { quizId } = useParams();
   const navigate = useNavigate();
+  const searchParams = new URLSearchParams(window.location.search);
+  const userId = searchParams.get('userId') || localStorage.getItem('userId');
+  
   const [quiz, setQuiz] = useState(null);
   const [loading, setLoading] = useState(true);
   const [currentQuestion, setCurrentQuestion] = useState(0);
