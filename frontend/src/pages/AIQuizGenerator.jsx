@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = "https://learning-platform-23.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learning-platform-23.preview.emergentagent.com";
 
 export default function AIQuizGenerator() {
   const navigate = useNavigate();
