@@ -478,7 +478,7 @@ async def get_feedback(request: AIFeedbackRequest):
 # Progress routes
 @api_router.get("/progress/{user_id}")
 async def get_user_progress(user_id: str):
-    progress_list = await db.progress.find(
+    progress_list = await db.student_progress.find(
         {"user_id": user_id},
         {"_id": 0}
     ).sort("timestamp", -1).to_list(100)
