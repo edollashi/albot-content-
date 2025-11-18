@@ -293,14 +293,63 @@ export default function StudentDashboardClean() {
       
       {/* Main Content */}
       <div className="flex-1 lg:ml-64 transition-all duration-300">
-        {/* Header */}
-        <div className="bg-white shadow-md sticky top-0 z-10">
-          <div className="max-w-7xl mx-auto px-4 py-4">
-            <div className="text-center">
-              <h1 className="text-2xl font-bold text-gray-900">
-                👨‍🎓 {student?.first_name} {student?.last_name}
-              </h1>
-              <p className="text-gray-600">Dashboard Nxënësi</p>
+        {/* Header with Avatar */}
+        <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 shadow-xl sticky top-0 z-10">
+          <div className="max-w-7xl mx-auto px-4 py-6">
+            <div className="flex items-center justify-between">
+              {/* Avatar and Name */}
+              <div className="flex items-center gap-6">
+                {/* Avatar Display */}
+                <div className="relative">
+                  <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-2xl border-4 border-yellow-300 transform hover:scale-110 transition-all duration-300">
+                    <div className="text-6xl">
+                      {(() => {
+                        // Map avatar item_id to emoji
+                        const avatarMap = {
+                          'avatar_rocket': '🚀',
+                          'avatar_star': '⭐',
+                          'avatar_crown': '👑',
+                          'avatar_trophy': '🏆',
+                          'avatar_wizard': '🧙',
+                          'avatar_robot': '🤖',
+                          'avatar_unicorn': '🦄',
+                          'avatar_fire': '🔥'
+                        };
+                        return avatarMap[equippedAvatar] || '👨‍🎓';
+                      })()}
+                    </div>
+                  </div>
+                  {equippedAvatar && (
+                    <div className="absolute -bottom-1 -right-1 bg-yellow-400 rounded-full p-1 shadow-lg">
+                      <Zap className="w-4 h-4 text-yellow-900" />
+                    </div>
+                  )}
+                </div>
+                
+                {/* Name and Level */}
+                <div className="text-white">
+                  <h1 className="text-3xl font-bold drop-shadow-lg">
+                    {student?.first_name} {student?.last_name}
+                  </h1>
+                  <div className="flex items-center gap-3 mt-2">
+                    <div className="bg-white/20 backdrop-blur-sm rounded-full px-4 py-1">
+                      <span className="text-sm font-semibold">Niveli {userLevel}</span>
+                    </div>
+                    <div className="bg-yellow-400 text-yellow-900 rounded-full px-4 py-1 font-bold flex items-center gap-1 shadow-lg">
+                      <span className="text-lg">🪙</span>
+                      <span>{userCoins}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Shop Button */}
+              <Button
+                onClick={() => navigate('/shop')}
+                className="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold px-6 py-3 text-lg shadow-xl transform hover:scale-105 transition-all"
+              >
+                🛍️ Shop
+              </Button>
             </div>
           </div>
         </div>
