@@ -3,7 +3,8 @@ import os
 
 mongo_url = os.environ.get('MONGO_URL')
 client = MongoClient(mongo_url)
-db = client['albot_edu']
+DB_NAME = os.environ.get('DB_NAME', 'albot_edu')
+db = client[DB_NAME]
 
 # Update the Albanian Grade 2 Advanced quiz with explanations
 quiz_id = 'albanian_grade2_advanced_2'

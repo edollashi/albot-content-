@@ -2,7 +2,8 @@ from pymongo import MongoClient
 import os, uuid
 mongo_url = os.environ.get('MONGO_URL')
 client = MongoClient(mongo_url)
-db = client['albot_edu']
+DB_NAME = os.environ.get('DB_NAME', 'albot_edu')
+db = client[DB_NAME]
 
 quizzes = [
     # ENGLISH

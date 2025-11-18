@@ -9,7 +9,8 @@ import uuid
 
 MONGO_URL = os.environ.get("MONGO_URL", "mongodb://localhost:27017")
 client = AsyncIOMotorClient(MONGO_URL)
-db = client["albot_edu"]
+DB_NAME = os.environ.get('DB_NAME', 'albot_edu')
+db = client[DB_NAME]
 
 # Generate 900+ more words to reach 1000+
 ADDITIONAL_WORDS = []
