@@ -271,7 +271,7 @@ async def get_user_inventory(user_id: str):
     db = client[DB_NAME]
     
     try:
-        inventory = await db.user_inventory.find_one({"user_id": user_id})
+        inventory = await db.user_inventory.find_one({"user_id": user_id}, {"_id": 0})
         
         if not inventory:
             # Initialize inventory
@@ -282,7 +282,13 @@ async def get_user_inventory(user_id: str):
                 "equipped_theme": None
             }
             await db.user_inventory.insert_one(new_inventory)
-            return new_inventory
+            # Return without _id
+            return {
+                "user_id": user_id,
+                "owned_items": [],
+                "equipped_avatar": None,
+                "equipped_theme": None
+            }
         
         return inventory
     
