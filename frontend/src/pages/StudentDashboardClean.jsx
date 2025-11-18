@@ -56,6 +56,20 @@ export default function StudentDashboardClean() {
   
   const loadProgressAndStats = async () => {
     try {
+      // Load user coins
+      const coinsRes = await fetch(`${BACKEND_URL}/api/coins-shop/coins/${studentId}`);
+      if (coinsRes.ok) {
+        const coinsData = await coinsRes.json();
+        setUserCoins(coinsData.coins || 0);
+      }
+      
+      // Load user inventory (equipped avatar)
+      const invRes = await fetch(`${BACKEND_URL}/api/coins-shop/inventory/${studentId}`);
+      if (invRes.ok) {
+        const invData = await invRes.json();
+        setEquippedAvatar(invData.equipped_avatar);
+      }
+      
       // Load progress
       const progressRes = await fetch(`${BACKEND_URL}/api/progress/${studentId}`);
       if (progressRes.ok) {
