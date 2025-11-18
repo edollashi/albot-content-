@@ -11,7 +11,9 @@ MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
 
 async def create_grade2_quizzes():
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     # Kuiz 1: Mbledhja deri në 20
     quiz1 = {

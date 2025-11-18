@@ -10,7 +10,9 @@ MONGO_URL = os.environ.get('MONGO_URL', 'mongodb://localhost:27017')
 
 async def randomize_all_lessons():
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     # Merr të gjitha mësimet
     all_lessons = await db.enhanced_lessons.find({}).to_list(length=1000)

@@ -188,7 +188,9 @@ SHOP_ITEMS = [
 async def get_user_coins(user_id: str):
     """Get user's current coins"""
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     try:
         user_coins = await db.user_coins.find_one({"user_id": user_id})
@@ -213,7 +215,9 @@ async def get_user_coins(user_id: str):
 async def add_coins(user_id: str, amount: int):
     """Add coins to user account"""
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     try:
         user_coins = await db.user_coins.find_one({"user_id": user_id})
@@ -262,7 +266,9 @@ async def get_shop_items_by_category(category: str):
 async def get_user_inventory(user_id: str):
     """Get user's inventory (owned items)"""
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     try:
         inventory = await db.user_inventory.find_one({"user_id": user_id})
@@ -287,7 +293,9 @@ async def get_user_inventory(user_id: str):
 async def purchase_item(user_id: str, item_id: str):
     """Purchase an item from the shop"""
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     try:
         # Find the item
@@ -344,7 +352,9 @@ async def purchase_item(user_id: str, item_id: str):
 async def equip_item(user_id: str, item_id: str):
     """Equip an avatar or theme"""
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     try:
         inventory = await db.user_inventory.find_one({"user_id": user_id})

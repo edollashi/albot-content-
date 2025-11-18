@@ -126,7 +126,9 @@ async def get_global_leaderboard(limit: int = 50):
 async def get_grade_leaderboard(grade: int, limit: int = 20):
     """Get leaderboard for specific grade"""
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     try:
         # Get students in this grade
@@ -212,7 +214,9 @@ async def get_grade_leaderboard(grade: int, limit: int = 20):
 async def get_user_rank(user_id: str):
     """Get specific user's rank in global leaderboard"""
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     try:
         # Get global leaderboard

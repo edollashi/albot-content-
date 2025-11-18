@@ -25,7 +25,9 @@ def randomize_options(options, correct_answer):
 
 async def create_albanian_content():
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+
+    db = client[DB_NAME]
     
     quizzes = []
     lessons = []
