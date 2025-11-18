@@ -112,6 +112,50 @@ SHOP_ITEMS = [
         "icon": "🤖",
         "unlocked_by_default": False
     },
+    {
+        "item_id": "avatar_unicorn",
+        "name": "Unicorn Avatar",
+        "name_sq": "Avatar Njëbrirësh",
+        "description": "Magical and rare!",
+        "description_sq": "Magjik dhe i rrallë!",
+        "category": "avatar",
+        "price": 1500,
+        "icon": "🦄",
+        "unlocked_by_default": False
+    },
+    {
+        "item_id": "avatar_fire",
+        "name": "Fire Avatar",
+        "name_sq": "Avatar Zjarr",
+        "description": "You're on fire!",
+        "description_sq": "Je në flakë!",
+        "category": "avatar",
+        "price": 900,
+        "icon": "🔥",
+        "unlocked_by_default": False
+    },
+    {
+        "item_id": "avatar_lightning",
+        "name": "Lightning Avatar",
+        "name_sq": "Avatar Rrufë",
+        "description": "Fast as lightning!",
+        "description_sq": "I shpejtë si rrufeja!",
+        "category": "avatar",
+        "price": 700,
+        "icon": "⚡",
+        "unlocked_by_default": False
+    },
+    {
+        "item_id": "avatar_brain",
+        "name": "Brain Avatar",
+        "name_sq": "Avatar Tru",
+        "description": "Super smart!",
+        "description_sq": "Super i zgjuar!",
+        "category": "avatar",
+        "price": 850,
+        "icon": "🧠",
+        "unlocked_by_default": False
+    },
     
     # Themes
     {
