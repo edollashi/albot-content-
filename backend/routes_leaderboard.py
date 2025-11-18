@@ -28,7 +28,8 @@ class LeaderboardEntry(BaseModel):
 async def get_global_leaderboard(limit: int = 50):
     """Get global leaderboard - all students ranked by XP"""
     client = AsyncIOMotorClient(MONGO_URL)
-    db = client.albot_edu
+    DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+    db = client[DB_NAME]
     
     try:
         # Get all students
