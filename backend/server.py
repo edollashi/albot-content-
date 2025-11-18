@@ -400,7 +400,7 @@ async def submit_quiz(submission: QuizSubmission):
     doc['completed_at'] = doc['timestamp']  # Add for compatibility
     doc['percentage'] = round((score / total) * 100, 1)
     doc['quiz_title'] = quiz.get('title_sq', quiz.get('title', 'Kuiz'))
-    await db.progress.insert_one(doc)
+    await db.student_progress.insert_one(doc)
     
     return {
         "score": score,
