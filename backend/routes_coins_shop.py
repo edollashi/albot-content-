@@ -315,7 +315,7 @@ async def purchase_item(user_id: str, item_id: str):
             raise HTTPException(status_code=400, detail="Not enough coins")
         
         # Check if already owned
-        inventory = await db.user_inventory.find_one({"user_id": user_id})
+        inventory = await db.user_inventory.find_one({"user_id": user_id}, {"_id": 0})
         if inventory and item_id in inventory.get("owned_items", []):
             raise HTTPException(status_code=400, detail="Already owned")
         
