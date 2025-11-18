@@ -310,7 +310,7 @@ async def purchase_item(user_id: str, item_id: str):
             raise HTTPException(status_code=404, detail="Item not found")
         
         # Get user coins
-        user_coins = await db.user_coins.find_one({"user_id": user_id})
+        user_coins = await db.user_coins.find_one({"user_id": user_id}, {"_id": 0})
         if not user_coins or user_coins.get("coins", 0) < item["price"]:
             raise HTTPException(status_code=400, detail="Not enough coins")
         
