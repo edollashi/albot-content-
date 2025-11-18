@@ -193,7 +193,7 @@ async def get_user_coins(user_id: str):
     db = client[DB_NAME]
     
     try:
-        user_coins = await db.user_coins.find_one({"user_id": user_id})
+        user_coins = await db.user_coins.find_one({"user_id": user_id}, {"_id": 0})
         
         if not user_coins:
             # Initialize coins for new user
