@@ -1,70 +1,49 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Trophy, Star, Zap, Target, Clock, ArrowLeft } from 'lucide-react';
+import { Trophy, Star, Zap, Crown, Medal, Target, ArrowLeft } from 'lucide-react';
+import Confetti from 'react-confetti';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learning-platform-23.preview.emergentagent.com";
 
 export default function TimesTableRockStars() {
+  // Get userId from localStorage or URL
+  const userId = localStorage.getItem('userId') || 'student-2a-01';
   const navigate = useNavigate();
+  
+  // Game state
   const [gameMode, setGameMode] = useState(null); // 'practice', 'challenge', 'test'
-  const [selectedTables, setSelectedTables] = useState([]); // Changed to array for multiple selection
-  const [currentQuestion, setCurrentQuestion] = useState(null);
+  const [selectedTables, setSelectedTables] = useState([]);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [questions, setQuestions] = useState([]);
+  const [userAnswer, setUserAnswer] = useState('');
   const [score, setScore] = useState(0);
+  const [streak, setStreak] = useState(0);
   const [timeLeft, setTimeLeft] = useState(60);
   const [gameStarted, setGameStarted] = useState(false);
-  const [answer, setAnswer] = useState('');
-  const [streak, setStreak] = useState(0);
-  const [questionsAnswered, setQuestionsAnswered] = useState(0);
-  const [correctAnswers, setCorrectAnswers] = useState(0);
-  const [wrongAnswers, setWrongAnswers] = useState(0);
-  const [feedback, setFeedback] = useState(null); // 'correct', 'wrong', or null
+  const [gameEnded, setGameEnded] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const [answerSubmitted, setAnswerSubmitted] = useState(false);
 
+  // Table selection (1-12)
   const tables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
+  // Timer for challenge/test modes
   useEffect(() => {
-    let timer;
-    if (gameStarted && timeLeft > 0) {
-      timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
-    } else if (timeLeft === 0) {
-      endGame();
+    if (gameStarted && !gameEnded && (gameMode === 'challenge' || gameMode === 'test')) {
+      if (timeLeft > 0) {
+        const timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000);
+        return () => clearTimeout(timer);
+      } else {
+        endGame();
+      }
     }
-    return () => clearTimeout(timer);
-  }, [timeLeft, gameStarted]);
+  }, [timeLeft, gameStarted, gameEnded, gameMode]);
 
-  const generateQuestion = () => {
-    if (!selectedTables || selectedTables.length === 0) return;
-    // Pick a random table from selected tables
-    const randomTable = selectedTables[Math.floor(Math.random() * selectedTables.length)];
-    const num1 = randomTable;
-    const num2 = Math.floor(Math.random() * 12) + 1;
-    setCurrentQuestion({ num1, num2, answer: num1 * num2 });
-  };
-
-  const startGame = (mode) => {
-    if (selectedTables.length === 0) {
-      alert('Zgjidh të paktën një tabelë!');
-      return;
-    }
-    
-    setGameMode(mode);
-    setScore(0);
-    setStreak(0);
-    setQuestionsAnswered(0);
-    setCorrectAnswers(0);
-    setWrongAnswers(0);
-    setFeedback(null);
-    setTimeLeft(mode === 'test' ? 60 : mode === 'challenge' ? 120 : 300);
-    
-    // Generate first question immediately from selected tables
-    const randomTable = selectedTables[Math.floor(Math.random() * selectedTables.length)];
-    const num1 = randomTable;
-    const num2 = Math.floor(Math.random() * 12) + 1;
-    setCurrentQuestion({ num1, num2, answer: num1 * num2 });
-    
-    setGameStarted(true);
-  };
-
-  const toggleTableSelection = (table) => {
+  const toggleTable = (table) => {
     if (selectedTables.includes(table)) {
       setSelectedTables(selectedTables.filter(t => t !== table));
     } else {
@@ -72,123 +51,171 @@ export default function TimesTableRockStars() {
     }
   };
 
-  const selectAllTables = () => {
-    setSelectedTables([...tables]);
+  const generateQuestions = () => {
+    const numQuestions = gameMode === 'test' ? 25 : 10;
+    const newQuestions = [];
+
+    for (let i = 0; i < numQuestions; i++) {
+      const table = selectedTables[Math.floor(Math.random() * selectedTables.length)];
+      const multiplier = Math.floor(Math.random() * 12) + 1;
+      newQuestions.push({
+        table,
+        multiplier,
+        answer: table * multiplier,
+        question: `${table} × ${multiplier}`
+      });
+    }
+
+    return newQuestions;
   };
 
-  const clearSelection = () => {
-    setSelectedTables([]);
+  const startGame = () => {
+    if (selectedTables.length === 0) {
+      alert('Zgjidh të paktën një tabelë!');
+      return;
+    }
+
+    const newQuestions = generateQuestions();
+    setQuestions(newQuestions);
+    setCurrentQuestion(0);
+    setScore(0);
+    setStreak(0);
+    setGameStarted(true);
+    setGameEnded(false);
+    setUserAnswer('');
+    setFeedback('');
+    setAnswerSubmitted(false);
+    
+    if (gameMode === 'challenge') {
+      setTimeLeft(60); // 60 seconds
+    } else if (gameMode === 'test') {
+      setTimeLeft(120); // 2 minutes
+    }
   };
 
-  const checkAnswer = () => {
-    if (!currentQuestion || !answer) return; // Safety check
-    
-    const isCorrect = parseInt(answer) === currentQuestion.answer;
-    
+  const submitAnswer = () => {
+    const currentQ = questions[currentQuestion];
+    const isCorrect = parseInt(userAnswer) === currentQ.answer;
+
+    setAnswerSubmitted(true);
+
     if (isCorrect) {
-      setScore(score + 10 + (streak * 2));
+      setScore(score + 1);
       setStreak(streak + 1);
-      setQuestionsAnswered(questionsAnswered + 1);
-      setCorrectAnswers(correctAnswers + 1);
-      setFeedback('correct');
+      setFeedback('🎉 SAKTË!');
+      
+      if (streak >= 4) {
+        setShowConfetti(true);
+        setTimeout(() => setShowConfetti(false), 2000);
+      }
     } else {
       setStreak(0);
-      setWrongAnswers(wrongAnswers + 1);
-      setFeedback('wrong');
+      setFeedback(`❌ Jo mirë! Përgjigjja ishte ${currentQ.answer}`);
     }
-    
-    setAnswer('');
-    
-    // Show feedback for 800ms then generate next question
+
+    // Move to next question after 1.5 seconds
     setTimeout(() => {
-      setFeedback(null);
-      // Generate next question from selected tables
-      if (selectedTables && selectedTables.length > 0) {
-        const randomTable = selectedTables[Math.floor(Math.random() * selectedTables.length)];
-        const num1 = randomTable;
-        const num2 = Math.floor(Math.random() * 12) + 1;
-        setCurrentQuestion({ num1, num2, answer: num1 * num2 });
+      if (currentQuestion < questions.length - 1) {
+        setCurrentQuestion(currentQuestion + 1);
+        setUserAnswer('');
+        setFeedback('');
+        setAnswerSubmitted(false);
+      } else {
+        endGame();
       }
-    }, 800);
+    }, 1500);
   };
 
   const endGame = async () => {
+    setGameEnded(true);
     setGameStarted(false);
-    
-    // Award coins based on performance
-    const coinsPerQuestion = 5;
-    const coinsEarned = questionsAnswered * coinsPerQuestion;
-    
-    // Award coins if user is logged in
-    const userData = localStorage.getItem("albot_user");
-    if (userData && coinsEarned > 0) {
-      try {
-        const user = JSON.parse(userData);
-        const BACKEND_URL = "https://learning-platform-23.preview.emergentagent.com";
-        await fetch(`${BACKEND_URL}/api/school/avatar/${user.id}/add-coins?amount=${coinsEarned}&source=times_table&description=Times Table Rock Stars: ${questionsAnswered} pyetje të sakta&quiz_score=${score}`, {
-          method: "POST"
-        });
-      } catch (error) {
-        console.error("Error awarding coins:", error);
-      }
+
+    // Calculate coins earned
+    const coinsEarned = score * 5;
+
+    // Award coins to student
+    try {
+      await axios.post(`${BACKEND_URL}/api/rewards/${userId}/add-coins`, {
+        action: 'times_tables_game',
+        score: (score / questions.length) * 100
+      });
+      console.log(`✅ Awarded ${coinsEarned} coins to student`);
+    } catch (error) {
+      console.error('Error awarding coins:', error);
     }
   };
 
-  // Main Menu
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter' && !answerSubmitted) {
+      submitAnswer();
+    }
+  };
+
+  // Mode selection screen
   if (!gameMode) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 p-6">
-        <div className="max-w-6xl mx-auto">
+      <div className="min-h-screen bg-gradient-to-br from-red-100 via-orange-100 to-yellow-100 p-8">
+        <div className="max-w-5xl mx-auto">
+          {/* Back button */}
           <Button
             variant="ghost"
-            onClick={() => navigate('/subjects')}
-            className="mb-6 text-white hover:bg-white/20"
+            onClick={() => navigate(-1)}
+            className="mb-4 flex items-center gap-2"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
+            <ArrowLeft className="w-5 h-5" />
             Kthehu
           </Button>
 
+          {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-7xl font-black text-white mb-4 animate-pulse" style={{fontFamily: 'Fredoka'}}>
-              🎸 TABELA E SHUMËZIMIT 🎸
+            <div className="text-8xl mb-4">🎸</div>
+            <h1 className="text-6xl font-bold bg-gradient-to-r from-red-600 to-orange-600 bg-clip-text text-transparent mb-4">
+              Times Table Rock Stars
             </h1>
-            <p className="text-2xl text-yellow-300 mb-8">
-              Bëhu një yll i matematikës!
-            </p>
+            <p className="text-xl text-gray-700">Zgjidh një mënyrë për të luajtur!</p>
           </div>
 
-          {/* Mode Selection Cards */}
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <Card className="bg-gradient-to-br from-green-400 to-green-600 border-4 border-white shadow-2xl hover:scale-105 transition cursor-pointer" onClick={() => setGameMode('practice')}>
-              <CardHeader>
+          {/* Game modes */}
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* Practice Mode */}
+            <Card className="cursor-pointer hover:shadow-2xl transition-all transform hover:scale-105"
+                  onClick={() => setGameMode('practice')}>
+              <CardHeader className="bg-gradient-to-br from-blue-400 to-blue-600 text-white rounded-t-xl">
                 <div className="text-6xl text-center mb-2">🎯</div>
-                <CardTitle className="text-3xl text-white text-center">Stërvitje</CardTitle>
+                <CardTitle className="text-2xl text-center">Stërvitje</CardTitle>
               </CardHeader>
-              <CardContent className="text-white text-center">
-                <p className="text-lg">Merr kohën tënde dhe mëso!</p>
-                <p className="text-sm mt-2 opacity-80">5 minuta</p>
+              <CardContent className="pt-6">
+                <p className="text-gray-700 text-center">
+                  Mëso me qetësi pa kohë limite
+                </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-orange-400 to-orange-600 border-4 border-white shadow-2xl hover:scale-105 transition cursor-pointer" onClick={() => setGameMode('challenge')}>
-              <CardHeader>
+            {/* Challenge Mode */}
+            <Card className="cursor-pointer hover:shadow-2xl transition-all transform hover:scale-105"
+                  onClick={() => setGameMode('challenge')}>
+              <CardHeader className="bg-gradient-to-br from-orange-400 to-red-600 text-white rounded-t-xl">
                 <div className="text-6xl text-center mb-2">⚡</div>
-                <CardTitle className="text-3xl text-white text-center">Sfidë</CardTitle>
+                <CardTitle className="text-2xl text-center">Sfidë</CardTitle>
               </CardHeader>
-              <CardContent className="text-white text-center">
-                <p className="text-lg">Sa shumë mund të përgjigjesësh?</p>
-                <p className="text-sm mt-2 opacity-80">2 minuta</p>
+              <CardContent className="pt-6">
+                <p className="text-gray-700 text-center">
+                  60 sekonda - Sa të shpejt je?
+                </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-red-500 to-red-700 border-4 border-white shadow-2xl hover:scale-105 transition cursor-pointer" onClick={() => setGameMode('test')}>
-              <CardHeader>
-                <div className="text-6xl text-center mb-2">🏆</div>
-                <CardTitle className="text-3xl text-white text-center">Test</CardTitle>
+            {/* Test Mode */}
+            <Card className="cursor-pointer hover:shadow-2xl transition-all transform hover:scale-105"
+                  onClick={() => setGameMode('test')}>
+              <CardHeader className="bg-gradient-to-br from-purple-400 to-purple-600 text-white rounded-t-xl">
+                <div className="text-6xl text-center mb-2">👑</div>
+                <CardTitle className="text-2xl text-center">Test</CardTitle>
               </CardHeader>
-              <CardContent className="text-white text-center">
-                <p className="text-lg">Testo shpejtësinë tënde!</p>
-                <p className="text-sm mt-2 opacity-80">1 minutë</p>
+              <CardContent className="pt-6">
+                <p className="text-gray-700 text-center">
+                  25 pyetje - A je Rock Star?
+                </p>
               </CardContent>
             </Card>
           </div>
@@ -197,256 +224,250 @@ export default function TimesTableRockStars() {
     );
   }
 
-  // Table Selection
-  if (gameMode && !gameStarted) {
+  // Table selection screen
+  if (!gameStarted && !gameEnded) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 p-6">
-        <div className="max-w-6xl mx-auto">
+      <div className="min-h-screen bg-gradient-to-br from-red-100 via-orange-100 to-yellow-100 p-8">
+        <div className="max-w-4xl mx-auto">
+          {/* Back button */}
           <Button
             variant="ghost"
-            onClick={() => { setGameMode(null); setSelectedTables([]); }}
-            className="mb-6 text-white hover:bg-white/20"
+            onClick={() => setGameMode(null)}
+            className="mb-4 flex items-center gap-2"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
+            <ArrowLeft className="w-5 h-5" />
             Kthehu
           </Button>
 
-          <div className="text-center mb-8">
-            <h2 className="text-5xl font-black text-white mb-4">
-              Zgjidh Tabelat 🎯
-            </h2>
-            <p className="text-2xl text-white/90 mb-4">
-              Kliko për të zgjedhur shumë tabela njëkohësisht!
-            </p>
-            <div className="text-3xl text-yellow-300 font-bold">
-              {selectedTables.length > 0 
-                ? `${selectedTables.length} tabelë të zgjedhura: ${selectedTables.sort((a,b) => a-b).join(', ')}×` 
-                : 'Nuk është zgjedhur asnjë tabelë'}
-            </div>
-          </div>
+          <Card className="shadow-2xl">
+            <CardHeader className="bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-t-xl">
+              <CardTitle className="text-3xl text-center">
+                🎸 Zgjidh Tabelat
+              </CardTitle>
+              <p className="text-center text-red-100 mt-2">
+                Kliko në tabelat që dëshiron të stërvitesh
+              </p>
+            </CardHeader>
+            <CardContent className="p-8">
+              {/* Table grid */}
+              <div className="grid grid-cols-4 gap-4 mb-8">
+                {tables.map(table => (
+                  <Button
+                    key={table}
+                    onClick={() => toggleTable(table)}
+                    className={`h-20 text-2xl font-bold transition-all ${
+                      selectedTables.includes(table)
+                        ? 'bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-lg scale-110'
+                        : 'bg-white text-gray-700 border-2 border-gray-300 hover:border-orange-400'
+                    }`}
+                  >
+                    {table}×
+                  </Button>
+                ))}
+              </div>
 
-          {/* Quick Select Buttons */}
-          <div className="flex gap-4 justify-center mb-6">
-            <Button
-              onClick={selectAllTables}
-              className="bg-green-500 hover:bg-green-600 text-white px-8 py-4 text-lg font-bold"
-            >
-              ✓ Zgjidh Të Gjitha
-            </Button>
-            <Button
-              onClick={clearSelection}
-              className="bg-red-500 hover:bg-red-600 text-white px-8 py-4 text-lg font-bold"
-            >
-              ✕ Pastro
-            </Button>
-          </div>
+              {/* Selected count */}
+              {selectedTables.length > 0 && (
+                <div className="text-center mb-6 p-4 bg-yellow-100 rounded-xl">
+                  <p className="text-lg font-semibold text-gray-800">
+                    ✅ {selectedTables.length} tabelë të zgjedhura: {selectedTables.sort((a, b) => a - b).map(t => `${t}×`).join(', ')}
+                  </p>
+                </div>
+              )}
 
-          {/* Table Grid */}
-          <div className="grid grid-cols-4 md:grid-cols-6 gap-4 mb-8">
-            {tables.map(table => (
+              {/* Start button */}
               <Button
-                key={table}
-                onClick={() => toggleTableSelection(table)}
-                className={`h-24 text-4xl font-black shadow-lg hover:scale-110 transition ${
-                  selectedTables.includes(table)
-                    ? 'bg-yellow-300 text-purple-600 border-4 border-white'
-                    : 'bg-white text-purple-600 hover:bg-gray-100'
-                }`}
+                onClick={startGame}
+                disabled={selectedTables.length === 0}
+                size="lg"
+                className="w-full py-8 text-2xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white shadow-xl"
               >
-                {table}×
+                🚀 Fillo Lojën!
               </Button>
-            ))}
-          </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
-          {/* Start Game Button */}
-          <div className="text-center">
-            <Button
-              onClick={() => startGame(gameMode)}
-              disabled={selectedTables.length === 0}
-              className="h-20 px-16 text-3xl font-black bg-gradient-to-r from-green-400 to-blue-500 hover:from-green-500 hover:to-blue-600 text-white shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              🚀 Fillo Lojën!
-            </Button>
-            {selectedTables.length === 0 && (
-              <p className="text-white text-xl mt-4">⬆️ Zgjidh të paktën një tabelë për të filluar</p>
+  // Game screen
+  if (gameStarted && !gameEnded) {
+    const currentQ = questions[currentQuestion];
+    const progress = ((currentQuestion + 1) / questions.length) * 100;
+
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-red-100 via-orange-100 to-yellow-100 p-8">
+        {showConfetti && (
+          <Confetti
+            width={window.innerWidth}
+            height={window.innerHeight}
+            recycle={false}
+            numberOfPieces={200}
+          />
+        )}
+
+        <div className="max-w-3xl mx-auto">
+          {/* Stats bar */}
+          <div className="bg-white rounded-xl shadow-lg p-4 mb-6 flex justify-between items-center">
+            <div className="flex items-center gap-2">
+              <Trophy className="w-6 h-6 text-yellow-600" />
+              <span className="text-xl font-bold">{score}/{questions.length}</span>
+            </div>
+            
+            <div className="flex items-center gap-2">
+              <Zap className="w-6 h-6 text-orange-600" />
+              <span className="text-xl font-bold">{streak} 🔥</span>
+            </div>
+
+            {(gameMode === 'challenge' || gameMode === 'test') && (
+              <div className={`flex items-center gap-2 ${
+                timeLeft < 10 ? 'text-red-600 animate-pulse' : 'text-blue-600'
+              }`}>
+                <Target className="w-6 h-6" />
+                <span className="text-xl font-bold">{timeLeft}s</span>
+              </div>
             )}
           </div>
-        </div>
-      </div>
-    );
-  }
 
-  // Game Screen
-  if (gameStarted && currentQuestion) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 p-6">
-        <div className="max-w-4xl mx-auto">
-          {/* Stats Header */}
-          <div className="grid grid-cols-5 gap-3 mb-8">
-            <Card className="bg-white/90">
-              <CardContent className="pt-3 text-center">
-                <Clock className="w-6 h-6 mx-auto mb-1 text-blue-600" />
-                <div className="text-2xl font-black">{timeLeft}s</div>
-                <div className="text-xs text-gray-600">Koha</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-white/90">
-              <CardContent className="pt-3 text-center">
-                <Trophy className="w-6 h-6 mx-auto mb-1 text-yellow-600" />
-                <div className="text-2xl font-black">{score}</div>
-                <div className="text-xs text-gray-600">Pikët</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-green-100 border-2 border-green-500">
-              <CardContent className="pt-3 text-center">
-                <div className="text-3xl mb-1">✅</div>
-                <div className="text-2xl font-black text-green-600">{correctAnswers}</div>
-                <div className="text-xs text-green-700 font-bold">Saktë</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-red-100 border-2 border-red-500">
-              <CardContent className="pt-3 text-center">
-                <div className="text-3xl mb-1">❌</div>
-                <div className="text-2xl font-black text-red-600">{wrongAnswers}</div>
-                <div className="text-xs text-red-700 font-bold">Gabim</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-white/90">
-              <CardContent className="pt-3 text-center">
-                <Zap className="w-6 h-6 mx-auto mb-1 text-orange-600" />
-                <div className="text-2xl font-black">{streak}🔥</div>
-                <div className="text-xs text-gray-600">Streak</div>
-              </CardContent>
-            </Card>
+          {/* Progress bar */}
+          <div className="bg-white rounded-full h-4 mb-6 overflow-hidden shadow-inner">
+            <div 
+              className="h-full bg-gradient-to-r from-green-400 to-blue-500 transition-all duration-300"
+              style={{ width: `${progress}%` }}
+            />
           </div>
 
-          {/* Question Card */}
-          <Card className={`shadow-2xl mb-8 transition-all duration-300 ${
-            feedback === 'correct' ? 'bg-green-500 scale-105' : 
-            feedback === 'wrong' ? 'bg-red-500 scale-105' : 
-            'bg-white'
-          }`}>
-            <CardContent className="pt-12 pb-12 text-center">
-              {/* Feedback Animation */}
+          {/* Question card */}
+          <Card className="shadow-2xl">
+            <CardContent className="p-12">
+              <div className="text-center mb-8">
+                <div className="text-xl text-gray-600 mb-4">
+                  Pyetja {currentQuestion + 1} nga {questions.length}
+                </div>
+                <div className="text-8xl font-bold text-gray-800 mb-8">
+                  {currentQ.question} = ?
+                </div>
+              </div>
+
+              {/* Answer input */}
+              <div className="mb-6">
+                <input
+                  type="number"
+                  value={userAnswer}
+                  onChange={(e) => setUserAnswer(e.target.value)}
+                  onKeyPress={handleKeyPress}
+                  disabled={answerSubmitted}
+                  className="w-full text-6xl text-center font-bold border-4 border-gray-300 rounded-xl p-6 focus:border-blue-500 focus:outline-none"
+                  placeholder="?"
+                  autoFocus
+                />
+              </div>
+
+              {/* Feedback */}
               {feedback && (
-                <div className="text-9xl mb-4 animate-bounce">
-                  {feedback === 'correct' ? '✅' : '❌'}
+                <div className={`text-center text-3xl font-bold mb-6 ${
+                  feedback.includes('SAKTË') ? 'text-green-600' : 'text-red-600'
+                }`}>
+                  {feedback}
                 </div>
               )}
-              
-              {feedback && feedback === 'wrong' && (
-                <div className="text-4xl font-black text-white mb-4">
-                  Përgjigja e saktë: {currentQuestion.answer}
-                </div>
-              )}
-              
-              {!feedback && (
-                <>
-                  <div className="text-9xl font-black text-purple-600 mb-8">
-                    {currentQuestion.num1} × {currentQuestion.num2} = ?
-                  </div>
-                  <input
-                    type="number"
-                    value={answer}
-                    onChange={(e) => setAnswer(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && checkAnswer()}
-                    className="text-6xl font-black text-center w-64 border-4 border-purple-600 rounded-2xl p-4 focus:outline-none focus:ring-4 focus:ring-yellow-400"
-                    autoFocus
-                    placeholder="?"
-                    disabled={feedback !== null}
-                  />
-                </>
+
+              {/* Submit button */}
+              {!answerSubmitted && (
+                <Button
+                  onClick={submitAnswer}
+                  disabled={!userAnswer}
+                  size="lg"
+                  className="w-full py-8 text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shadow-xl"
+                >
+                  ✅ Kontrollo
+                </Button>
               )}
             </CardContent>
           </Card>
-
-          <div className="flex gap-4 justify-center">
-            <Button
-              onClick={checkAnswer}
-              disabled={!answer}
-              className="h-20 text-3xl font-black bg-green-500 hover:bg-green-600 px-12 disabled:opacity-50"
-            >
-              ✓ Kontrollo
-            </Button>
-            <Button
-              onClick={endGame}
-              variant="destructive"
-              className="h-20 text-3xl font-black px-12"
-            >
-              ✕ Ndalo
-            </Button>
-          </div>
         </div>
       </div>
     );
   }
 
-  // Results Screen
-  const coinsEarned = correctAnswers * 5;
-  const totalQuestions = correctAnswers + wrongAnswers;
-  const accuracy = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
-  
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-green-600 via-blue-600 to-purple-600 p-6 flex items-center justify-center">
-      <Card className="max-w-3xl w-full bg-white shadow-2xl">
-        <CardHeader className="text-center">
-          <div className="text-9xl mb-4">🏆</div>
-          <CardTitle className="text-5xl font-black text-purple-600">Rezultati Final!</CardTitle>
-        </CardHeader>
-        <CardContent className="text-center">
-          <div className="text-8xl font-black text-yellow-600 mb-6">{score}</div>
-          
-          {/* Stats Grid */}
-          <div className="grid grid-cols-3 gap-4 mb-6 max-w-lg mx-auto">
-            <div className="bg-green-100 rounded-xl p-4 border-2 border-green-500">
-              <div className="text-4xl mb-2">✅</div>
-              <div className="text-3xl font-black text-green-600">{correctAnswers}</div>
-              <div className="text-sm font-bold text-green-700">Të Sakta</div>
+  // Results screen
+  if (gameEnded) {
+    const percentage = Math.round((score / questions.length) * 100);
+    const isPerfect = percentage === 100;
+    const isGreat = percentage >= 80;
+    const coinsEarned = score * 5;
+
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-red-100 via-orange-100 to-yellow-100 p-8 flex items-center justify-center">
+        {isGreat && (
+          <Confetti
+            width={window.innerWidth}
+            height={window.innerHeight}
+            recycle={true}
+            numberOfPieces={100}
+          />
+        )}
+
+        <Card className="max-w-2xl w-full shadow-2xl">
+          <CardContent className="p-12 text-center">
+            <div className="text-9xl mb-6">
+              {isPerfect ? '🏆' : isGreat ? '🎸' : '🎯'}
             </div>
-            <div className="bg-red-100 rounded-xl p-4 border-2 border-red-500">
-              <div className="text-4xl mb-2">❌</div>
-              <div className="text-3xl font-black text-red-600">{wrongAnswers}</div>
-              <div className="text-sm font-bold text-red-700">Gabime</div>
+            
+            <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-red-600 to-orange-600 bg-clip-text text-transparent">
+              {isPerfect ? 'ROCK STAR!' : isGreat ? 'Fantastike!' : 'Mirë!'}
+            </h2>
+
+            <div className="grid grid-cols-2 gap-6 my-8">
+              <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-6 border-4 border-yellow-300">
+                <div className="text-5xl mb-2">🪙</div>
+                <div className="text-3xl font-bold text-yellow-700">{coinsEarned}</div>
+                <div className="text-sm text-yellow-600">Monedha</div>
+              </div>
+              
+              <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border-4 border-green-300">
+                <div className="text-5xl mb-2">📊</div>
+                <div className="text-3xl font-bold text-green-700">{percentage}%</div>
+                <div className="text-sm text-green-600">Saktësi</div>
+              </div>
             </div>
-            <div className="bg-blue-100 rounded-xl p-4 border-2 border-blue-500">
-              <div className="text-4xl mb-2">📊</div>
-              <div className="text-3xl font-black text-blue-600">{accuracy}%</div>
-              <div className="text-sm font-bold text-blue-700">Saktësia</div>
+
+            <div className="flex flex-col gap-4">
+              <Button
+                onClick={() => {
+                  setGameEnded(false);
+                  startGame();
+                }}
+                size="lg"
+                className="py-6 text-xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
+              >
+                🔄 Luaj Përsëri
+              </Button>
+              
+              <Button
+                onClick={() => setGameMode(null)}
+                size="lg"
+                variant="outline"
+                className="py-6 text-xl font-bold"
+              >
+                🎸 Ndrysho Mënyrën
+              </Button>
+
+              <Button
+                onClick={() => navigate(-1)}
+                size="lg"
+                variant="ghost"
+                className="py-6 text-xl font-bold"
+              >
+                🏠 Kthehu
+              </Button>
             </div>
-          </div>
-          
-          <p className="text-xl text-gray-600 mb-6">Streak më i mirë: {streak}🔥</p>
-          
-          {/* Coins Earned */}
-          <div className="bg-gradient-to-r from-yellow-400 to-orange-400 rounded-2xl p-6 mb-8 shadow-xl">
-            <div className="text-5xl mb-2">🪙</div>
-            <div className="text-3xl font-black text-white mb-2">
-              +{coinsEarned} Monedha!
-            </div>
-            <p className="text-white/90">
-              {accuracy >= 90 ? "Perfekt! Je një yll! ⭐" : 
-               accuracy >= 70 ? "Shkëlqyer! Vazhdo kështu! 🎉" : 
-               "Mirë! Vazhdo të praktikosh! 💪"}
-            </p>
-          </div>
-          
-          <div className="flex gap-4 justify-center">
-            <Button
-              onClick={() => { setGameStarted(false); }}
-              className="h-16 text-2xl font-black bg-blue-500 hover:bg-blue-600 px-8"
-            >
-              Luaj Përsëri
-            </Button>
-            <Button
-              onClick={() => { setGameMode(null); setSelectedTables([]); }}
-              variant="outline"
-              className="h-16 text-2xl font-black px-8"
-            >
-              Menu Kryesor
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return null;
 }
