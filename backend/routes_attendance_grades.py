@@ -25,7 +25,8 @@ router = APIRouter(prefix="/api/attendance-grades", tags=["Attendance & Grades"]
 # MongoDB connection
 MONGO_URL = os.environ.get("MONGO_URL", "mongodb://localhost:27017")
 client = AsyncIOMotorClient(MONGO_URL)
-db = client["albot_edu"]
+DB_NAME = os.environ.get("DB_NAME", "albot_edu")
+db = client[DB_NAME]
 
 
 # ============ USER ENDPOINTS ============
