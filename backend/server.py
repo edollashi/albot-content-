@@ -1026,7 +1026,7 @@ async def get_adaptive_recommendations(user_id: str):
     
     try:
         # Get student's quiz history
-        quiz_history = await db.progress.find(
+        quiz_history = await db.student_progress.find(
             {"user_id": user_id},
             {"_id": 0}
         ).sort("timestamp", -1).to_list(50)
