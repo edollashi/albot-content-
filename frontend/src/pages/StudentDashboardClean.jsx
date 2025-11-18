@@ -313,7 +313,9 @@ export default function StudentDashboardClean() {
                           'avatar_wizard': '🧙',
                           'avatar_robot': '🤖',
                           'avatar_unicorn': '🦄',
-                          'avatar_fire': '🔥'
+                          'avatar_fire': '🔥',
+                          'avatar_lightning': '⚡',
+                          'avatar_brain': '🧠'
                         };
                         return avatarMap[equippedAvatar] || '👨‍🎓';
                       })()}
