@@ -1088,7 +1088,7 @@ async def get_next_adaptive_quiz(user_id: str, generate_new: bool = False):
     
     try:
         # Get student history
-        quiz_history = await db.progress.find(
+        quiz_history = await db.student_progress.find(
             {"user_id": user_id},
             {"_id": 0}
         ).sort("timestamp", -1).to_list(50)
