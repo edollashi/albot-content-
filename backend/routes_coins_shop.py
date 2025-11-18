@@ -363,7 +363,7 @@ async def equip_item(user_id: str, item_id: str):
     db = client[DB_NAME]
     
     try:
-        inventory = await db.user_inventory.find_one({"user_id": user_id})
+        inventory = await db.user_inventory.find_one({"user_id": user_id}, {"_id": 0})
         if not inventory or item_id not in inventory.get("owned_items", []):
             raise HTTPException(status_code=400, detail="Item not owned")
         
