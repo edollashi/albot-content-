@@ -26,6 +26,8 @@ export default function StudentDashboardClean() {
   // New state for gamification
   const [userLevel, setUserLevel] = useState(1);
   const [userXP, setUserXP] = useState(0);
+  const [userCoins, setUserCoins] = useState(0);
+  const [equippedAvatar, setEquippedAvatar] = useState(null);
   const [achievements, setAchievements] = useState({
     perfect_score: false,
     fast_learner: false,
