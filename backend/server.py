@@ -402,13 +402,29 @@ async def submit_quiz(submission: QuizSubmission):
     doc['quiz_title'] = quiz.get('title_sq', quiz.get('title', 'Kuiz'))
     await db.student_progress.insert_one(doc)
     
+    # Award coins based on score
+    coins_earned = score * 10  # 10 coins per correct answer
+    if score == total:
+        coins_earned += 50  # Bonus for perfect score
+    
+    # Add coins to user_coins collection (used by coins shop)
+    await db.user_coins.update_one(
+        {"user_id": submission.user_id},
+        {
+            "$inc": {"coins": coins_earned, "total_earned": coins_earned},
+            "$set": {"last_updated": datetime.now(timezone.utc).isoformat()}
+        },
+        upsert=True
+    )
+    
     return {
         "score": score,
         "total": total,
         "percentage": round((score / total) * 100, 1),
         "results": results,
         "badges_earned": badges_earned,
-        "progress_id": progress.id
+        "progress_id": progress.id,
+        "coins_earned": coins_earned
     }
 
 # Certificate Generation
