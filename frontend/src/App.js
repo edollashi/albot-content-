@@ -49,9 +49,9 @@ import TeacherMessages from "./pages/TeacherMessages";
 import TeacherMainDashboard from "./pages/TeacherMainDashboard";
 import { Toaster } from "./components/ui/sonner";
 
-// Dynamic backend URL based on current domain
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || window.location.origin;
-export const API = `${BACKEND_URL}/api`;
+// Use relative API path that works in all environments
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
+export const API = BACKEND_URL ? `${BACKEND_URL}/api` : "/api";
 
 function App() {
   return (
