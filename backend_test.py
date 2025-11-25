@@ -2939,6 +2939,219 @@ def run_grade2_science_tests():
     return result
 
 
+def test_albanian_quizzes_visibility():
+    """Test Albanian Quizzes Visibility - User reported new quizzes not appearing"""
+    print_test_header("Albanian Quizzes Visibility - New Quizzes Not Appearing on Frontend")
+    
+    try:
+        # Expected new Albanian quizzes from review request
+        expected_new_quizzes = [
+            "albanian_grade2_fjalia",        # Fjalia - Si Formohet
+            "albanian_grade2_fjala_ne_fjali", # Nga Fjala te Fjalia
+            "albanian_grade2_shkronja_pika",  # Shkronja e Madhe dhe Pika
+            "albanian_grade2_emrat_nouns"     # Emrat - Emërtimi i Gjërave
+        ]
+        
+        expected_titles = [
+            "Fjalia - Si Formohet",
+            "Nga Fjala te Fjalia", 
+            "Shkronja e Madhe dhe Pika",
+            "Emrat - Emërtimi i Gjërave"
+        ]
+        
+        # Test 1: GET /api/quizzes?subject_id=albanian&age_group=6-10
+        print_info("Testing GET /api/quizzes?subject_id=albanian&age_group=6-10 - Albanian quizzes for Grade 2")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/quizzes",
+            params={"subject_id": "albanian", "age_group": "6-10"},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            albanian_quizzes = response.json()
+            print_success("Albanian quizzes endpoint accessible")
+            
+            if isinstance(albanian_quizzes, list):
+                total_albanian_quizzes = len(albanian_quizzes)
+                print_info(f"Total Albanian quizzes (age 6-10): {total_albanian_quizzes}")
+                
+                # Check if we have the expected 26 Albanian quizzes
+                if total_albanian_quizzes >= 26:
+                    print_success(f"✅ Albanian quizzes available (found {total_albanian_quizzes}, expected 26)")
+                else:
+                    print_warning(f"⚠ Fewer Albanian quizzes than expected (found {total_albanian_quizzes}, expected 26)")
+                
+                # Find the 4 new Albanian quizzes
+                found_new_quizzes = []
+                found_titles = []
+                
+                for quiz in albanian_quizzes:
+                    quiz_id = quiz.get("quiz_id") or quiz.get("id")
+                    title_sq = quiz.get("title_sq", "")
+                    
+                    # Check if this is one of the new quizzes
+                    for expected_id in expected_new_quizzes:
+                        if quiz_id and expected_id in quiz_id:
+                            found_new_quizzes.append(expected_id)
+                            found_titles.append(title_sq)
+                            print_success(f"✅ Found new quiz: {quiz_id} - {title_sq}")
+                            break
+                    
+                    # Also check by title
+                    for expected_title in expected_titles:
+                        if expected_title in title_sq:
+                            if expected_title not in found_titles:
+                                found_titles.append(expected_title)
+                                print_success(f"✅ Found quiz by title: {title_sq}")
+                
+                print_info(f"New quizzes found by ID: {len(found_new_quizzes)}/{len(expected_new_quizzes)}")
+                print_info(f"New quizzes found by title: {len(found_titles)}/{len(expected_titles)}")
+                
+                # Verify all 4 new quizzes are present
+                if len(found_new_quizzes) >= 4 or len(found_titles) >= 4:
+                    print_success("✅ All 4 new Albanian quizzes are present in backend API")
+                else:
+                    missing_ids = [q for q in expected_new_quizzes if q not in found_new_quizzes]
+                    missing_titles = [t for t in expected_titles if t not in found_titles]
+                    print_error(f"❌ Missing new quizzes by ID: {missing_ids}")
+                    print_error(f"❌ Missing new quizzes by title: {missing_titles}")
+                    return False
+                
+                # Test 2: Verify quiz data structure for new quizzes
+                print_info("Verifying quiz data structure for new Albanian quizzes...")
+                
+                structure_valid = True
+                for quiz in albanian_quizzes:
+                    quiz_id = quiz.get("quiz_id") or quiz.get("id")
+                    title_sq = quiz.get("title_sq", "")
+                    
+                    # Check if this is one of the new quizzes
+                    is_new_quiz = (any(expected_id in (quiz_id or "") for expected_id in expected_new_quizzes) or
+                                  any(expected_title in title_sq for expected_title in expected_titles))
+                    
+                    if is_new_quiz:
+                        print_info(f"Checking structure for: {quiz_id} - {title_sq}")
+                        
+                        # Check required fields
+                        required_fields = ["title_sq", "subject_id", "age_group", "questions"]
+                        missing_fields = [f for f in required_fields if f not in quiz or quiz[f] is None]
+                        
+                        if missing_fields:
+                            print_error(f"❌ Quiz {quiz_id} missing fields: {missing_fields}")
+                            structure_valid = False
+                            continue
+                        
+                        # Verify expected field values
+                        if quiz.get("subject_id") != "albanian":
+                            print_error(f"❌ Quiz {quiz_id} has wrong subject_id: {quiz.get('subject_id')} (expected 'albanian')")
+                            structure_valid = False
+                        
+                        if quiz.get("age_group") != "6-10":
+                            print_error(f"❌ Quiz {quiz_id} has wrong age_group: {quiz.get('age_group')} (expected '6-10')")
+                            structure_valid = False
+                        
+                        # Check for expected module_id and theme_id from review request
+                        module_id = quiz.get("module_id")
+                        theme_id = quiz.get("theme_id")
+                        
+                        if module_id == "albanian_basics":
+                            print_success(f"✅ Quiz {quiz_id} has correct module_id: {module_id}")
+                        else:
+                            print_warning(f"⚠ Quiz {quiz_id} module_id: {module_id} (expected 'albanian_basics')")
+                        
+                        if theme_id == "grammar":
+                            print_success(f"✅ Quiz {quiz_id} has correct theme_id: {theme_id}")
+                        else:
+                            print_warning(f"⚠ Quiz {quiz_id} theme_id: {theme_id} (expected 'grammar')")
+                        
+                        # Check questions
+                        questions = quiz.get("questions", [])
+                        if len(questions) > 0:
+                            print_success(f"✅ Quiz {quiz_id} has {len(questions)} questions")
+                            
+                            # Check first question structure
+                            first_question = questions[0]
+                            required_q_fields = ["question_sq", "options", "correct_answer"]
+                            missing_q_fields = [f for f in required_q_fields if f not in first_question]
+                            
+                            if not missing_q_fields:
+                                print_success(f"✅ Questions have proper structure")
+                                
+                                # Check options count
+                                options = first_question.get("options", [])
+                                if len(options) == 4:
+                                    print_success(f"✅ Questions have 4 options each")
+                                else:
+                                    print_warning(f"⚠ Expected 4 options, got {len(options)}")
+                                
+                                # Check correct_answer is valid integer
+                                correct_answer = first_question.get("correct_answer")
+                                if isinstance(correct_answer, int) and 0 <= correct_answer < len(options):
+                                    print_success(f"✅ Correct answer index is valid: {correct_answer}")
+                                else:
+                                    print_error(f"❌ Invalid correct_answer: {correct_answer}")
+                                    structure_valid = False
+                            else:
+                                print_error(f"❌ Questions missing fields: {missing_q_fields}")
+                                structure_valid = False
+                        else:
+                            print_error(f"❌ Quiz {quiz_id} has no questions")
+                            structure_valid = False
+                
+                if not structure_valid:
+                    print_error("❌ Quiz structure validation failed")
+                    return False
+                
+                print_success("✅ Albanian Quizzes Visibility test PASSED")
+                return True
+                
+            else:
+                print_error("Albanian quizzes response is not a list")
+                return False
+        else:
+            print_error(f"Albanian quizzes API failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+            
+    except Exception as e:
+        print_error(f"Albanian quizzes visibility test failed with exception: {str(e)}")
+        return False
+
+
+def run_albanian_quiz_test():
+    """Run the Albanian quiz visibility test specifically for this review"""
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBOT EDU - Albanian Quizzes Visibility Testing{RESET}")
+    print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
+    print(f"{BLUE}Issue: New Albanian quizzes not appearing on frontend{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    result = test_albanian_quizzes_visibility()
+    
+    # Print summary
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBANIAN QUIZ TEST SUMMARY{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    if result:
+        print(f"{GREEN}✓ Albanian Quizzes Visibility: PASSED{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+        print(f"{GREEN}ALBANIAN QUIZ TEST PASSED! ✅{RESET}")
+        print(f"{GREEN}Backend API returns all 4 new Albanian quizzes correctly{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+    else:
+        print(f"{RED}✗ Albanian Quizzes Visibility: FAILED{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+        print(f"{RED}ALBANIAN QUIZ TEST FAILED! ❌{RESET}")
+        print(f"{RED}Backend API issues found with Albanian quizzes{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+    
+    return result
+
+
 if __name__ == "__main__":
-    # Run the quiz randomization test specifically for this review
-    run_quiz_randomization_test()
+    # Run the Albanian quiz visibility test specifically for this review
+    run_albanian_quiz_test()
