@@ -1311,6 +1311,30 @@ try:
 except Exception as e:
     logging.error(f"Failed to load leaderboard routes: {e}")
 
+# User profile update endpoint
+@api_router.patch("/users/{user_id}/update")
+async def update_user_profile(user_id: str, update_data: dict):
+    """Update user profile (e.g., gender)"""
+    try:
+        allowed_fields = ['gender']
+        update_fields = {k: v for k, v in update_data.items() if k in allowed_fields}
+        
+        if not update_fields:
+            raise HTTPException(status_code=400, detail="No valid fields to update")
+        
+        result = await db.users.update_one(
+            {"id": user_id},
+            {"$set": update_fields}
+        )
+        
+        if result.modified_count == 0:
+            raise HTTPException(status_code=404, detail="User not found or no changes made")
+        
+        return {"success": True, "updated_fields": update_fields}
+    except Exception as e:
+        logger.error(f"Update user failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 # Include the router in the main app
 app.include_router(api_router)
 
