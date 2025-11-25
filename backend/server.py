@@ -201,16 +201,16 @@ async def get_login_credentials(teacher_id: Optional[str] = None):
     Only accessible by teachers/admins
     """
     try:
-        # Get all students
-        students = await db.users.find(
+        # Get all students from users_clean
+        students = await db.users_clean.find(
             {"role": "student"}, 
-            {"_id": 0, "id": 1, "email": 1, "password": 1, "name": 1, "first_name": 1, "last_name": 1}
+            {"_id": 0, "id": 1, "email": 1, "first_name": 1, "last_name": 1}
         ).to_list(1000)
         
-        # Get all parents
-        parents = await db.users.find(
+        # Get all parents from users_clean
+        parents = await db.users_clean.find(
             {"role": "parent"}, 
-            {"_id": 0, "id": 1, "email": 1, "password": 1, "name": 1, "children": 1}
+            {"_id": 0, "id": 1, "email": 1, "first_name": 1, "last_name": 1, "children_ids": 1}
         ).to_list(1000)
         
         # Format student credentials
