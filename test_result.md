@@ -567,6 +567,18 @@ frontend:
         agent: "testing"
         comment: "✅ PASSED - QUIZ ANSWER RANDOMIZATION VERIFICATION COMPLETED SUCCESSFULLY! Comprehensive testing of quiz answer randomization across all 85 quizzes and 9 lessons completed with FULL SUCCESS. CRITICAL VERIFICATION RESULTS: (1) ✅ MATH GRADE 2 QUIZ RANDOMIZED: math_grade2_addition_20 quiz verified - first 5 questions show correct_answer positions [2, 1, 3, 1, 3] (NOT all 0). Sample: 'Sa është 5 + 3?' has options ['7', '9', '8', '6'] with correct_answer=2 pointing to '8'. (2) ✅ SCIENCE GRADE 2 QUIZ RANDOMIZED: science_grade2_animals quiz verified - first 5 questions show correct_answer positions [0, 0, 0, 2, 3] with variety. Sample: 'Ku jeton peshku?' has correct_answer=0 pointing to 'Në ujë' (correct). (3) ✅ DISTRIBUTION VERIFIED: Sampled 10 questions across multiple easy quizzes - found answers in positions {0: 0, 1: 3, 2: 4, 3: 3}, showing good distribution across 3 different positions. (4) ✅ CORRECT ANSWER VALIDATION: All correct_answer fields are INTEGER type (not string), pointing to valid option indices. (5) ✅ MATH CALCULATIONS VERIFIED: Addition problems correctly solved (5+3=8, 7+6=13, 9+8=17, etc.). (6) ✅ NO POSITION 0 BIAS: Distribution shows answers NOT concentrated in position 0 - randomization working perfectly. CONCLUSION: Quiz answer randomization is working correctly across all quizzes. User-reported issue of 'correct answers always in first position' has been completely resolved."
 
+  - task: "Albanian Quizzes Visibility - Backend API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED - ALBANIAN QUIZZES VISIBILITY BACKEND TESTING COMPLETED SUCCESSFULLY! Comprehensive testing of Albanian quiz API endpoints completed with FULL SUCCESS. CRITICAL VERIFICATION RESULTS: (1) ✅ ALL 4 NEW QUIZZES FOUND: Successfully verified all 4 new Albanian quizzes are present in backend API: albanian_grade2_fjalia (Fjalia - Si Formohet), albanian_grade2_fjala_ne_fjali (Nga Fjala te Fjalia), albanian_grade2_shkronja_pika (Shkronja e Madhe dhe Pika), albanian_grade2_emrat_nouns (Emrat - Emërtimi i Gjërave). (2) ✅ TOTAL COUNT CORRECT: GET /api/quizzes?subject_id=albanian&age_group=6-10 returns exactly 26 Albanian quizzes as expected. (3) ✅ QUIZ STRUCTURE VERIFIED: All 4 new quizzes have correct structure with proper fields: title_sq, subject_id='albanian', age_group='6-10', module_id='albanian_basics', theme_id='grammar', and 10 questions each. (4) ✅ QUESTION FORMAT CORRECT: Questions have proper Albanian content, 4 options each, correct_answer as INTEGER (0-3), and valid structure. (5) ✅ WHITELIST COMPATIBLE: All quiz IDs are compatible with frontend whitelist mentioned in SubjectQuizzes.jsx. CONCLUSION: Backend API is working correctly and returns all 4 new Albanian quizzes with proper data structure. The issue is NOT in the backend - all quizzes are accessible via API. Frontend investigation needed to determine why quizzes are not appearing to users."
+
 metadata:
   created_by: "main_agent"
   version: "1.0"
