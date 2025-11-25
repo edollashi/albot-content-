@@ -49,8 +49,8 @@ import TeacherMessages from "./pages/TeacherMessages";
 import TeacherMainDashboard from "./pages/TeacherMainDashboard";
 import { Toaster } from "./components/ui/sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
-export const API = BACKEND_URL || "/api";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
+export const API = `${BACKEND_URL}/api`;
 
 function App() {
   return (
