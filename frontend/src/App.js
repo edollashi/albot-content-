@@ -93,6 +93,7 @@ function App() {
           <Route path="/teacher/clean" element={<TeacherDashboardClean />} />
           <Route path="/parent/dashboard" element={<ParentDashboardClean />} />
           <Route path="/student/dashboard" element={<StudentDashboardClean />} />
+          <Route path="/student/profile/edit" element={<StudentProfileEdit />} />
           <Route path="/parent/attendance-grades" element={<ParentAttendanceGrades />} />
           <Route path="/teacher/student-performance" element={<TeacherStudentPerformance />} />
           
