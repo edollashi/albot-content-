@@ -111,8 +111,12 @@ export default function SubjectQuizzes() {
           'science_grade2_water_cycle',  // Uji dhe Cikli i Ujit
           'science_grade2_sun_moon_stars', // Dielli, Hëna dhe Yjet
           'science_grade2_seasons',      // Stinët e Vitit
-          // ALBANIAN - Grade 2 language basics
-          'albanian_grade2_letters',     // Shkronjat - Zanore dhe Bashkëtingëllore
+          // ALBANIAN - Grade 2 language basics (NEW COMPREHENSIVE QUIZZES)
+          'albanian_grade2_fjalia',      // Fjalia - Si Formohet (NEW!)
+          'albanian_grade2_fjala_ne_fjali', // Nga Fjala te Fjalia (NEW!)
+          'albanian_grade2_shkronja_pika', // Shkronja e Madhe dhe Pika (NEW!)
+          'albanian_grade2_emrat_nouns',   // Emrat - Emërtimi i Gjërave (NEW!)
+          // Old quizzes (still useful)
           'albanian_grade2_reading_comprehension', // Kuptimi i Lexuarit
           'albanian_grade2_grammar',     // Gramatika
           'albanian_grade2_phonetics',   // Tingujt dhe Shkronjat
