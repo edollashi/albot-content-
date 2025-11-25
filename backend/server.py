@@ -231,12 +231,28 @@ async def get_login_credentials(teacher_id: Optional[str] = None):
         # Format parent credentials
         parent_credentials = []
         for parent in parents:
+            # Get parent name
+            name = f"{parent.get('first_name', '')} {parent.get('last_name', '')}".strip()
+            if not name:
+                name = "Prindi"
+            
+            # Get children names
+            children_names = []
+            for child_id in parent.get('children_ids', []):
+                child = await db.users_clean.find_one(
+                    {"id": child_id}, 
+                    {"_id": 0, "first_name": 1, "last_name": 1}
+                )
+                if child:
+                    child_name = f"{child.get('first_name', '')} {child.get('last_name', '')}".strip()
+                    children_names.append(child_name)
+            
             parent_credentials.append({
                 "id": parent.get("id"),
-                "name": parent.get("name", "Unknown Parent"),
+                "name": f"{name} ({', '.join(children_names)})" if children_names else name,
                 "email": parent.get("email"),
-                "password": parent.get("password", "albot2024"),
-                "children": parent.get("children", []),
+                "password": "albot2024",  # Default password
+                "children": children_names,
                 "role": "parent"
             })
         
