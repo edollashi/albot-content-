@@ -603,7 +603,7 @@ export default function StudentDashboardClean() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <Card 
             className="cursor-pointer hover:shadow-lg transition-shadow"
-            onClick={() => navigate(`/subjects?userId=${studentId}`)}
+            onClick={() => navigate(`/subject-quizzes?userId=${studentId}`)}
           >
             <CardContent className="p-8">
               <div className="text-center">
