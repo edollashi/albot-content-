@@ -1322,13 +1322,13 @@ async def update_user_profile(user_id: str, update_data: dict):
         if not update_fields:
             raise HTTPException(status_code=400, detail="No valid fields to update")
         
-        result = await db.users.update_one(
+        result = await db.users_clean.update_one(
             {"id": user_id},
             {"$set": update_fields}
         )
         
-        if result.modified_count == 0:
-            raise HTTPException(status_code=404, detail="User not found or no changes made")
+        if result.matched_count == 0:
+            raise HTTPException(status_code=404, detail="User not found")
         
         return {"success": True, "updated_fields": update_fields}
     except Exception as e:
