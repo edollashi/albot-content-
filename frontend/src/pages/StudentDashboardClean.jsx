@@ -317,7 +317,15 @@ export default function StudentDashboardClean() {
                           'avatar_lightning': '⚡',
                           'avatar_brain': '🧠'
                         };
-                        return avatarMap[equippedAvatar] || '👨‍🎓';
+                        
+                        // If avatar is equipped, show it
+                        if (equippedAvatar && avatarMap[equippedAvatar]) {
+                          return avatarMap[equippedAvatar];
+                        }
+                        
+                        // Default emoji based on gender
+                        const gender = student?.gender || 'male';
+                        return gender === 'female' ? '👩‍🎓' : '👨‍🎓';
                       })()}
                     </div>
                   </div>
