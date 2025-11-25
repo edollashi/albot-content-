@@ -353,13 +353,22 @@ export default function StudentDashboardClean() {
                 </div>
               </div>
               
-              {/* Shop Button */}
-              <Button
-                onClick={() => navigate('/shop')}
-                className="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold px-6 py-3 text-lg shadow-xl transform hover:scale-105 transition-all"
-              >
-                🛍️ Shop
-              </Button>
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <Button
+                  onClick={() => navigate(`/student/profile/edit?studentId=${studentId}`)}
+                  variant="outline"
+                  className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-2 border-white font-bold px-4 py-3 text-base shadow-lg transform hover:scale-105 transition-all"
+                >
+                  ⚙️ Profili
+                </Button>
+                <Button
+                  onClick={() => navigate('/shop')}
+                  className="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold px-6 py-3 text-lg shadow-xl transform hover:scale-105 transition-all"
+                >
+                  🛍️ Shop
+                </Button>
+              </div>
             </div>
           </div>
         </div>
