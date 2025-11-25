@@ -954,19 +954,26 @@ async def get_lessons(
 ):
     """Merr mësimet - Get lessons"""
     query = {}
+    query_grade_level = {}  # Separate query for grade_level
+    
     if subject_id:
         query["subject_id"] = subject_id
+        query_grade_level["subject_id"] = subject_id
+        
     if grade:
         query["grade"] = grade
+        query_grade_level["grade_level"] = grade  # For new curriculum collection
+        
     if chapter_number:
         query["chapter_number"] = chapter_number
     
-    # Get from both collections for compatibility
+    # Get from multiple collections for compatibility
     old_lessons = await db.lessons.find(query, {"_id": 0}).sort("order", 1).to_list(100)
     enhanced_lessons = await db.enhanced_lessons.find(query, {"_id": 0}).sort("chapter", 1).to_list(100)
+    curriculum_lessons = await db.curriculum.find(query_grade_level, {"_id": 0}).sort("order", 1).to_list(100)
     
     # Combine and return
-    all_lessons = old_lessons + enhanced_lessons
+    all_lessons = old_lessons + enhanced_lessons + curriculum_lessons
     return all_lessons
 
 @router.get("/lessons/{lesson_id}")
