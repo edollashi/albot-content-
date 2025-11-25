@@ -219,9 +219,15 @@ async def get_curriculum_units(
     if subject_id:
         query["subject_id"] = subject_id
     if grade:
-        query["grade"] = grade
+        query["grade_level"] = grade  # Changed from "grade" to "grade_level"
+    
+    # Try both collections: curriculum_units (old) and curriculum (new)
     units = await db.curriculum_units.find(query, {"_id": 0}).sort("order", 1).to_list(1000)
-    return units
+    lessons = await db.curriculum.find(query, {"_id": 0}).sort("order", 1).to_list(1000)
+    
+    # Combine both
+    combined = units + lessons
+    return combined
 
 @router.get("/curriculum/hours/{grade}")
 async def get_curriculum_hours(grade: int):
