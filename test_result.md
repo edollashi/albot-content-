@@ -587,7 +587,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Quiz Answer Randomization - All Quizzes"
+    - "Albanian Quizzes Visibility - Backend API"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
