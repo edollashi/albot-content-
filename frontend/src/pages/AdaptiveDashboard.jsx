@@ -8,7 +8,7 @@ import {
   BarChart3, CheckCircle2, AlertCircle
 } from "lucide-react";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learning-platform-23.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
 
 export default function AdaptiveDashboard() {
   const navigate = useNavigate();

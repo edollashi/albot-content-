@@ -1,81 +1,165 @@
-<analysis>
-The trajectory details an intensive development cycle for the ALBOT EDU platform, focusing on Grade 2. The work began by fixing a critical bug where Technology quizzes weren't displayed due to a  mismatch ('technology' vs. 'tech') in the database. This initial fix set the stage for a series of major feature implementations and content additions.
+<analysis>**original_problem_statement:**
+The user initially reported several critical issues with the Albanian language quizzes: an incorrect answer was being marked wrong, reading comprehension text was missing, and the student dashboard would appear blank after completing a quiz.
 
-Key features added include a PDF certificate generation system (using ), a background music player in the quiz interface (with music choice refined based on user feedback and research), and a comprehensive login credentials management page for teachers. Significant effort was also dedicated to fixing bugs in the teacher/parent dashboards, particularly related to marking student attendance and displaying the correct curriculum for the teacher's grade level.
+This led to a series of subsequent requests and bug reports throughout the session:
+1.  **Deployment Readiness:** An automated check revealed critical blockers, including hardcoded database names and backend URLs, preventing deployment.
+2.  **Shop & Coin System:** The user reported that the shop was inaccessible and that coins earned from quizzes were not appearing.
+3.  **Avatar Customization:** After the shop was fixed, the user asked where purchased items (like avatars) would be displayed, as they were not visible on the dashboard.
+4.  **Quiz Answer Randomization:** The user noticed that most correct answers were in the first position (A) and requested that they be randomized.
+5.  **Gender-Specific Avatars:** The user asked for a way to have different default profile pictures for boys and girls.
+6.  **Parent Login Issues:** The user reported that only one parent account () could log in successfully.
+7.  **Content Expansion:** The user requested a significant expansion of the Albanian language content, providing 14 images from a textbook as source material. They specifically asked for detailed, child-friendly explanations and the removal of a basic alphabet-related topic.
+8.  **New Content Not Appearing:** After the agent created new quizzes and lessons, the user reported that they were not visible on the platform, which became the final issue to be resolved.
 
-The latter half of the trajectory involved a massive expansion of quiz content for Math, Science, English, and Culture, driven by direct user requests. This led to a final, intense debugging phase to resolve a cascade of issues, including frontend caching problems, API data validation errors (missing fields in MongoDB documents), and a critical bug where quiz submission results were not being saved or dynamically updated on the student's dashboard. The work concluded just as the user reported issues with the newest Albanian language quizzes, specifically an incorrect answer being marked and missing source text for comprehension questions.
+**User's preferred language**: Albanian (Shqip). The next agent MUST respond in Albanian.
 
-The user's preferred language is Albanian (Shqip). The next agent MUST respond in Albanian unless explicitly asked otherwise.
-</analysis>
+**what currently exists?**
+The application is a full-stack educational platform (ALBOT EDU) with a React frontend and a FastAPI/MongoDB backend. Most of the user's requested features and bug fixes from this session have been implemented:
+- The initial Albanian quiz bugs (incorrect answer logic, missing text, broken dashboard navigation) have been fixed.
+- All identified deployment blockers (hardcoded DB names and URLs) have been resolved.
+- A fully functional coin and shop system is in place. Users earn coins from quizzes and can spend them.
+- A complete avatar system has been implemented. Students can buy, equip, and see their chosen avatar on the main dashboard.
+- All 113 quizzes in the database have had their answers randomized to ensure fairness.
+- A gender field has been added to student profiles, allowing for gender-specific default avatars (👨‍🎓/👩‍🎓) and an edit page for teachers to change it.
+- The parent login issue was resolved by fixing the backend endpoint that supplies credentials to the teacher's view, allowing them to see the correct email for each parent.
+- New Albanian lessons and quizzes have been created based on user-provided materials and added to the database.
 
-<product_requirements>
-The primary objective is to develop the ALBOT EDU application from an MVP into a feature-rich, engaging educational platform for Grade 2 students. The core focus is on creating a measurable positive impact on student learning progress to prove the product's value to schools.
+**Last working item**:
+- **Last item agent was working:** The agent was trying to resolve why the newly created Albanian language quizzes were not appearing on the Quizzes page, even after being added to the database and the frontend whitelist.
+- **Reasoning:** After fixing a mismatch in the  filter, a new error surfaced. The backend logs revealed a  for the  endpoint. This is because the newly created quiz documents in the database are missing the  and  fields, which are required by the Pydantic response model, causing the API call to fail with a 500 Internal Server Error.
+- **Status:** **IN PROGRESS**
+- **Agent Testing Done:** N
+- **Which testing method agent to use?** Backend testing via .
+- **User Testing Done:** N
 
-**Key Implemented Features:**
-- **Content Expansion:** A large library of Grade 2 quizzes for Math, Science, Technology, English, and Albanian has been created and integrated.
-- **Bug Fixes:** Resolved critical issues preventing content from being displayed, fixed bugs in teacher/parent attendance marking, and corrected the curriculum view to be dynamic.
-- **PDF Certificate Generation:** A backend service was built to generate PDF certificates of completion.
-- **Gamification & UI:** A background music player was added to the quiz interface to improve focus. Student dashboards were enhanced to track completed quizzes.
-- **Teacher/Parent Tools:** A secure page was created for teachers to view, print, and download login credentials for all students and parents.
+**All Pending/In progress Issue list**:
+- **Issue 1: Newly Created Albanian Quizzes are not Displayed on the Frontend (P0)**
+  - **Attempted fixes:** The agent correctly identified and fixed a data mismatch where the new quizzes had an  of 7-8 while the API was querying for 6-10. This fix, however, exposed the deeper data validation issue.
+  - **Next debug checklist:**
+    1.  Create and run a Python script to connect to the MongoDB  collection.
+    2.  The script should find all the newly created Albanian quizzes (e.g., , , etc.).
+    3.  For each of these quizzes, it must add the missing fields:  and . Suitable default values could be  and .
+    4.  After the script runs successfully, restart the backend service: backend: stopped
+backend: started.
+    5.  Test the API endpoint directly to confirm the fix: . It should now return a 200 OK status and a JSON array of quizzes.
+    6.  Finally, perform a visual check on the frontend to confirm the quizzes are now listed.
+  - **Why fix this issue and what will be achieved with the fix?** This is a critical blocker. Fixing it will make the new Albanian content, which was specifically requested by the user, visible and accessible to students.
+  - **Status:** **IN PROGRESS**
+  - **Is recurring issue?** N
+  - **Should Test frontend/backend/both after fix?** Both.
+  - **Blocked on other issue:** None.
 
-The overarching goal is to make the platform a valuable tool where student progress is tracked and visible, demonstrating its educational effectiveness.
-</product_requirements>
+**In progress Task List**:
+None.
 
-<key_technical_concepts>
-- **Backend:** FastAPI (Python) with a MongoDB ( database).
-- **Frontend:** React.js, React Router, , , and  hooks.
-- **Database Seeding:** A pattern of using standalone Python scripts to populate the MongoDB , , and other collections.
-- **Frontend Content Filtering:** A hardcoded  of quiz IDs in  to control content visibility for Grade 2.
-- **API Data Validation:** Pydantic models in FastAPI are used to validate data, which caused errors when expected fields were missing from DB documents.
-</key_technical_concepts>
+**Upcoming and Future Tasks**
+- **Upcoming Tasks:**
+  - **P0:** Create the remaining 9 Albanian quizzes based on the user-provided textbook photos. Topics include: Mbiemrat (Adjectives), Foljet (Verbs), Historia e Shkrimit, Lexim dhe Kuptim (4 stories), Letra dhe Email. The new quizzes must include the  and  fields to prevent recurrence of the current issue.
+  - **P1:** Create corresponding Albanian *lessons* for the curriculum view for all the new topics mentioned above.
+  - **P2:** Remove the old Shkronjat dhe Alfabeti lesson from the curriculum, as requested by the user.
 
-<code_architecture>
-The application follows a standard MERN-like stack with a React frontend and a FastAPI/MongoDB backend.
+- **Future Tasks:**
+  - Implement Text-to-Speech (TTS) for quizzes, potentially using an external API, as native browser support for Albanian was found to be poor.
 
-**Directory Structure:**
+**Completed work in this session**
+- **Recently completed:**
+  - Albanian Quiz Bugs (DONE): Fixed incorrect answer logic, missing reading text, and broken dashboard redirect in .
+  - Deployment Blockers (DONE): Removed all hardcoded database names and backend URLs from over 40 files, replacing them with environment variables.
+  - Coin & Shop System (DONE): Fixed  serialization errors, corrected progress tracking collection from  to , and implemented a coin-awarding mechanism in .
+  - Avatar Customization (DONE): Added avatar display and coin balance to the  header.
+  - Quiz Answer Randomization (DONE): Executed a bulk script () to shuffle answers for all 847 questions across 113 quizzes.
+  - Gender-Specific Avatars (DONE): Added a  field to user data, created a  page, and implemented the backend API for updates.
+  - Parent Login Fix (DONE): Corrected the endpoint in  to pull parent credentials from the correct collection, making them visible to teachers.
+  - New Content Creation (PARTIALLY DONE): Created 4 new Albanian quizzes and 3 new lessons from user-provided materials. The visibility of this new content is the current issue.
+  - Lesson Visibility Fix (DONE): Corrected the API endpoint in  to fetch lessons from the correct collection () so new lessons appear in the Mësime section.
+
+**Earlier issues found/mentioned but not fixed**
+None. The agent has addressed all issues raised by the user during this session, although the final one is still in progress.
+
+**Known issue recurrence from previous fork**
+None.
+
+**Code Architecture**
 
 
-- ****
-    - **Importance:** Main FastAPI application file. It defines all API routes, includes routers from other files, and connects to the database.
-    - **Changes:** Multiple new endpoints were added, including  for PDFs and  for credentials. The  and  endpoints were heavily debugged and modified to correctly save and retrieve student progress.
+**Key Technical Concepts**
+- **Backend:** FastAPI (Python), MongoDB ( database), Pydantic for data validation.
+- **Frontend:** React.js, React Router, , .
+- **Data Management:** Standalone Python scripts for database seeding, updates, and migration.
+- **API Failure Mode:** Strict Pydantic response models on API endpoints will cause  if data retrieved from MongoDB is missing required fields.
+- **Content Visibility:** Frontend visibility for quizzes is controlled by a hardcoded  in . Lesson visibility is controlled by API filters in .
 
-- ****
-    - **Importance:** The central component for displaying quizzes to students. It contains the critical  that determines content visibility.
-    - **Changes:** The  array was extensively updated multiple times to include IDs of newly created Math, Science, English, and Albanian quizzes. It was also the source of several syntax errors (missing commas) that broke the frontend.
+**key DB schema**
+- : 
+- : 
+- : 
+- : 
+- : 
+- : 
 
-- ****
-    - **Importance:** The user interface for taking a quiz.
-    - **Changes:** This file saw significant changes to fix a critical bug where quiz results were not being submitted to the backend. A  hook was added to call the  endpoint upon quiz completion. Navigation logic was also added and fixed to redirect the user to the dashboard dynamically after finishing a quiz. The  was also integrated here.
+**changes in tech stack**
+None.
 
-- ****
-    - **Importance:** The main student landing page, displaying stats, progress, and achievements.
-    - **Changes:** This file was heavily modified to fix a bug where completed quizzes were not being displayed. The data fetching logic was updated to correctly parse the API response from  (handling an object  instead of just an array ). Logic was also added to dynamically reload data when navigated to with a  query parameter.
+**All files**
+- **New files created:**
+  - : Script to replace hardcoded DB names.
+  - : Follow-up script for the same purpose.
+  - : Script to add explanations to a specific quiz.
+  - : Script to shuffle answers for all quizzes.
+  - : Script to generate new Albanian quizzes from user materials.
+  - : Continuation of the quiz generation.
+  - : Script to generate new Albanian lessons.
+  - : Utility module for future quiz randomization.
+  - : Documentation for future developers.
+  - : New page for users to edit their profile (specifically gender).
 
-- ** & **
-    - **Importance:** The main hubs for teacher functionalities.
-    - **Changes:** A bug was discovered where  routed to , but a new Login Credentials link was incorrectly added only to . The fix involved adding the link to  to make it visible.
+- **Key files modified:**
+  - : Heavily modified to fix progress tracking, add coin logic, add a user update endpoint, and fix credential viewing.
+  - : Fixed  serialization errors and added new avatar items.
+  - : Fixed API endpoint logic to show correct curriculum lessons.
+  - : Heavily modified to display the equipped avatar, coin balance, and add a link to the profile edit page.
+  - : Fixed state management for answer tracking, added display for reading text, and corrected navigation.
+  - : Updated the  to add/remove quizzes.
+  - : Added the route for the new  page.
 
-- ** Scripts**
-    - **Importance:** These scripts are used for database seeding. Many were created to add new curriculum content and quizzes for various subjects.
-    - **Changes:** New scripts were created for Math, Science, Technology, Albanian, English, and Culture quizzes, as well as for the Grade 2 curriculum. These scripts were frequently run and sometimes modified to correct data errors (e.g., changing a ).
+**Areas that need refactoring**:
+None identified.
 
-</code_architecture>
+**key api endpoints**
+- : Fetches quizzes for a subject. **(CURRENTLY BROKEN for 'albanian')**
+- : Submits quiz results, tracks progress, and awards coins.
+- : Fetches curriculum lessons for a subject and grade.
+- : Gets a user's purchased items and equipped avatar.
+- : Gets a user's coin balance.
+- : Updates user information (e.g., gender).
+- : Provides student/parent login info for teachers.
 
-<pending_tasks>
-- **Fix Albanian Quizzes:** The user reported that for the latest Albanian quiz, a correct answer (yti) is marked as incorrect, and the reading-comprehension questions are missing their source text.
-- **Audio Features (TTS):** Implementing Text-to-Speech was deferred due to poor browser support for Albanian. An external API solution was discussed but not implemented.
-- **Full System Test:** A comprehensive end-to-end test of all features (quizzes, dashboard, stats, login credentials, music, certificates) is pending.
-</pending_tasks>
+**Critical Info for New Agent**
+The backend uses strict Pydantic models for API responses. When creating new data (especially for the  collection), you **MUST** ensure that all fields required by the corresponding Pydantic model in  or related route files are present. The current critical bug is due to newly created quizzes missing the  and  fields, causing the  endpoint to fail validation and return a 500 error. Always check the Pydantic models before adding new data to the database.
 
-<current_work>
-The AI engineer's most recent task was responding to a user report about issues with a newly added Albanian language quiz (Gjuhë Shqipe - Nivel i Lartë). The user pointed out two specific problems via a screenshot:
+**documents created in this job**
+- 
 
-1.  **Incorrect Answer Logic:** For a question about possessive pronouns, the correct answer yti was being marked as incorrect. This points to a likely  mismatch in the data for that specific quiz.
-2.  **Missing Context:** For reading comprehension questions (e.g., Çfarë gjeti Arti?), the corresponding text passage for the user to read was not being displayed. The questions appeared without context.
+**Last 5 User Messages and any pending user messages**
+1.  **fillo shton shum tema tek gjuha...**: User asked to start adding many new Albanian topics, with detailed explanations, and to remove the alphabet topic. **Status: IN PROGRESS**.
+2.  **sme del gje?**: User reported the newly created quizzes were not appearing. **Status: IN PROGRESS (led to current issue)**.
+3.  **dmth tek mesimet gjiha shqipe ske ber azgje**: User pointed out that no *lessons* had been added, only quizzes. **Status: RESOLVED** (lessons were then created and the API fixed).
+4.  **e njejta gje te lutem shikoje me kujdes...**: User sent a screenshot showing the new lessons were still not visible. **Status: RESOLVED** (the API for lessons was fixed).
+5.  **bej nje kontroll te mire programit sepse nuk ka quize tek gjuha shqipe**: User reported that after the lesson fix, the Albanian *quizzes* had now disappeared. **Status: IN PROGRESS (This is the current active issue)**.
 
-The trajectory concludes at the exact moment the AI engineer acknowledged these two problems and was about to begin debugging. The investigation would logically start by examining the quiz data, likely in  or directly in the MongoDB  collection, to correct the  and add the missing text passage to the relevant question objects.
-</current_work>
+**Project Health Check:**
+**Broken**: The quiz listing page for the Gjuhë Shqipe subject is not functional due to a backend API error ( on ). This prevents users from accessing any Albanian quizzes.
 
-<optional_next_step>
-I will examine the  script to correct the  for the question about yti and add the missing text passage for the Arti dhe qenushi reading comprehension questions, then rerun the script to update the database.
-</optional_next_step>
+**Testing status**
+- **Testing agent used after significant changes:** NO
+- **Troubleshoot agent used after agent stuck in loop:** YES
+- **Test files created:** []
+- **Known regressions:** The  endpoint, which previously worked, is now failing due to a data validation error introduced by new, incomplete quiz documents.
+
+**Credentials to test flow:**
+- **Student:**  / 
+- **Parent:**  / 
+- **Teacher:**  / 
+
+**What agent forgot to execute**
+When creating the new Albanian quizzes via the  script, the agent forgot to include the  and  fields in the new quiz documents. This oversight is the direct cause of the current critical issue.</analysis>

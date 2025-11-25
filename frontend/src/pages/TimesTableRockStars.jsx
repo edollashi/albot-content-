@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Trophy, Star, Zap, Crown, Medal, Target, ArrowLeft } from 'lucide-react';
 import Confetti from 'react-confetti';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learning-platform-23.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
 
 export default function TimesTableRockStars() {
   // Get userId from localStorage or URL

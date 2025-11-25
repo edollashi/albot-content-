@@ -9,7 +9,7 @@ import AchievementBadge from "../components/AchievementBadge";
 import LevelProgress from "../components/LevelProgress";
 import '../styles/quiz-animations.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://learning-platform-23.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
 
 export default function StudentDashboardClean() {
   const [searchParams] = useSearchParams();
