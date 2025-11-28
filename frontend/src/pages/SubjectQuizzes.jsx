@@ -111,12 +111,11 @@ export default function SubjectQuizzes() {
           'science_grade2_water_cycle',  // Uji dhe Cikli i Ujit
           'science_grade2_sun_moon_stars', // Dielli, Hëna dhe Yjet
           'science_grade2_seasons',      // Stinët e Vitit
-          // ALBANIAN - Grade 2 language basics (NEW COMPREHENSIVE QUIZZES)
-          'albanian_grade2_fjalia',      // Fjalia - Si Formohet (NEW!)
-          'albanian_grade2_fjala_ne_fjali', // Nga Fjala te Fjalia (NEW!)
-          'albanian_grade2_shkronja_pika', // Shkronja e Madhe dhe Pika (NEW!)
-          'albanian_grade2_emrat_nouns',   // Emrat - Emërtimi i Gjërave (NEW!)
-          // Old quizzes (still useful)
+          // ALBANIAN - Grade 2 language basics (ALL QUIZZES)
+          'albanian_grade2_fjalia',      // Fjalia - Si Formohet
+          'albanian_grade2_fjala_ne_fjali', // Nga Fjala te Fjalia
+          'albanian_grade2_shkronja_pika', // Shkronja e Madhe dhe Pika
+          'albanian_grade2_emrat_nouns',   // Emrat - Emërtimi i Gjërave
           'albanian_grade2_reading_comprehension', // Kuptimi i Lexuarit
           'albanian_grade2_grammar',     // Gramatika
           'albanian_grade2_phonetics',   // Tingujt dhe Shkronjat
@@ -126,6 +125,21 @@ export default function SubjectQuizzes() {
           'albanian_grade2_nouns',       // Fjalët - Emrat
           'albanian_grade2_reading',     // Leximi - Fjali të Thjeshta
           'albanian_grade2_syllables',   // Tingujt dhe Rrokjet
+          'albanian_grade2_letters',     // Shkronjat - Zanore dhe Bashkëtingëllore
+          // ALBANIAN - Standard quizzes (alb_4_*)
+          'alb_4_u1_q1',  // Emri - Bazat
+          'alb_4_u2_q1',  // Mbiemri - Cilësitë
+          'alb_4_u3_q1',  // Folja - Kohët e Foljes
+          'alb_4_u4_q1',  // Kuptimi i Tekstit
+          'alb_4_u5_q1',  // Sinonime dhe Antonime
+          'alb_4_u6_q1',  // Poezia - Rima dhe Ritmi
+          // ALBANIAN - Quick quizzes
+          'alb_quick_1',  // Nyjat
+          'alb_quick_2',  // Përemrat
+          'alb_quick_3',  // Parafjalët
+          'alb_quick_4',  // Familja
+          'alb_quick_5',  // Ngjyrat
+          'alb_quick_6',  // Numrat në Shqip
           // TECHNOLOGY - Grade 2 digital literacy
           'tech_grade2_computer_basics', // Bazat e Kompjuterit
           'tech_grade2_internet_safety', // Interneti dhe Siguria
