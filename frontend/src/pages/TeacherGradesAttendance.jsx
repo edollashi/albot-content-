@@ -5,7 +5,7 @@ import { Button } from "../components/ui/button";
 import { ArrowLeft, Calendar, BookOpen, Users, CheckCircle, XCircle, Clock, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
 
 export default function TeacherGradesAttendance() {
   const navigate = useNavigate();

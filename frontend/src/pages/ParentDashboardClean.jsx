@@ -5,7 +5,7 @@ import { Button } from "../components/ui/button";
 import { ArrowLeft, LogOut, Calendar, BookOpen, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
 
 export default function ParentDashboardClean() {
   const [searchParams] = useSearchParams();

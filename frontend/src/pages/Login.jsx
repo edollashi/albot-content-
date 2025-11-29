@@ -4,7 +4,7 @@ import { Card, CardContent } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { toast } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
 
 export default function Login() {
   const navigate = useNavigate();

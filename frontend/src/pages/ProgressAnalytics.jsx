@@ -11,7 +11,7 @@ import {
   CheckCircle, XCircle, Clock, Zap, Brain
 } from "lucide-react";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
 
 export default function ProgressAnalytics() {
   const navigate = useNavigate();

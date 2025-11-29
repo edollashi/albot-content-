@@ -12,7 +12,7 @@ import AttendanceLineChart from "../components/charts/AttendanceLineChart";
 import GradeBarChart from "../components/charts/GradeBarChart";
 import ClassPerformanceChart from "../components/charts/ClassPerformanceChart";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://albanian-quiz-fix.preview.emergentagent.com";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
 
 export default function TeacherMainDashboard() {
   const navigate = useNavigate();
