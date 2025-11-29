@@ -5,7 +5,7 @@ import { Button } from '../components/ui/button';
 import { ArrowLeft, Save, User } from 'lucide-react';
 import { toast } from 'sonner';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 
 export default function StudentProfileEdit() {
   const [searchParams] = useSearchParams();

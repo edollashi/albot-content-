@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Trophy, Star, Zap, Crown, Medal, Target, ArrowLeft } from 'lucide-react';
 import Confetti from 'react-confetti';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 
 export default function TimesTableRockStars() {
   // Get userId from localStorage or URL

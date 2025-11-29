@@ -5,7 +5,7 @@ import { Button } from "../components/ui/button";
 import { ArrowLeft, Calendar, BookOpen, CheckCircle, XCircle, Clock, AlertCircle, Download } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 
 export default function TeacherDashboardClean() {
   const [searchParams] = useSearchParams();

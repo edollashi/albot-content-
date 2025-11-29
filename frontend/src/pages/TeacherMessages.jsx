@@ -7,7 +7,7 @@ import { Textarea } from "../components/ui/textarea";
 import { ArrowLeft, MessageCircle, Send, Inbox, User, Calendar } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || """";
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 
 export default function TeacherMessages() {
   const navigate = useNavigate();
