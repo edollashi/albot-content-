@@ -145,6 +145,16 @@ export default function SubjectQuizzes() {
           'tech_grade2_internet_safety', // Interneti dhe Siguria
           'tech_grade2_apps_games',      // Aplikacionet dhe Lojërat
           'tech_grade2_email_messages',   // Email dhe Mesazhet
+          // NEW TECHNOLOGY QUIZZES
+          'tech_grade2_computer_basics',  // Bazat e Kompjuterit
+          'tech_grade2_coding_basics',    // Bazat e Programimit
+          // HISTORY QUIZZES
+          'history_grade2_albania_symbols',         // Simbolet Kombëtare
+          'history_grade2_albania_heroes',          // Heronjtë Shqiptarë
+          'history_grade2_albania_ancient',         // Ilirët
+          'history_grade2_world_ancient_civilizations', // Civilizime të Lashta
+          'history_grade2_world_explorers',         // Zbuluesit e Mëdhenj
+          'history_grade2_world_important_people',  // Personalitete Botërore
           // ENGLISH - Grade 2
           'english_grade2_colors',
           'english_grade2_numbers',
