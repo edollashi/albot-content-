@@ -1369,6 +1369,67 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def migrate_curriculum_data():
+    """
+    Startup migration script to ensure curriculum lessons have required fields
+    Fixes production database schema for lesson metadata display
+    """
+    try:
+        logger.info("🔄 Running curriculum data migration...")
+        
+        # Find all lessons missing total_questions or estimated_time
+        lessons_to_update = await db.curriculum.find({
+            "$or": [
+                {"total_questions": {"$exists": False}},
+                {"estimated_time": {"$exists": False}}
+            ]
+        }, {"_id": 0}).to_list(1000)
+        
+        updated_count = 0
+        
+        for lesson in lessons_to_update:
+            lesson_id = lesson.get("lesson_id")
+            if not lesson_id:
+                continue
+            
+            # Calculate total_questions from interactive_elements
+            interactive_elements = lesson.get("interactive_elements", [])
+            total_questions = len(interactive_elements)
+            
+            # Calculate estimated_time based on content length
+            content = lesson.get("content", [])
+            slides_count = len(content)
+            # Estimate: 2 minutes per slide + 1 minute per interactive element
+            estimated_time = (slides_count * 2) + (total_questions * 1)
+            if estimated_time == 0:
+                estimated_time = 5  # Default minimum
+            
+            # Update the lesson document
+            update_result = await db.curriculum.update_one(
+                {"lesson_id": lesson_id},
+                {
+                    "$set": {
+                        "total_questions": total_questions,
+                        "estimated_time": estimated_time
+                    }
+                }
+            )
+            
+            if update_result.modified_count > 0:
+                updated_count += 1
+                logger.info(f"✅ Updated lesson {lesson_id}: {total_questions} questions, {estimated_time} min")
+        
+        if updated_count > 0:
+            logger.info(f"✅ Migration complete: Updated {updated_count} lessons")
+        else:
+            logger.info("✅ No lessons needed migration")
+            
+    except Exception as e:
+        logger.error(f"❌ Migration failed: {str(e)}")
+        # Don't crash the app on migration failure
+        pass
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
