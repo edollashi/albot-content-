@@ -954,26 +954,44 @@ async def get_lessons(
 ):
     """Merr mësimet - Get lessons"""
     query = {}
-    query_grade_level = {}  # Separate query for grade_level
     
     if subject_id:
         query["subject_id"] = subject_id
-        query_grade_level["subject_id"] = subject_id
         
     if grade:
-        query["grade"] = grade
-        query_grade_level["grade_level"] = grade  # For new curriculum collection
+        # Try both 'grade' and 'grade_level' for compatibility
+        query["$or"] = [{"grade": grade}, {"grade": str(grade)}, {"grade_level": grade}]
         
     if chapter_number:
         query["chapter_number"] = chapter_number
     
     # Get from multiple collections for compatibility
-    old_lessons = await db.lessons.find(query, {"_id": 0}).sort("order", 1).to_list(100)
-    enhanced_lessons = await db.enhanced_lessons.find(query, {"_id": 0}).sort("chapter", 1).to_list(100)
-    curriculum_lessons = await db.curriculum.find(query_grade_level, {"_id": 0}).sort("order", 1).to_list(100)
+    old_lessons = await db.lessons.find(query if not grade else {"subject_id": subject_id} if subject_id else {}, {"_id": 0}).sort("order", 1).to_list(100)
+    enhanced_lessons = await db.enhanced_lessons.find(query if not grade else {"subject_id": subject_id} if subject_id else {}, {"_id": 0}).sort("chapter", 1).to_list(100)
     
-    # Combine and return
-    all_lessons = old_lessons + enhanced_lessons + curriculum_lessons
+    # For curriculum, use simpler query since grade can be string or int
+    curriculum_query = {}
+    if subject_id:
+        curriculum_query["subject_id"] = subject_id
+    if grade:
+        curriculum_query["$or"] = [{"grade": grade}, {"grade": str(grade)}]
+    
+    curriculum_lessons = await db.curriculum.find(curriculum_query, {"_id": 0}).sort("unit", 1).to_list(100)
+    
+    # Combine and return all lessons, ensuring each has an id
+    all_lessons = []
+    for lesson in old_lessons + enhanced_lessons + curriculum_lessons:
+        # Ensure each lesson has an identifier for frontend
+        if not lesson.get('lesson_id') and not lesson.get('id'):
+            # Skip lessons without any ID
+            continue
+        # Add both id and lesson_id for compatibility
+        if lesson.get('id') and not lesson.get('lesson_id'):
+            lesson['lesson_id'] = lesson['id']
+        elif lesson.get('lesson_id') and not lesson.get('id'):
+            lesson['id'] = lesson['lesson_id']
+        all_lessons.append(lesson)
+    
     return all_lessons
 
 @router.get("/lessons/{lesson_id}")
