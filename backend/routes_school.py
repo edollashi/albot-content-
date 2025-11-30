@@ -989,6 +989,13 @@ async def get_lesson(lesson_id: str):
             {"_id": 0}
         )
     
+    # If still not found, try curriculum collection (for newer Albanian lessons)
+    if not lesson:
+        lesson = await db.curriculum.find_one(
+            {"$or": [{"lesson_id": lesson_id}, {"id": lesson_id}]}, 
+            {"_id": 0}
+        )
+    
     if not lesson:
         raise HTTPException(status_code=404, detail="Mësimi nuk u gjet")
     
