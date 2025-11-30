@@ -1384,13 +1384,14 @@ async def migrate_curriculum_data():
                 {"total_questions": {"$exists": False}},
                 {"estimated_time": {"$exists": False}}
             ]
-        }, {"_id": 0}).to_list(1000)
+        }).to_list(1000)
         
         updated_count = 0
         
         for lesson in lessons_to_update:
-            lesson_id = lesson.get("lesson_id")
-            if not lesson_id:
+            # Use _id as unique identifier (MongoDB always has _id)
+            lesson_mongo_id = lesson.get("_id")
+            if not lesson_mongo_id:
                 continue
             
             # Calculate total_questions from interactive_elements
@@ -1405,9 +1406,9 @@ async def migrate_curriculum_data():
             if estimated_time == 0:
                 estimated_time = 5  # Default minimum
             
-            # Update the lesson document
+            # Update the lesson document using _id
             update_result = await db.curriculum.update_one(
-                {"lesson_id": lesson_id},
+                {"_id": lesson_mongo_id},
                 {
                     "$set": {
                         "total_questions": total_questions,
@@ -1418,7 +1419,8 @@ async def migrate_curriculum_data():
             
             if update_result.modified_count > 0:
                 updated_count += 1
-                logger.info(f"✅ Updated lesson {lesson_id}: {total_questions} questions, {estimated_time} min")
+                lesson_title = lesson.get("title", lesson.get("lesson_id", "Unknown"))
+                logger.info(f"✅ Updated lesson '{lesson_title}': {total_questions} questions, {estimated_time} min")
         
         if updated_count > 0:
             logger.info(f"✅ Migration complete: Updated {updated_count} lessons")
