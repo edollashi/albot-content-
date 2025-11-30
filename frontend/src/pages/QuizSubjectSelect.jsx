@@ -35,7 +35,8 @@ export default function QuizSubjectSelect() {
     { id: "albanian", name: "Gjuhë Shqipe", icon: "📖", color: "from-red-500 to-pink-500", description: "Gramatikë, lexim, shkrim" },
     { id: "english", name: "Anglisht", icon: "🇬🇧", color: "from-indigo-500 to-blue-500", description: "Fjalë, fjali, bashkëbisedim" },
     { id: "culture", name: "Kulturë", icon: "🎭", color: "from-orange-500 to-yellow-500", description: "Historia, traditat shqiptare" },
-    { id: "tech", name: "Teknologji", icon: "💻", color: "from-purple-500 to-pink-500", description: "Kompjuteri, interneti" }
+    { id: "technology", name: "Teknologji", icon: "💻", color: "from-purple-500 to-pink-500", description: "Kompjuteri, interneti, programim" },
+    { id: "history", name: "Histori", icon: "🏛️", color: "from-amber-500 to-orange-500", description: "Historia shqiptare dhe botërore" }
   ];
 
   const handleLogout = () => {
