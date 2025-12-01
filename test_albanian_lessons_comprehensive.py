@@ -115,36 +115,45 @@ def test_all_10_albanian_lessons():
                         total_slides += slide_count
                         print_success(f"  ✅ Has content: {slide_count} slides")
                         
-                        # Verify slides have proper structure
-                        content_to_check = slides if slides else content
-                        empty_slides = 0
-                        missing_titles = 0
-                        
-                        for i, slide in enumerate(content_to_check):
-                            # Check for title_sq
-                            if not slide.get("title_sq"):
-                                missing_titles += 1
-                                print_warning(f"    ⚠ Slide {i+1} missing title_sq")
-                            
-                            # Check slide content based on type
-                            slide_type = slide.get("type", "")
-                            content_sq = slide.get("content_sq", "")
-                            
-                            if slide_type in ["interactive", "question"]:
-                                # For question slides, check for question_sq instead of content_sq
-                                if not slide.get("question_sq") and not slide.get("question"):
-                                    print_warning(f"    ⚠ Interactive slide {i+1} missing question field")
+                        # For list API, we can't check individual slide content, just verify structure exists
+                        if content:
+                            # List API format - check content array
+                            for i, item in enumerate(content):
+                                item_type = item.get("type", "")
+                                title = item.get("title", "")
+                                
+                                if not title:
+                                    print_warning(f"    ⚠ Content item {i+1} missing title")
+                                
+                                # Check if content item has appropriate fields
+                                if item_type == "text" and not item.get("text"):
                                     empty_slides += 1
-                            elif slide_type == "practice":
-                                # Practice slides can have either content_sq or question_sq
-                                if (not content_sq or content_sq.strip() == "") and not slide.get("question_sq"):
+                                elif item_type == "example" and not item.get("examples"):
                                     empty_slides += 1
-                                    print_error(f"    ❌ Practice slide {i+1} has no content or question")
-                            else:
-                                # For teaching/example slides, content_sq should NOT be empty
-                                if not content_sq or content_sq.strip() == "":
+                                elif item_type == "practice" and not item.get("instructions"):
                                     empty_slides += 1
-                                    print_error(f"    ❌ Slide {i+1} ({slide_type}) has empty content_sq")
+                                elif item_type == "rules" and not item.get("rules"):
+                                    empty_slides += 1
+                        elif slides:
+                            # Individual API format - check slides array (this is the converted format)
+                            for i, slide in enumerate(slides):
+                                slide_type = slide.get("type", "")
+                                title_sq = slide.get("title_sq", "")
+                                content_sq = slide.get("content_sq", "")
+                                
+                                if not title_sq:
+                                    print_warning(f"    ⚠ Slide {i+1} missing title_sq")
+                                
+                                # Check slide content based on type
+                                if slide_type in ["interactive", "question"]:
+                                    if not slide.get("question_sq") and not slide.get("question"):
+                                        empty_slides += 1
+                                elif slide_type == "practice":
+                                    if not content_sq and not slide.get("question_sq") and not slide.get("instructions"):
+                                        empty_slides += 1
+                                else:
+                                    if not content_sq:
+                                        empty_slides += 1
                         
                         if empty_slides == 0:
                             print_success(f"  ✅ All slides have proper content")
