@@ -1029,10 +1029,11 @@ async def get_lesson(lesson_id: str):
                 'text': 'teaching',
                 'story': 'teaching',
                 'image_text': 'teaching',
+                'rules': 'teaching',  # Rules shown as teaching slide with list
                 'example': 'example',
                 'questions': 'teaching',  # Multiple questions shown as teaching slide
-                'interactive': 'practice',  # Interactive exercises
-                'practice': 'practice',
+                'interactive': 'practice',  # Interactive exercises with questions
+                'practice': 'teaching',  # Practice instructions shown as teaching
                 'quiz': 'question',
                 'exercise': 'question',
                 'question': 'question'
