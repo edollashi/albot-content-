@@ -424,10 +424,15 @@ const LessonViewer = () => {
 
               {/* Navigation */}
               <div className="mt-8 flex justify-center">
-                {((slide.slide_type === 'teaching' || slide.type === 'teaching') || 
-                  (slide.slide_type === 'example' || slide.type === 'example') || 
-                  (slide.slide_type === 'summary' || slide.type === 'summary') ||
-                  showFeedback) && (
+                {/* Show next button for non-question slides or after answering questions */}
+                {(
+                  // For question/practice slides, only show after feedback
+                  ((slide.slide_type === 'question' || slide.type === 'question' || 
+                    slide.slide_type === 'practice' || slide.type === 'practice') && showFeedback) ||
+                  // For all other slide types, always show the button
+                  (slide.slide_type !== 'question' && slide.type !== 'question' && 
+                   slide.slide_type !== 'practice' && slide.type !== 'practice')
+                ) && (
                   <button
                     onClick={handleNext}
                     className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 font-bold text-xl shadow-lg transform hover:scale-105 transition-all flex items-center gap-3"
