@@ -2273,11 +2273,6 @@ def run_albanian_lessons_test():
         print(f"{RED}{'='*80}{RESET}")
     
     return result
-        return True
-        
-    except Exception as e:
-        print_error(f"Enhanced Lessons System test failed with exception: {str(e)}")
-        return False
 
 
 def test_avatar_shop():
