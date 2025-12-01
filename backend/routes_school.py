@@ -1069,6 +1069,22 @@ async def get_lesson(lesson_id: str):
                     slide['question_type'] = 'multiple_choice'
                 else:
                     slide['question_type'] = 'fill_blank'
+                    
+                # If no text content, use question as content for display
+                if not slide['content_sq'] and slide['question_sq']:
+                    slide['content_sq'] = f"Pyetje: {slide['question_sq']}"
+            
+            # For example/practice slides without text, add placeholder
+            if item_type in ['example', 'practice'] and not slide['content_sq']:
+                if item.get('examples'):
+                    # Format examples nicely
+                    examples_list = item.get('examples', [])
+                    slide['content_sq'] = '\n'.join([f"• {ex}" for ex in examples_list])
+                elif item.get('instructions'):
+                    slide['content_sq'] = item.get('instructions')
+                else:
+                    # Generic placeholder
+                    slide['content_sq'] = f"Praktiko atë që mësove në këtë seksion."
             
             slides.append(slide)
         
