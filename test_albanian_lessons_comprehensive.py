@@ -116,6 +116,8 @@ def test_all_10_albanian_lessons():
                         print_success(f"  ✅ Has content: {slide_count} slides")
                         
                         # For list API, we can't check individual slide content, just verify structure exists
+                        empty_slides = 0
+                        
                         if content:
                             # List API format - check content array
                             for i, item in enumerate(content):
