@@ -203,10 +203,16 @@ const LessonViewer = () => {
 
           <div className="flex gap-4 justify-center">
             <button
-              onClick={() => navigate('/subjects')}
+              onClick={() => navigate('/dashboard')}
               className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2"
             >
               <BookOpen className="w-5 h-5" />
+              Kthehu në Dashboard
+            </button>
+            <button
+              onClick={() => navigate(-2)}
+              className="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600"
+            >
               Mësimet e Tjera
             </button>
             <button
