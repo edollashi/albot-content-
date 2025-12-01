@@ -1017,6 +1017,41 @@ async def get_lesson(lesson_id: str):
     if not lesson:
         raise HTTPException(status_code=404, detail="Mësimi nuk u gjet")
     
+    # Convert curriculum format to slides format for frontend compatibility
+    if lesson and 'content' in lesson and 'slides' not in lesson:
+        # Transform content array to slides format
+        slides = []
+        for idx, item in enumerate(lesson.get('content', [])):
+            slide = {
+                'id': f'slide_{idx}',
+                'type': item.get('type', 'teaching'),
+                'slide_type': item.get('type', 'teaching'),
+                'title_sq': item.get('title', ''),
+                'content_sq': item.get('text', ''),
+            }
+            
+            # Add image if present
+            if 'image_url' in item:
+                slide['image_url'] = item['image_url']
+            
+            # Add question fields if it's a question type
+            if item.get('type') in ['question', 'quiz', 'exercise']:
+                slide['question_sq'] = item.get('question', item.get('text', ''))
+                slide['options'] = item.get('options', [])
+                slide['correct_answer'] = item.get('correct_answer', '')
+                slide['explanation_sq'] = item.get('explanation', '')
+                slide['question_type'] = 'multiple_choice'
+            
+            slides.append(slide)
+        
+        lesson['slides'] = slides
+        
+        # Ensure other required fields exist
+        if 'title_sq' not in lesson:
+            lesson['title_sq'] = lesson.get('title', '')
+        if 'lesson_id' not in lesson:
+            lesson['lesson_id'] = lesson.get('id', lesson_id)
+    
     return lesson
 
 @router.post("/lessons/progress")
