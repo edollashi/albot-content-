@@ -100,17 +100,18 @@ def test_all_10_albanian_lessons():
                 
                 for lesson in all_lessons:
                     lesson_id = lesson.get("lesson_id") or lesson.get("id")
-                    title_sq = lesson.get("title_sq", "Unknown")
+                    title_sq = lesson.get("title_sq") or lesson.get("title", "Unknown")
                     
                     print_info(f"Checking lesson: {lesson_id} - {title_sq}")
                     
-                    # Check if lesson has content
+                    # Check if lesson has content (list API uses 'content', individual API uses 'slides')
                     slides = lesson.get("slides", [])
                     content = lesson.get("content", [])
+                    total_slides_count = lesson.get("total_slides", 0)
                     
-                    if slides or content:
+                    if slides or content or total_slides_count > 0:
                         lessons_with_content += 1
-                        slide_count = len(slides) if slides else len(content)
+                        slide_count = len(slides) if slides else (len(content) if content else total_slides_count)
                         total_slides += slide_count
                         print_success(f"  ✅ Has content: {slide_count} slides")
                         
