@@ -3422,5 +3422,40 @@ def run_albanian_quiz_test():
 
 
 if __name__ == "__main__":
-    # Run the Albanian quiz visibility test specifically for this review
-    run_albanian_quiz_test()
+    import sys
+    
+    if len(sys.argv) > 1:
+        if sys.argv[1] == "tech":
+            run_tech_quiz_tests()
+        elif sys.argv[1] == "login":
+            run_login_tests()
+        elif sys.argv[1] == "grade2-science-lessons":
+            run_grade2_science_lessons_test()
+        elif sys.argv[1] == "grade2-science-quizzes":
+            run_grade2_science_quizzes_test()
+        elif sys.argv[1] == "quiz-randomization":
+            run_quiz_randomization_test()
+        elif sys.argv[1] == "albanian-quizzes":
+            run_albanian_quizzes_test()
+        elif sys.argv[1] == "albanian-lessons":
+            run_albanian_lessons_test()
+        elif sys.argv[1] == "school":
+            run_school_system_tests()
+        elif sys.argv[1] == "age-groups":
+            run_age_group_tests()
+        elif sys.argv[1] == "advanced":
+            run_advanced_features_tests()
+        else:
+            print("Available test suites:")
+            print("  python backend_test.py tech")
+            print("  python backend_test.py login")
+            print("  python backend_test.py grade2-science-lessons")
+            print("  python backend_test.py grade2-science-quizzes")
+            print("  python backend_test.py quiz-randomization")
+            print("  python backend_test.py albanian-quizzes")
+            print("  python backend_test.py albanian-lessons")
+            print("  python backend_test.py school")
+            print("  python backend_test.py age-groups")
+            print("  python backend_test.py advanced")
+    else:
+        run_all_tests()
