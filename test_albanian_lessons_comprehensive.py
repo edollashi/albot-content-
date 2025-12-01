@@ -57,7 +57,7 @@ def test_all_10_albanian_lessons():
             "227a77fd-83f1-4a2f-9c0b-41e4b8b0a544",  # Leximi me Kuptim
             "38896944-9e98-4260-a5d7-a6f5e54320dc",  # Shkrimi
             "e88243eb-fd0d-4728-a79d-bb1e79c7c1e5",  # Gramatika Themelore
-            "e4761ef2-fa51-4ab5-af27-ae940dac8e3b",  # Letërsia për Fëmijë
+            "e4761ef2-fa51-4ab5-af27-ae940d63d0d8",  # Letërsia për Fëmijë
             "albanian_g2_l01_fjalia",
             "albanian_g2_l02_fjala_fjali",
             "albanian_g2_l03_shkronja_pika",
