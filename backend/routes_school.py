@@ -1022,10 +1022,28 @@ async def get_lesson(lesson_id: str):
         # Transform content array to slides format
         slides = []
         for idx, item in enumerate(lesson.get('content', [])):
+            item_type = item.get('type', 'teaching')
+            
+            # Map content types to frontend-compatible slide types
+            type_mapping = {
+                'text': 'teaching',
+                'story': 'teaching',
+                'image_text': 'teaching',
+                'example': 'example',
+                'questions': 'teaching',  # Multiple questions shown as teaching slide
+                'interactive': 'practice',  # Interactive exercises
+                'practice': 'practice',
+                'quiz': 'question',
+                'exercise': 'question',
+                'question': 'question'
+            }
+            
+            mapped_type = type_mapping.get(item_type, 'teaching')
+            
             slide = {
                 'id': f'slide_{idx}',
-                'type': item.get('type', 'teaching'),
-                'slide_type': item.get('type', 'teaching'),
+                'type': mapped_type,
+                'slide_type': mapped_type,
                 'title_sq': item.get('title', ''),
                 'content_sq': item.get('text', ''),
             }
@@ -1034,13 +1052,23 @@ async def get_lesson(lesson_id: str):
             if 'image_url' in item:
                 slide['image_url'] = item['image_url']
             
-            # Add question fields if it's a question type
-            if item.get('type') in ['question', 'quiz', 'exercise']:
+            # Add question list if it's a 'questions' type (multiple questions)
+            if item_type == 'questions' and 'questions' in item:
+                # Show as a teaching slide with list of questions
+                questions_text = '\n'.join([f"• {q}" for q in item.get('questions', [])])
+                slide['content_sq'] = questions_text
+            
+            # Add question fields for interactive/quiz/exercise types
+            if item_type in ['interactive', 'question', 'quiz', 'exercise']:
                 slide['question_sq'] = item.get('question', item.get('text', ''))
                 slide['options'] = item.get('options', [])
-                slide['correct_answer'] = item.get('correct_answer', '')
+                slide['correct_answer'] = item.get('correct_answer', item.get('answer', ''))
                 slide['explanation_sq'] = item.get('explanation', '')
-                slide['question_type'] = 'multiple_choice'
+                # Determine question type based on available fields
+                if item.get('options'):
+                    slide['question_type'] = 'multiple_choice'
+                else:
+                    slide['question_type'] = 'fill_blank'
             
             slides.append(slide)
         
