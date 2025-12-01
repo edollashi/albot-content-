@@ -203,7 +203,7 @@ const LessonViewer = () => {
 
           <div className="flex gap-4 justify-center">
             <button
-              onClick={() => navigate('/dashboard')}
+              onClick={() => navigate(user?.id ? `/dashboard/${user.id}` : '/student-dashboard')}
               className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2"
             >
               <BookOpen className="w-5 h-5" />
