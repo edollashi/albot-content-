@@ -117,29 +117,33 @@ def test_all_10_albanian_lessons():
                         # Verify slides have proper structure
                         content_to_check = slides if slides else content
                         empty_slides = 0
+                        missing_titles = 0
                         
                         for i, slide in enumerate(content_to_check):
                             # Check for title_sq
                             if not slide.get("title_sq"):
+                                missing_titles += 1
                                 print_warning(f"    ⚠ Slide {i+1} missing title_sq")
                             
                             # Check slide content based on type
                             slide_type = slide.get("type", "")
                             content_sq = slide.get("content_sq", "")
                             
-                            if slide_type in ["interactive", "practice", "question"]:
+                            if slide_type in ["interactive", "question"]:
                                 # For question slides, check for question_sq instead of content_sq
                                 if not slide.get("question_sq") and not slide.get("question"):
                                     print_warning(f"    ⚠ Interactive slide {i+1} missing question field")
                                     empty_slides += 1
-                                else:
-                                    # Question slide is valid if it has question_sq
-                                    pass
+                            elif slide_type == "practice":
+                                # Practice slides can have either content_sq or question_sq
+                                if (not content_sq or content_sq.strip() == "") and not slide.get("question_sq"):
+                                    empty_slides += 1
+                                    print_error(f"    ❌ Practice slide {i+1} has no content or question")
                             else:
-                                # For non-question slides, content_sq should NOT be empty
+                                # For teaching/example slides, content_sq should NOT be empty
                                 if not content_sq or content_sq.strip() == "":
                                     empty_slides += 1
-                                    print_error(f"    ❌ Slide {i+1} has empty content_sq")
+                                    print_error(f"    ❌ Slide {i+1} ({slide_type}) has empty content_sq")
                         
                         if empty_slides == 0:
                             print_success(f"  ✅ All slides have proper content")
