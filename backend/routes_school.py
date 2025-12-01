@@ -1059,6 +1059,12 @@ async def get_lesson(lesson_id: str):
                 questions_text = '\n'.join([f"• {q}" for q in item.get('questions', [])])
                 slide['content_sq'] = questions_text
             
+            # Add rules list if it's a 'rules' type
+            if item_type == 'rules' and 'rules' in item:
+                # Show as a teaching slide with list of rules
+                rules_text = '\n'.join([f"• {rule}" for rule in item.get('rules', [])])
+                slide['content_sq'] = rules_text
+            
             # Add question fields for interactive/quiz/exercise types
             if item_type in ['interactive', 'question', 'quiz', 'exercise']:
                 slide['question_sq'] = item.get('question', item.get('text', ''))
