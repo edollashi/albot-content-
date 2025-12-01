@@ -1998,6 +1998,12 @@ def test_enhanced_lessons_system():
             print_warning(f"Performance analytics API returned: {response.status_code}")
         
         print_success("✅ Enhanced Lessons System test PASSED")
+        return True
+        
+    except Exception as e:
+        print_error(f"Enhanced Lessons System test failed with exception: {str(e)}")
+        return False
+
 
 def test_albanian_lessons_api():
     """Test Albanian lessons API endpoints to verify all lessons are working correctly"""
