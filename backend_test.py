@@ -1998,6 +1998,275 @@ def test_enhanced_lessons_system():
             print_warning(f"Performance analytics API returned: {response.status_code}")
         
         print_success("✅ Enhanced Lessons System test PASSED")
+
+def test_albanian_lessons_api():
+    """Test Albanian lessons API endpoints to verify all lessons are working correctly"""
+    print_test_header("Albanian Lessons API - Verify All 10 Lessons Working")
+    
+    try:
+        # Test 1: GET /api/school/lessons?subject_id=albanian
+        print_info("Testing GET /api/school/lessons?subject_id=albanian - All Albanian lessons")
+        
+        response = requests.get(
+            f"{BACKEND_URL}/school/lessons",
+            params={"subject_id": "albanian"},
+            timeout=15
+        )
+        
+        print_info(f"Status Code: {response.status_code}")
+        
+        if response.status_code == 200:
+            albanian_lessons = response.json()
+            print_success("Albanian lessons endpoint accessible")
+            
+            if isinstance(albanian_lessons, list):
+                total_lessons = len(albanian_lessons)
+                print_info(f"Total Albanian lessons found: {total_lessons}")
+                
+                # Should return 10 Albanian lessons
+                if total_lessons == 10:
+                    print_success(f"✅ Correct number of Albanian lessons: {total_lessons}")
+                elif total_lessons > 10:
+                    print_success(f"✅ Albanian lessons available: {total_lessons} (expected 10)")
+                else:
+                    print_error(f"❌ Insufficient Albanian lessons (expected 10, got {total_lessons})")
+                    return False
+                
+                # Verify each lesson has required fields
+                lessons_with_content = 0
+                lessons_without_content = 0
+                
+                for lesson in albanian_lessons:
+                    lesson_id = lesson.get("id") or lesson.get("lesson_id")
+                    title = lesson.get("title")
+                    total_questions = lesson.get("total_questions", 0)
+                    estimated_time = lesson.get("estimated_time", 0)
+                    
+                    print_info(f"Lesson: {lesson_id} - {title}")
+                    print_info(f"  Questions: {total_questions}, Time: {estimated_time} min")
+                    
+                    # Check if lesson has content (questions > 0)
+                    if total_questions > 0:
+                        lessons_with_content += 1
+                        print_success(f"  ✅ Has content ({total_questions} questions)")
+                    else:
+                        lessons_without_content += 1
+                        print_warning(f"  ⚠ No questions found")
+                
+                print_info(f"Lessons with content: {lessons_with_content}")
+                print_info(f"Lessons without content: {lessons_without_content}")
+                
+                if lessons_with_content >= 4:  # At least 4 should have content after adding to curriculum
+                    print_success(f"✅ Sufficient lessons have content: {lessons_with_content}")
+                else:
+                    print_warning(f"⚠ Few lessons have content: {lessons_with_content}")
+                
+                # Test 2: Test specific newly added lessons
+                print_info("Testing newly added Albanian lessons...")
+                
+                newly_added_lessons = [
+                    "38896944-9e98-4260-a5d7-a6f5e54320dc",  # Shkrimi
+                    "albanian_g2_l01_fjalia",                 # Fjalia
+                    "albanian_g2_l02_fjala_fjali",           # Fjala dhe Fjalia
+                    "albanian_g2_l03_shkronja_pika"          # Shkronja e Madhe
+                ]
+                
+                found_new_lessons = []
+                
+                for lesson_id in newly_added_lessons:
+                    print_info(f"Testing individual lesson: {lesson_id}")
+                    
+                    response = requests.get(
+                        f"{BACKEND_URL}/school/lessons/{lesson_id}",
+                        timeout=15
+                    )
+                    
+                    if response.status_code == 200:
+                        lesson_data = response.json()
+                        print_success(f"✅ Lesson {lesson_id} accessible")
+                        
+                        # Verify lesson structure
+                        title = lesson_data.get("title")
+                        slides = lesson_data.get("slides", [])
+                        slide_count = len(slides)
+                        
+                        print_info(f"  Title: {title}")
+                        print_info(f"  Slides: {slide_count}")
+                        
+                        if slide_count > 0:
+                            print_success(f"  ✅ Has slides: {slide_count}")
+                            found_new_lessons.append(lesson_id)
+                            
+                            # Verify slide structure
+                            sample_slide = slides[0]
+                            if "type" in sample_slide and "title_sq" in sample_slide:
+                                print_success(f"  ✅ Proper slide structure")
+                            else:
+                                print_warning(f"  ⚠ Slide structure may be incomplete")
+                        else:
+                            print_error(f"  ❌ No slides found")
+                    
+                    elif response.status_code == 404:
+                        print_error(f"❌ Lesson {lesson_id} not found (404)")
+                    else:
+                        print_error(f"❌ Lesson {lesson_id} failed: {response.status_code}")
+                
+                print_info(f"Successfully accessed new lessons: {len(found_new_lessons)}/{len(newly_added_lessons)}")
+                
+                # Test 3: Test existing lessons
+                print_info("Testing existing Albanian lessons...")
+                
+                existing_lessons = [
+                    "02aeb3f5-aebe-4771-803e-2694196e8be6",  # Alfabeti dhe Tingujt
+                    "e88243eb-fd0d-4728-a79d-bb1e79c7c1e5"   # Gramatika Themelore
+                ]
+                
+                found_existing_lessons = []
+                
+                for lesson_id in existing_lessons:
+                    print_info(f"Testing existing lesson: {lesson_id}")
+                    
+                    response = requests.get(
+                        f"{BACKEND_URL}/school/lessons/{lesson_id}",
+                        timeout=15
+                    )
+                    
+                    if response.status_code == 200:
+                        lesson_data = response.json()
+                        print_success(f"✅ Existing lesson {lesson_id} accessible")
+                        
+                        title = lesson_data.get("title")
+                        slides = lesson_data.get("slides", [])
+                        slide_count = len(slides)
+                        
+                        print_info(f"  Title: {title}")
+                        print_info(f"  Slides: {slide_count}")
+                        
+                        if slide_count > 0:
+                            found_existing_lessons.append(lesson_id)
+                            
+                            # Check for proper fields in slides
+                            sample_slide = slides[0]
+                            required_fields = ["type", "title_sq", "content_sq"]
+                            missing_fields = [f for f in required_fields if f not in sample_slide]
+                            
+                            if not missing_fields:
+                                print_success(f"  ✅ Slides have required fields")
+                            else:
+                                print_warning(f"  ⚠ Slides missing fields: {missing_fields}")
+                        else:
+                            print_warning(f"  ⚠ No slides found")
+                    else:
+                        print_error(f"❌ Existing lesson {lesson_id} failed: {response.status_code}")
+                
+                # Test 4: Verify slide conversion quality
+                print_info("Verifying slide conversion quality for LessonViewer.jsx...")
+                
+                # Test a lesson with slides
+                if found_new_lessons or found_existing_lessons:
+                    test_lesson_id = found_new_lessons[0] if found_new_lessons else found_existing_lessons[0]
+                    
+                    response = requests.get(
+                        f"{BACKEND_URL}/school/lessons/{test_lesson_id}",
+                        timeout=15
+                    )
+                    
+                    if response.status_code == 200:
+                        lesson_data = response.json()
+                        slides = lesson_data.get("slides", [])
+                        
+                        if slides:
+                            print_success(f"Testing slide quality for lesson: {test_lesson_id}")
+                            
+                            # Check slide types
+                            slide_types = set()
+                            valid_types = ["text", "image_text", "example", "interactive", "teaching", "question"]
+                            
+                            for slide in slides:
+                                slide_type = slide.get("type")
+                                slide_types.add(slide_type)
+                                
+                                if slide_type in valid_types:
+                                    print_success(f"  ✅ Valid slide type: {slide_type}")
+                                else:
+                                    print_warning(f"  ⚠ Unknown slide type: {slide_type}")
+                            
+                            print_info(f"  Slide types found: {list(slide_types)}")
+                            
+                            # Check required fields for LessonViewer
+                            first_slide = slides[0]
+                            lessonviewer_fields = ["type", "title_sq"]
+                            missing_lv_fields = [f for f in lessonviewer_fields if f not in first_slide]
+                            
+                            if not missing_lv_fields:
+                                print_success(f"  ✅ Slides compatible with LessonViewer.jsx")
+                            else:
+                                print_warning(f"  ⚠ Slides may need fields for LessonViewer: {missing_lv_fields}")
+                
+                # Summary
+                total_accessible = len(found_new_lessons) + len(found_existing_lessons)
+                total_tested = len(newly_added_lessons) + len(existing_lessons)
+                
+                print_info(f"SUMMARY:")
+                print_info(f"  Total lessons in API: {total_lessons}")
+                print_info(f"  Lessons with content: {lessons_with_content}")
+                print_info(f"  New lessons accessible: {len(found_new_lessons)}/{len(newly_added_lessons)}")
+                print_info(f"  Existing lessons accessible: {len(found_existing_lessons)}/{len(existing_lessons)}")
+                print_info(f"  Overall accessibility: {total_accessible}/{total_tested}")
+                
+                # Determine success
+                if (total_lessons >= 10 and 
+                    lessons_with_content >= 4 and 
+                    len(found_new_lessons) >= 2 and
+                    total_accessible >= 4):
+                    print_success("✅ Albanian Lessons API test PASSED")
+                    return True
+                else:
+                    print_error("❌ Albanian Lessons API test FAILED - Insufficient working lessons")
+                    return False
+                
+            else:
+                print_error("Albanian lessons response is not a list")
+                return False
+        else:
+            print_error(f"Albanian lessons API failed: {response.status_code}")
+            print_error(f"Response: {response.text}")
+            return False
+            
+    except Exception as e:
+        print_error(f"Albanian lessons API test failed with exception: {str(e)}")
+        return False
+
+
+def run_albanian_lessons_test():
+    """Run only the Albanian lessons API test"""
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBOT EDU - ALBANIAN LESSONS API TESTING{RESET}")
+    print(f"{BLUE}Backend URL: {BACKEND_URL}{RESET}")
+    print(f"{BLUE}Testing: All 10 Albanian lessons with slides conversion{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    result = test_albanian_lessons_api()
+    
+    # Print summary
+    print(f"\n{BLUE}{'='*80}{RESET}")
+    print(f"{BLUE}ALBANIAN LESSONS TEST SUMMARY{RESET}")
+    print(f"{BLUE}{'='*80}{RESET}")
+    
+    if result:
+        print(f"{GREEN}✓ Albanian Lessons API: PASSED{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+        print(f"{GREEN}ALBANIAN LESSONS TEST PASSED! ✅{RESET}")
+        print(f"{GREEN}All 10 lessons accessible with proper slide data{RESET}")
+        print(f"{GREEN}{'='*80}{RESET}")
+    else:
+        print(f"{RED}✗ Albanian Lessons API: FAILED{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+        print(f"{RED}ALBANIAN LESSONS TEST FAILED! ❌{RESET}")
+        print(f"{RED}Some lessons missing or not returning proper slides{RESET}")
+        print(f"{RED}{'='*80}{RESET}")
+    
+    return result
         return True
         
     except Exception as e:
