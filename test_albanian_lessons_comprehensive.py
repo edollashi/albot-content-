@@ -123,17 +123,23 @@ def test_all_10_albanian_lessons():
                             if not slide.get("title_sq"):
                                 print_warning(f"    ⚠ Slide {i+1} missing title_sq")
                             
-                            # Check for content_sq (should NOT be empty)
-                            content_sq = slide.get("content_sq", "")
-                            if not content_sq or content_sq.strip() == "":
-                                empty_slides += 1
-                                print_error(f"    ❌ Slide {i+1} has empty content_sq")
-                            
-                            # Check interactive/practice slides
+                            # Check slide content based on type
                             slide_type = slide.get("type", "")
+                            content_sq = slide.get("content_sq", "")
+                            
                             if slide_type in ["interactive", "practice", "question"]:
+                                # For question slides, check for question_sq instead of content_sq
                                 if not slide.get("question_sq") and not slide.get("question"):
                                     print_warning(f"    ⚠ Interactive slide {i+1} missing question field")
+                                    empty_slides += 1
+                                else:
+                                    # Question slide is valid if it has question_sq
+                                    pass
+                            else:
+                                # For non-question slides, content_sq should NOT be empty
+                                if not content_sq or content_sq.strip() == "":
+                                    empty_slides += 1
+                                    print_error(f"    ❌ Slide {i+1} has empty content_sq")
                         
                         if empty_slides == 0:
                             print_success(f"  ✅ All slides have content_sq")
