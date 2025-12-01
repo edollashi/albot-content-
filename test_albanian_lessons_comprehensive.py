@@ -187,15 +187,24 @@ def test_all_10_albanian_lessons():
                             slide_count = len(slides) if slides else len(content)
                             print_success(f"    ✅ Has {slide_count} slides/content")
                             
-                            # Verify no empty content_sq fields
+                            # Verify no empty content_sq fields (except for question slides)
                             content_to_check = slides if slides else content
                             empty_content_found = False
                             
                             for slide in content_to_check:
+                                slide_type = slide.get("type", "")
                                 content_sq = slide.get("content_sq", "")
-                                if not content_sq or content_sq.strip() == "":
-                                    empty_content_found = True
-                                    break
+                                
+                                # Question slides don't need content_sq, they need question_sq
+                                if slide_type in ["interactive", "practice", "question"]:
+                                    if not slide.get("question_sq") and not slide.get("question"):
+                                        empty_content_found = True
+                                        break
+                                else:
+                                    # Non-question slides need content_sq
+                                    if not content_sq or content_sq.strip() == "":
+                                        empty_content_found = True
+                                        break
                             
                             if not empty_content_found:
                                 print_success(f"    ✅ No empty content_sq fields")
