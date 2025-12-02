@@ -127,7 +127,7 @@ const LessonList = () => {
                     </span>
                   </div>
                   <h3 className="text-2xl font-bold mb-2">
-                    {user?.language === 'en' ? lesson.title_en : lesson.title_sq}
+                    {user?.language === 'en' ? (lesson.title_en || lesson.title) : (lesson.title_sq || lesson.title)}
                   </h3>
                 </div>
 
