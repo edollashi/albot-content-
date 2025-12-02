@@ -201,19 +201,23 @@ const LessonViewer = () => {
             <div className="text-3xl font-bold text-purple-600 mt-2">{percentage}%</div>
           </div>
 
-          <div className="flex gap-4 justify-center">
+          <div className="flex gap-4 justify-center flex-wrap">
             <button
-              onClick={() => navigate(user?.id ? `/dashboard/${user.id}` : '/student-dashboard')}
-              className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center gap-2"
+              onClick={() => {
+                // Get subject_id from lesson data
+                const subject = lesson?.subject_id || 'albanian';
+                navigate(`/subject/${subject}/lessons`);
+              }}
+              className="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 flex items-center gap-2"
             >
               <BookOpen className="w-5 h-5" />
-              Kthehu në Dashboard
+              Mësimet e Gjuhës Shqipe
             </button>
             <button
-              onClick={() => navigate(-2)}
-              className="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600"
+              onClick={() => navigate(user?.id ? `/dashboard/${user.id}` : '/student-dashboard')}
+              className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
             >
-              Mësimet e Tjera
+              Dashboard
             </button>
             <button
               onClick={() => window.location.reload()}
