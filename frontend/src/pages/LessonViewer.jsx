@@ -214,7 +214,13 @@ const LessonViewer = () => {
               Mësimet e Gjuhës Shqipe
             </button>
             <button
-              onClick={() => navigate(user?.id ? `/dashboard/${user.id}` : '/student-dashboard')}
+              onClick={() => {
+                if (user?.id) {
+                  window.location.href = `/dashboard/${user.id}`;
+                } else {
+                  navigate('/student-dashboard');
+                }
+              }}
               className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
             >
               Dashboard
