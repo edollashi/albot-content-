@@ -229,15 +229,13 @@ const LessonViewer = () => {
             </button>
             <button
               onClick={() => {
-                if (user?.id) {
-                  window.location.href = `/dashboard/${user.id}`;
-                } else {
-                  navigate('/student-dashboard');
-                }
+                // Navigate back to lessons list instead of dashboard to avoid blank page
+                const subject = lesson?.subject_id || 'albanian';
+                window.location.href = `/subject/${subject}/lessons`;
               }}
               className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
             >
-              Dashboard
+              Kthehu te Mësimet
             </button>
             <button
               onClick={() => window.location.reload()}
