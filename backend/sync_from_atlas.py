@@ -3,9 +3,10 @@ Sync data back from MongoDB Atlas to local
 """
 import asyncio
 from motor.motor_asyncio import AsyncIOMotorClient
+import os
 
 LOCAL_URL = "mongodb://localhost:27017"
-ATLAS_URL = "mongodb+srv://edollashi_db_user:MDZr3N3WTCFUnQs8@cluster0.h7ct1yp.mongodb.net/?retryWrites=true&w=majority"
+ATLAS_URL = os.environ.get('ATLAS_MONGO_URL', '')
 DB_NAME = "albot_edu"
 
 async def sync_from_atlas():
