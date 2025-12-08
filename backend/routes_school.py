@@ -1069,7 +1069,12 @@ async def get_lesson(lesson_id: str):
             if item_type in ['interactive', 'question', 'quiz', 'exercise']:
                 slide['question_sq'] = item.get('question', item.get('text', ''))
                 slide['options'] = item.get('options', [])
-                slide['correct_answer'] = item.get('correct_answer', item.get('answer', ''))
+                
+                # Only add correct_answer if it exists and is not empty
+                # This prevents "Try again" from appearing for practice exercises
+                if item.get('correct_answer') or item.get('answer'):
+                    slide['correct_answer'] = item.get('correct_answer', item.get('answer', ''))
+                
                 slide['explanation_sq'] = item.get('explanation', '')
                 # Determine question type based on available fields
                 if item.get('options'):
