@@ -1396,7 +1396,7 @@ async def migrate_curriculum_data():
                     return
                 
                 atlas_client = AsyncIOMotorClient(atlas_url, serverSelectionTimeoutMS=10000)
-                atlas_db = atlas_client["albot_edu"]
+                atlas_db = atlas_client[os.environ.get('DB_NAME', 'albot_edu')]
                 
                 # Test connection
                 await atlas_client.server_info()
