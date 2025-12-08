@@ -1207,6 +1207,34 @@ async def complete_lesson(user_id: str, lesson_id: str, score: int):
     
     return {"success": True, "coins_earned": coins_earned, "score": score}
 
+@router.get("/progress/{user_id}")
+async def get_user_dashboard_progress(user_id: str):
+    """Get user progress data for dashboard"""
+    try:
+        # Get basic stats
+        total_lessons = await db.lesson_progress.count_documents({"user_id": user_id, "completed": True})
+        total_quizzes = await db.quiz_progress.count_documents({"user_id": user_id, "completed": True})
+        
+        # Get average score
+        quiz_results = await db.quiz_progress.find(
+            {"user_id": user_id, "score": {"$exists": True}},
+            {"_id": 0, "score": 1}
+        ).to_list(100)
+        
+        avg_score = sum(q.get("score", 0) for q in quiz_results) / len(quiz_results) if quiz_results else 0
+        
+        return {
+            "stats": {
+                "total_lessons_completed": total_lessons,
+                "total_quizzes_completed": total_quizzes,
+                "average_score": round(avg_score, 1),
+                "total_xp": 0  # Placeholder
+            }
+        }
+    except Exception as e:
+        # Return empty stats if error
+        return {"stats": {"total_lessons_completed": 0, "total_quizzes_completed": 0, "average_score": 0, "total_xp": 0}}
+
 @router.get("/lessons/progress/{user_id}")
 async def get_user_lesson_progress(user_id: str, lesson_id: Optional[str] = None):
     """Merr progresin e mësimeve për një user"""
