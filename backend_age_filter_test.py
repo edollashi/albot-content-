@@ -8,7 +8,7 @@ import json
 import re
 
 # Backend URL
-BACKEND_URL = "https://curriculum-fix.preview.emergentagent.com/api"
+BACKEND_URL = "https://dbrepair-albot.preview.emergentagent.com/api"
 
 # Test user
 TEST_USER_ID = "test-user-123"
