@@ -193,19 +193,26 @@ const LessonViewer = () => {
   }
 
   if (completed) {
-    const percentage = Math.round((score / lesson.total_questions) * 100);
+    const totalQuestions = lesson.total_questions || 0;
+    const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 100;
     
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full text-center">
           <Award className="w-24 h-24 text-yellow-500 mx-auto mb-4" />
           <h1 className="text-4xl font-bold mb-4">Urime! 🎉</h1>
-          <p className="text-xl mb-6">Përfundove mësimin: {lesson.title_sq}</p>
+          <p className="text-xl mb-6">Përfundove mësimin: {lesson.title_sq || lesson.title}</p>
           
           <div className="bg-gradient-to-r from-blue-100 to-purple-100 rounded-xl p-6 mb-6">
-            <div className="text-6xl font-bold text-blue-600 mb-2">{score}/{lesson.total_questions}</div>
-            <div className="text-lg text-gray-700">Përgjigje të sakta</div>
-            <div className="text-3xl font-bold text-purple-600 mt-2">{percentage}%</div>
+            <div className="text-4xl font-bold text-blue-600 mb-2">Mësim i Përfunduar!</div>
+            <div className="text-lg text-gray-700 mt-2">Ke përfunduar {lesson.slides?.length || 0} slide</div>
+            {totalQuestions > 0 && (
+              <>
+                <div className="text-6xl font-bold text-blue-600 mb-2 mt-4">{score}/{totalQuestions}</div>
+                <div className="text-lg text-gray-700">Përgjigje të sakta</div>
+                <div className="text-3xl font-bold text-purple-600 mt-2">{percentage}%</div>
+              </>
+            )}
           </div>
 
           <div className="flex gap-4 justify-center flex-wrap">
