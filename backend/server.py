@@ -1389,8 +1389,12 @@ async def migrate_curriculum_data():
             try:
                 from motor.motor_asyncio import AsyncIOMotorClient
                 
-                # Atlas connection
-                atlas_url = "mongodb+srv://edollashi_db_user:MDZr3N3WTCFUnQs8@cluster0.h7ct1yp.mongodb.net/?retryWrites=true&w=majority"
+                # Atlas connection - read from environment variable
+                atlas_url = os.environ.get('ATLAS_MONGO_URL', '')
+                if not atlas_url:
+                    logger.error("❌ ATLAS_MONGO_URL not found in environment variables")
+                    return
+                
                 atlas_client = AsyncIOMotorClient(atlas_url, serverSelectionTimeoutMS=10000)
                 atlas_db = atlas_client["albot_edu"]
                 
