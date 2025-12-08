@@ -49,8 +49,9 @@ import TeacherMessages from "./pages/TeacherMessages";
 import TeacherMainDashboard from "./pages/TeacherMainDashboard";
 import { Toaster } from "./components/ui/sonner";
 
-// Use relative API path that works in all environments
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
+// Use production URL by default, fallback to env variable for local development
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 
+  (window.location.hostname === 'localhost' ? '' : 'https://balkan-tutor.emergent.host');
 export const API = BACKEND_URL ? `${BACKEND_URL}/api` : "/api";
 
 function App() {
