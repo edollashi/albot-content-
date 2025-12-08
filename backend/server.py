@@ -1394,17 +1394,24 @@ async def migrate_curriculum_data():
             if not lesson_mongo_id:
                 continue
             
-            # Calculate total_questions from interactive_elements
+            # Calculate total_questions from interactive_elements or content
             interactive_elements = lesson.get("interactive_elements", [])
+            content = lesson.get("content", [])
+            
+            # Count interactive items in content
             total_questions = len(interactive_elements)
+            if not total_questions and content:
+                total_questions = sum(1 for item in content if item.get('type') in ['interactive', 'question', 'quiz', 'practice'])
             
             # Calculate estimated_time based on content length
-            content = lesson.get("content", [])
             slides_count = len(content)
             # Estimate: 2 minutes per slide + 1 minute per interactive element
             estimated_time = (slides_count * 2) + (total_questions * 1)
             if estimated_time == 0:
                 estimated_time = 5  # Default minimum
+            
+            # Also set total_slides
+            total_slides = len(content)
             
             # Update the lesson document using _id
             update_result = await db.curriculum.update_one(
@@ -1412,7 +1419,8 @@ async def migrate_curriculum_data():
                 {
                     "$set": {
                         "total_questions": total_questions,
-                        "estimated_time": estimated_time
+                        "estimated_time": estimated_time,
+                        "total_slides": total_slides
                     }
                 }
             )
@@ -1420,7 +1428,7 @@ async def migrate_curriculum_data():
             if update_result.modified_count > 0:
                 updated_count += 1
                 lesson_title = lesson.get("title", lesson.get("lesson_id", "Unknown"))
-                logger.info(f"✅ Updated lesson '{lesson_title}': {total_questions} questions, {estimated_time} min")
+                logger.info(f"✅ Updated lesson '{lesson_title}': {slides_count} slides, {total_questions} questions, {estimated_time} min")
         
         if updated_count > 0:
             logger.info(f"✅ Migration complete: Updated {updated_count} lessons")
