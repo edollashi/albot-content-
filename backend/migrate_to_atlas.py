@@ -9,8 +9,8 @@ import os
 LOCAL_MONGO_URL = "mongodb://localhost:27017"
 LOCAL_DB_NAME = "albot_edu"
 
-# MongoDB Atlas
-ATLAS_MONGO_URL = "mongodb+srv://edollashi_db_user:MDZr3N3WTCFUnQs8@cluster0.h7ct1yp.mongodb.net/?retryWrites=true&w=majority"
+# MongoDB Atlas - read from environment
+ATLAS_MONGO_URL = os.environ.get('ATLAS_MONGO_URL', '')
 ATLAS_DB_NAME = "albot_edu"
 
 async def migrate_data():
