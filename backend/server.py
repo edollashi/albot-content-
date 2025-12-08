@@ -1372,58 +1372,12 @@ app.add_middleware(
 @app.on_event("startup")
 async def migrate_curriculum_data():
     """
-    Startup migration script to ensure curriculum lessons have required fields
-    AND populate database from Atlas if empty
+    Startup script to ensure curriculum lessons have required metadata fields
     """
     try:
         logger.info("🔄 Running startup data migration...")
         
-        # Step 1: Check if database is empty
-        curriculum_count = await db.curriculum.count_documents({})
-        enhanced_count = await db.enhanced_lessons.count_documents({})
-        
-        if curriculum_count == 0 and enhanced_count == 0:
-            logger.info("⚠️ Database is empty! Attempting to populate from Atlas...")
-            
-            # Try to connect to Atlas and import data
-            try:
-                from motor.motor_asyncio import AsyncIOMotorClient
-                
-                # Atlas connection - read from environment variable
-                atlas_url = os.environ.get('ATLAS_MONGO_URL', '')
-                if not atlas_url:
-                    logger.error("❌ ATLAS_MONGO_URL not found in environment variables")
-                    return
-                
-                atlas_client = AsyncIOMotorClient(atlas_url, serverSelectionTimeoutMS=10000)
-                atlas_db = atlas_client[os.environ.get('DB_NAME', 'albot_edu')]
-                
-                # Test connection
-                await atlas_client.server_info()
-                logger.info("✅ Connected to Atlas!")
-                
-                # Import critical collections
-                collections_to_import = ["curriculum", "enhanced_lessons", "quizzes", "users", "subjects"]
-                total_imported = 0
-                
-                for coll_name in collections_to_import:
-                    try:
-                        docs = await atlas_db[coll_name].find({}).to_list(10000)
-                        if docs:
-                            await db[coll_name].insert_many(docs, ordered=False)
-                            logger.info(f"✅ Imported {len(docs)} docs to {coll_name}")
-                            total_imported += len(docs)
-                    except Exception as e:
-                        logger.warning(f"⚠️ Could not import {coll_name}: {str(e)[:100]}")
-                
-                atlas_client.close()
-                logger.info(f"🎉 Atlas import complete: {total_imported} total documents")
-                
-            except Exception as atlas_error:
-                logger.error(f"❌ Could not connect to Atlas: {str(atlas_error)[:100]}")
-                logger.info("⚠️ Database remains empty - please contact support")
-        
-        # Step 2: Update lesson metadata (existing logic)
+        # Update lesson metadata
         lessons_to_update = await db.curriculum.find({
             "$or": [
                 {"total_questions": {"$exists": False}},
