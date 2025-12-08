@@ -4,10 +4,17 @@ Cleanup duplicate and empty math lessons from production database
 import asyncio
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv('/app/backend/.env')
 
 async def cleanup():
     # Connect to Atlas (production database)
     mongo_url = os.environ.get('MONGO_URL')
+    if not mongo_url:
+        print("❌ MONGO_URL not found!")
+        return
     print(f"Connecting to: {mongo_url[:60]}...")
     
     client = AsyncIOMotorClient(mongo_url)
