@@ -1373,12 +1373,53 @@ app.add_middleware(
 async def migrate_curriculum_data():
     """
     Startup migration script to ensure curriculum lessons have required fields
-    Fixes production database schema for lesson metadata display
+    AND populate database from Atlas if empty
     """
     try:
-        logger.info("🔄 Running curriculum data migration...")
+        logger.info("🔄 Running startup data migration...")
         
-        # Find all lessons missing total_questions or estimated_time
+        # Step 1: Check if database is empty
+        curriculum_count = await db.curriculum.count_documents({})
+        enhanced_count = await db.enhanced_lessons.count_documents({})
+        
+        if curriculum_count == 0 and enhanced_count == 0:
+            logger.info("⚠️ Database is empty! Attempting to populate from Atlas...")
+            
+            # Try to connect to Atlas and import data
+            try:
+                from motor.motor_asyncio import AsyncIOMotorClient
+                
+                # Atlas connection
+                atlas_url = "mongodb+srv://edollashi_db_user:MDZr3N3WTCFUnQs8@cluster0.h7ct1yp.mongodb.net/?retryWrites=true&w=majority"
+                atlas_client = AsyncIOMotorClient(atlas_url, serverSelectionTimeoutMS=10000)
+                atlas_db = atlas_client["albot_edu"]
+                
+                # Test connection
+                await atlas_client.server_info()
+                logger.info("✅ Connected to Atlas!")
+                
+                # Import critical collections
+                collections_to_import = ["curriculum", "enhanced_lessons", "quizzes", "users", "subjects"]
+                total_imported = 0
+                
+                for coll_name in collections_to_import:
+                    try:
+                        docs = await atlas_db[coll_name].find({}).to_list(10000)
+                        if docs:
+                            await db[coll_name].insert_many(docs, ordered=False)
+                            logger.info(f"✅ Imported {len(docs)} docs to {coll_name}")
+                            total_imported += len(docs)
+                    except Exception as e:
+                        logger.warning(f"⚠️ Could not import {coll_name}: {str(e)[:100]}")
+                
+                atlas_client.close()
+                logger.info(f"🎉 Atlas import complete: {total_imported} total documents")
+                
+            except Exception as atlas_error:
+                logger.error(f"❌ Could not connect to Atlas: {str(atlas_error)[:100]}")
+                logger.info("⚠️ Database remains empty - please contact support")
+        
+        # Step 2: Update lesson metadata (existing logic)
         lessons_to_update = await db.curriculum.find({
             "$or": [
                 {"total_questions": {"$exists": False}},
@@ -1389,31 +1430,25 @@ async def migrate_curriculum_data():
         updated_count = 0
         
         for lesson in lessons_to_update:
-            # Use _id as unique identifier (MongoDB always has _id)
             lesson_mongo_id = lesson.get("_id")
             if not lesson_mongo_id:
                 continue
             
-            # Calculate total_questions from interactive_elements or content
+            # Calculate metadata
             interactive_elements = lesson.get("interactive_elements", [])
             content = lesson.get("content", [])
             
-            # Count interactive items in content
             total_questions = len(interactive_elements)
             if not total_questions and content:
                 total_questions = sum(1 for item in content if item.get('type') in ['interactive', 'question', 'quiz', 'practice'])
             
-            # Calculate estimated_time based on content length
             slides_count = len(content)
-            # Estimate: 2 minutes per slide + 1 minute per interactive element
             estimated_time = (slides_count * 2) + (total_questions * 1)
             if estimated_time == 0:
-                estimated_time = 5  # Default minimum
+                estimated_time = 5
             
-            # Also set total_slides
             total_slides = len(content)
             
-            # Update the lesson document using _id
             update_result = await db.curriculum.update_one(
                 {"_id": lesson_mongo_id},
                 {
@@ -1427,13 +1462,11 @@ async def migrate_curriculum_data():
             
             if update_result.modified_count > 0:
                 updated_count += 1
-                lesson_title = lesson.get("title", lesson.get("lesson_id", "Unknown"))
-                logger.info(f"✅ Updated lesson '{lesson_title}': {slides_count} slides, {total_questions} questions, {estimated_time} min")
         
         if updated_count > 0:
-            logger.info(f"✅ Migration complete: Updated {updated_count} lessons")
+            logger.info(f"✅ Metadata migration: Updated {updated_count} lessons")
         else:
-            logger.info("✅ No lessons needed migration")
+            logger.info("✅ All lessons have proper metadata")
             
     except Exception as e:
         logger.error(f"❌ Migration failed: {str(e)}")
