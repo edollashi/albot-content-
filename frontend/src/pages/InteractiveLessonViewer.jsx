@@ -680,6 +680,7 @@ const InteractiveLessonViewer = () => {
                     {((slideType === 'teaching') || 
                       (slideType === 'example') || 
                       (slideType === 'summary') ||
+                      (slideType === 'text') ||
                       showFeedback) && (
                       <motion.button
                         whileHover={{ scale: 1.05 }}
