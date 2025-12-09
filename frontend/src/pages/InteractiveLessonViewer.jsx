@@ -96,8 +96,9 @@ const InteractiveLessonViewer = () => {
       setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
       
       // If no correct_answer is defined, treat as free text (no validation)
-      if (!slide.correct_answer) {
+      if (slide.correct_answer === null || slide.correct_answer === undefined || slide.correct_answer === '') {
         // For practice exercises with no validation, just move to next slide
+        saveProgress(answer);
         setTimeout(() => handleNext(), 500);
         return;
       }
