@@ -95,6 +95,13 @@ const InteractiveLessonViewer = () => {
     if (slideType === 'question' || slideType === 'practice') {
       setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
       
+      // If no correct_answer is defined, treat as free text (no validation)
+      if (!slide.correct_answer) {
+        // For practice exercises with no validation, just move to next slide
+        setTimeout(() => handleNext(), 500);
+        return;
+      }
+      
       const correct = validateAnswer(answer, slide.correct_answer, slide.question_sq);
       setIsCorrect(correct);
       setShowFeedback(true);
