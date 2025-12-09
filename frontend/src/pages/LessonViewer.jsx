@@ -453,14 +453,14 @@ const LessonViewer = () => {
               {/* Navigation */}
               <div className="mt-8 flex justify-center">
                 {/* Show next button:
-                    1. For slides with correct_answer: only after feedback 
-                    2. For all other slides: always show
+                    - For slides with actual correct_answer value: only after feedback 
+                    - For all other slides (text, practice without validation): always show
                 */}
                 {(
-                  // If slide has correct_answer validation, wait for feedback
-                  (slide.correct_answer && showFeedback) ||
+                  // If slide has a valid correct_answer (not null/undefined), wait for feedback
+                  (slide.correct_answer !== null && slide.correct_answer !== undefined && showFeedback) ||
                   // Otherwise, always show the button
-                  !slide.correct_answer
+                  (slide.correct_answer === null || slide.correct_answer === undefined)
                 ) && (
                   <button
                     onClick={handleNext}
