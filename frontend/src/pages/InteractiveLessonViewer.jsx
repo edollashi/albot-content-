@@ -95,8 +95,20 @@ const InteractiveLessonViewer = () => {
     if (slideType === 'question' || slideType === 'practice') {
       setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
       
+      // Check if this is a practice slide without validation
+      const hasCorrectAnswer = slide.correct_answer !== null && 
+                              slide.correct_answer !== undefined && 
+                              slide.correct_answer !== '';
+      
+      console.log('DEBUG handleAnswer:', {
+        slideType,
+        hasCorrectAnswer,
+        correct_answer: slide.correct_answer
+      });
+      
       // If no correct_answer is defined, treat as free text (no validation)
-      if (slide.correct_answer === null || slide.correct_answer === undefined || slide.correct_answer === '') {
+      if (!hasCorrectAnswer) {
+        console.log('Practice slide detected - skipping validation');
         // For practice exercises with no validation, just move to next slide
         saveProgress(answer);
         setTimeout(() => handleNext(), 500);
