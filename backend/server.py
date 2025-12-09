@@ -1398,11 +1398,34 @@ async def admin_cleanup_math_lessons():
 async def migrate_curriculum_data():
     """
     Startup script to ensure curriculum lessons have required metadata fields
+    AND delete duplicate/empty math lessons
     """
     try:
         logger.info("🔄 Running startup data migration...")
         
-        # Update lesson metadata
+        # STEP 1: Delete duplicate/empty math lessons
+        bad_lesson_ids = [
+            "102005b9-8a87-4561-a978-d55fbb0acfbb",
+            "9542d39d-3071-4848-bd82-c65e0e3664b0",
+            "3af361c9-178c-4e50-96ad-bc3ab20504f9",
+            "33a333ec-e1c5-42cc-8a22-461e39ae1b6c",
+            "da81f50d-5a59-4328-b159-a73eabde8b15"
+        ]
+        
+        total_cleaned = 0
+        for coll_name in ['curriculum', 'enhanced_lessons', 'lessons']:
+            for bad_id in bad_lesson_ids:
+                try:
+                    r1 = await db[coll_name].delete_many({"id": bad_id})
+                    r2 = await db[coll_name].delete_many({"lesson_id": bad_id})
+                    total_cleaned += r1.deleted_count + r2.deleted_count
+                except:
+                    pass
+        
+        if total_cleaned > 0:
+            logger.info(f"🗑️ Cleaned up {total_cleaned} duplicate/empty math lessons")
+        
+        # STEP 2: Update lesson metadata
         lessons_to_update = await db.curriculum.find({
             "$or": [
                 {"total_questions": {"$exists": False}},
