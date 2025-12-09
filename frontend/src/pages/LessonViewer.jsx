@@ -452,33 +452,22 @@ const LessonViewer = () => {
 
               {/* Navigation */}
               <div className="mt-8 flex justify-center">
-                {/* Show next button:
-                    - For slides WITH validation (has options AND correct_answer): wait for feedback
-                    - For all other slides: always show immediately
-                */}
-                {(
-                  // If slide has validation (options array AND correct_answer), wait for feedback
-                  (slide.options && slide.options.length > 0 && slide.correct_answer !== null && slide.correct_answer !== undefined && showFeedback) ||
-                  // Otherwise (no options or no correct_answer), always show the button immediately
-                  (!slide.options || slide.options.length === 0 || slide.correct_answer === null || slide.correct_answer === undefined)
-                ) && (
-                  <button
-                    onClick={handleNext}
-                    className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 font-bold text-xl shadow-lg transform hover:scale-105 transition-all flex items-center gap-3"
-                  >
-                    {currentSlide === lesson.slides.length - 1 ? (
-                      <>
-                        <Check className="w-6 h-6" />
-                        Përfundo Mësimin
-                      </>
-                    ) : (
-                      <>
-                        Vazhdo
-                        <ArrowRight className="w-6 h-6" />
-                      </>
-                    )}
-                  </button>
-                )}
+                <button
+                  onClick={handleNext}
+                  className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 font-bold text-xl shadow-lg transform hover:scale-105 transition-all flex items-center gap-3"
+                >
+                  {currentSlide === lesson.slides.length - 1 ? (
+                    <>
+                      <Check className="w-6 h-6" />
+                      Përfundo Mësimin
+                    </>
+                  ) : (
+                    <>
+                      Vazhdo
+                      <ArrowRight className="w-6 h-6" />
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           </div>
