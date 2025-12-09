@@ -697,7 +697,6 @@ const InteractiveLessonViewer = () => {
                           </>
                         )}
                       </motion.button>
-                    )}
                   </div>
                 </motion.div>
               </AnimatePresence>
