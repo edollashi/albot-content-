@@ -677,12 +677,8 @@ const InteractiveLessonViewer = () => {
 
                   {/* Navigation Button */}
                   <div className="mt-8 flex justify-center">
-                    {((slideType === 'teaching') || 
-                      (slideType === 'example') || 
-                      (slideType === 'summary') ||
-                      (slideType === 'text') ||
-                      showFeedback) && (
-                      <motion.button
+                    {/* Always show next button */}
+                    <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={handleNext}
