@@ -9,8 +9,8 @@ export const getBackendURL = () => {
                        window.location.hostname !== '127.0.0.1';
   
   if (isProduction) {
-    // Always use production URL in production
-    return 'https://balkan-tutor.emergent.host';
+    // Use env variable or fall back to current origin (for flexible deployment)
+    return process.env.REACT_APP_BACKEND_URL || window.location.origin;
   }
   
   // In development, use env variable or empty string (relative URLs)
