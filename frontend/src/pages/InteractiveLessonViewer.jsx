@@ -105,8 +105,14 @@ const InteractiveLessonViewer = () => {
         setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
         setShowFeedback(false); // Explicitly set to false
         saveProgress(answer);
-        // Move to next slide immediately (no feedback needed)
-        handleNext();
+        // Move to next slide immediately using setTimeout to ensure state updates
+        setTimeout(() => {
+          if (currentSlide < lesson.slides.length - 1) {
+            setCurrentSlide(currentSlide + 1);
+            setShowFeedback(false);
+            setIsCorrect(false);
+          }
+        }, 0);
         return; // Important: exit here to prevent validation logic below
       }
       
