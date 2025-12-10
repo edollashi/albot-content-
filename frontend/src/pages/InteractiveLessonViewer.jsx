@@ -577,18 +577,29 @@ const InteractiveLessonViewer = () => {
                           <div className="space-y-4">
                             {!showFeedback ? (
                               <div className="flex flex-col gap-4">
-                                <input
-                                  id="answer-input"
-                                  type="text"
-                                  placeholder="✏️ Shkruaj përgjigjen këtu..."
-                                  className="w-full p-6 border-4 border-purple-400 rounded-2xl text-2xl font-bold text-center focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-200 bg-white shadow-lg"
-                                  autoFocus
-                                  onKeyPress={(e) => {
-                                    if (e.key === 'Enter') {
-                                      handleAnswer(e.target.value);
-                                    }
-                                  }}
-                                />
+                                {/* Use textarea for creative/long answers, input for short answers */}
+                                {(slide.question_sq && (slide.question_sq.includes('tregim') || slide.question_sq.includes('shkruaj') && slide.question_sq.length > 50)) ? (
+                                  <textarea
+                                    id="answer-input"
+                                    rows="8"
+                                    placeholder="✏️ Shkruaj përgjigjen këtu..."
+                                    className="w-full p-6 border-4 border-purple-400 rounded-2xl text-xl focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-200 bg-white shadow-lg resize-none"
+                                    autoFocus
+                                  />
+                                ) : (
+                                  <input
+                                    id="answer-input"
+                                    type="text"
+                                    placeholder="✏️ Shkruaj përgjigjen këtu..."
+                                    className="w-full p-6 border-4 border-purple-400 rounded-2xl text-2xl font-bold text-center focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-200 bg-white shadow-lg"
+                                    autoFocus
+                                    onKeyPress={(e) => {
+                                      if (e.key === 'Enter') {
+                                        handleAnswer(e.target.value);
+                                      }
+                                    }}
+                                  />
+                                )}
                                 <motion.button
                                   whileHover={{ scale: 1.05 }}
                                   whileTap={{ scale: 0.95 }}
