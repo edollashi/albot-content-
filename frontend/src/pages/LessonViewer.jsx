@@ -53,11 +53,12 @@ const LessonViewer = () => {
       
       // If no correct_answer is defined, treat as free text (no validation)
       if (isPracticeSlide) {
-        // For practice exercises, save answer and move to next slide
+        // For practice exercises, save answer and move to next slide immediately
         setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
         setShowFeedback(false); // Explicitly set to false
         saveProgress(answer);
-        setTimeout(() => handleNext(), 500);
+        // Move to next slide immediately (no feedback needed)
+        handleNext();
         return;
       }
       
