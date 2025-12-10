@@ -47,14 +47,22 @@ const LessonViewer = () => {
     const slideType = slide.slide_type || slide.type;
     
     if (slideType === 'question' || slideType === 'practice') {
-      setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
+      // Check if this is a practice slide without correct answer FIRST
+      const isPracticeSlide = !slide.hasOwnProperty('correct_answer') || 
+                             !slide.correct_answer;
       
       // If no correct_answer is defined, treat as free text (no validation)
-      if (!slide.correct_answer) {
-        // For practice exercises with no validation, just move to next slide
+      if (isPracticeSlide) {
+        // For practice exercises, save answer and move to next slide
+        setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
+        setShowFeedback(false); // Explicitly set to false
+        saveProgress(answer);
         setTimeout(() => handleNext(), 500);
         return;
       }
+      
+      // For questions with correct answers, proceed with validation
+      setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
       
       // Check if correct with flexible validation
       const correct = validateAnswer(answer, slide.correct_answer, slide.question_sq);
