@@ -651,7 +651,7 @@ const InteractiveLessonViewer = () => {
 
                       {/* Feedback with Animation */}
                       <AnimatePresence>
-                        {showFeedback && (
+                        {showFeedback && slide.hasOwnProperty('correct_answer') && slide.correct_answer !== null && slide.correct_answer !== undefined && slide.correct_answer !== '' && (
                           <motion.div
                             initial={{ scale: 0, rotateZ: -10 }}
                             animate={{ scale: 1, rotateZ: 0 }}
