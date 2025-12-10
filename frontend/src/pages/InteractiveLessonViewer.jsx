@@ -583,11 +583,12 @@ const InteractiveLessonViewer = () => {
                               <div className="flex flex-col gap-4">
                                 {/* Use textarea for creative/long answers (3+ sentences or mentions story), input for short answers */}
                                 {(slide.question_sq && (
-                                  slide.question_sq.includes('tregim') || 
+                                  slide.question_sq.toLowerCase().includes('tregim') || 
                                   slide.question_sq.includes('3 fjali') || 
                                   slide.question_sq.includes('5 fjali') ||
-                                  slide.question_sq.includes('5 fjalë') ||
+                                  slide.question_sq.includes('fjalë') ||
                                   slide.title_sq?.includes('Krijues') ||
+                                  slide.title_sq?.includes('Praktikë') ||
                                   slide.question_sq.length > 80
                                 )) ? (
                                   <textarea
