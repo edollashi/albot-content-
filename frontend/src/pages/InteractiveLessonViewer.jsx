@@ -93,9 +93,7 @@ const InteractiveLessonViewer = () => {
     const slideType = slide.slide_type || slide.type;
     
     if (slideType === 'question' || slideType === 'practice') {
-      setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
-      
-      // Check if this is a practice slide without correct answer
+      // Check if this is a practice slide without correct answer FIRST
       const isPracticeSlideWithoutAnswer = !slide.hasOwnProperty('correct_answer') || 
                                           slide.correct_answer === null || 
                                           slide.correct_answer === undefined || 
@@ -103,14 +101,19 @@ const InteractiveLessonViewer = () => {
       
       // If no correct_answer is defined, treat as free text (no validation)
       if (isPracticeSlideWithoutAnswer) {
-        // For practice exercises, just save and move to next slide
+        // For practice exercises, save answer and move to next slide
+        setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
+        setShowFeedback(false); // Explicitly set to false
         saveProgress(answer);
-        // Use a longer timeout to ensure state is updated
+        // Move to next slide after a short delay
         setTimeout(() => {
           handleNext();
         }, 1000);
         return; // Important: exit here to prevent validation logic below
       }
+      
+      // For questions with correct answers, proceed with validation
+      setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
       
       const correct = validateAnswer(answer, slide.correct_answer, slide.question_sq);
       setIsCorrect(correct);
