@@ -364,13 +364,16 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/pages/InteractiveLessonViewer.jsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
       - working: false
         agent: "testing"
         comment: "🎯 PRACTICE EXERCISE TESTING COMPLETED - Comprehensive testing of user-reported issue completed with MIXED RESULTS. CRITICAL FINDINGS: (1) ✅ LOGIN & NAVIGATION: Successfully logged in with aldi@student.albot.edu / albot2024 and navigated to lesson https://balkan-tutor.emergent.host/lesson/02aeb3f5-aebe-4771-803e-2694196e8be6. (2) ✅ SLIDE NAVIGATION: Successfully clicked 'Vazhdo' button 4 times to reach slide 5 (practice exercise). (3) ✅ PRACTICE EXERCISE FOUND: Slide 5 contains practice exercise 'Në fjalën 'DRITË', sa zanore ka?' with input field for answer. (4) ✅ SUCCESS - MAIN ISSUE RESOLVED: 'Provo përsëri!' message does NOT appear for practice exercises - this is working correctly as requested. (5) ❌ ISSUE 2 - NO AUTO ADVANCEMENT: Slide does NOT automatically advance to slide 6 after submitting practice exercise - user must manually click 'Vazhdo' button. (6) ❌ ISSUE 3 - SLIDE 6 INPUT TYPE: Slide 6 has only a small input field instead of a large textarea for creative writing exercise 'Shkruaj 5 fjalë që fillojnë me zanoren A.' CONCLUSION: Main issue (Provo përsëri! message) is RESOLVED, but two secondary issues remain: lack of automatic slide progression and incorrect input field type on slide 6."
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL REGRESSION FOUND - RE-TESTING REVEALS ISSUES NOT RESOLVED. Comprehensive re-testing of practice exercise functionality completed with CRITICAL FINDINGS: (1) ✅ LOGIN & NAVIGATION: Successfully logged in with aldi@student.albot.edu / albot2024 and navigated to lesson URL. (2) ✅ SLIDE 5 PRACTICE EXERCISE: Found 'Në fjalën DRITË, sa zanore ka?' exercise, successfully filled input with 'Test praktikë.' and clicked 'Kontrollo Përgjigjen'. (3) ❌ CRITICAL ISSUE 1: 'Provo përsëri!' message DOES appear after submitting practice exercise (should NOT appear according to review request). (4) ❌ CRITICAL ISSUE 2: Slide does NOT automatically advance to slide 6 after submission - requires manual 'Vazhdo' click. (5) ❌ CRITICAL ISSUE 3: Could not verify slide 6 textarea due to navigation issues, but based on code analysis (lines 579-607 in InteractiveLessonViewer.jsx), the logic should create textarea for questions containing '5 fjalë' or 'zanoren A'. CONCLUSION: Both main issues from review request are NOT resolved - 'Provo përsëri!' still appears and slide doesn't auto-advance. The practice exercise logic in handleAnswer() function (lines 95-128) needs fixes to properly handle practice slides without showing feedback messages and to auto-advance immediately."
 
   - task: "Times Table Rock Stars - Multiple Table Selection"
     implemented: true
