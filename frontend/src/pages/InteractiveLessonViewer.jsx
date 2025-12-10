@@ -101,12 +101,14 @@ const InteractiveLessonViewer = () => {
       
       // If no correct_answer is defined, treat as free text (no validation)
       if (isPracticeSlideWithoutAnswer) {
+        console.log('🔧 PRACTICE SLIDE DETECTED - Skipping validation');
         // For practice exercises, save answer and move to next slide
         setAnswers({ ...answers, [`slide_${currentSlide}`]: answer });
         setShowFeedback(false); // Explicitly set to false
         saveProgress(answer);
         // Move to next slide after a short delay
         setTimeout(() => {
+          console.log('🔧 Moving to next slide...');
           handleNext();
         }, 1000);
         return; // Important: exit here to prevent validation logic below
