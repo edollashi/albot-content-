@@ -425,8 +425,8 @@ const LessonViewer = () => {
                     </div>
                   )}
 
-                  {/* Feedback */}
-                  {showFeedback && (
+                  {/* Feedback - only show for questions with correct answers */}
+                  {showFeedback && slide.correct_answer && (
                     <div className={`mt-6 p-4 rounded-xl ${isCorrect ? 'bg-green-100' : 'bg-red-100'}`}>
                       <div className="flex items-center gap-2 mb-2">
                         {isCorrect ? (
