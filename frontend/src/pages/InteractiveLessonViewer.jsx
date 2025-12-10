@@ -575,13 +575,20 @@ const InteractiveLessonViewer = () => {
                           <div className="space-y-4">
                             {!showFeedback ? (
                               <div className="flex flex-col gap-4">
-                                {/* Use textarea for creative/long answers, input for short answers */}
-                                {(slide.question_sq && (slide.question_sq.includes('tregim') || slide.question_sq.includes('shkruaj') && slide.question_sq.length > 50)) ? (
+                                {/* Use textarea for creative/long answers (3+ sentences or mentions story), input for short answers */}
+                                {(slide.question_sq && (
+                                  slide.question_sq.includes('tregim') || 
+                                  slide.question_sq.includes('3 fjali') || 
+                                  slide.question_sq.includes('5 fjali') ||
+                                  slide.question_sq.includes('5 fjalë') ||
+                                  slide.title_sq?.includes('Krijues') ||
+                                  slide.question_sq.length > 80
+                                )) ? (
                                   <textarea
                                     id="answer-input"
-                                    rows="8"
+                                    rows="6"
                                     placeholder="✏️ Shkruaj përgjigjen këtu..."
-                                    className="w-full p-6 border-4 border-purple-400 rounded-2xl text-xl focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-200 bg-white shadow-lg resize-none"
+                                    className="w-full p-6 border-4 border-purple-400 rounded-2xl text-lg focus:outline-none focus:border-purple-600 focus:ring-4 focus:ring-purple-200 bg-white shadow-lg resize-y"
                                     autoFocus
                                   />
                                 ) : (
