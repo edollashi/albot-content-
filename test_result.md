@@ -360,6 +360,18 @@ frontend:
         agent: "testing"
         comment: "🎉 WHITELIST FILTERING FIX SUCCESSFUL - FINAL VERIFICATION COMPLETED! Fixed critical issue where user data wasn't available during filtering. ROOT CAUSE: loadQuizzes() was called before user state was set, so filtering logic never executed. FIX APPLIED: Modified loadUserAndQuizzes() to pass userData directly to loadQuizzes(), and updated filtering logic to handle both string and integer grade values. COMPREHENSIVE TEST RESULTS: (1) ✅ CRITICAL SUCCESS: Aldi now sees EXACTLY 7 quizzes (not 27). Page shows '7 kuize të disponueshme'. (2) ✅ WHITELIST WORKING: Console log confirms 'Grade 2: Filtered 27 quizzes to 7 approved quizzes using whitelist'. (3) ✅ CORRECT QUIZZES VISIBLE: All 7 approved quizzes from whitelist present: Mbledhja deri në 20, Zbritja deri në 20, Mbledhja deri në 100, Matjet-Gjatësia, Matjet-Masa, Matja e Kohës, Figurat Gjeometrike. (4) ✅ NO ADVANCED QUIZZES: Verified NO prohibited quizzes visible (Shumëzim i Shpejtë, Pjesëtim i Shpejtë, Rrumbullakosje, 3-shifrorë, 5-shifrorë, Perimetri, Sipërfaqja). (5) ✅ ALL EASY DIFFICULTY: All 7 quizzes show 'E Lehtë' badges, 0 medium/hard badges. CONCLUSION: Grade 2 whitelist filtering is now working perfectly. User-reported issue completely resolved."
 
+  - task: "Practice Exercise 'Provo përsëri!' Message Fix"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/pages/InteractiveLessonViewer.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: false
+        agent: "testing"
+        comment: "🎯 PRACTICE EXERCISE TESTING COMPLETED - Comprehensive testing of user-reported issue completed with MIXED RESULTS. CRITICAL FINDINGS: (1) ✅ LOGIN & NAVIGATION: Successfully logged in with aldi@student.albot.edu / albot2024 and navigated to lesson https://balkan-tutor.emergent.host/lesson/02aeb3f5-aebe-4771-803e-2694196e8be6. (2) ✅ SLIDE NAVIGATION: Successfully clicked 'Vazhdo' button 4 times to reach slide 5 (practice exercise). (3) ✅ PRACTICE EXERCISE FOUND: Slide 5 contains practice exercise 'Në fjalën 'DRITË', sa zanore ka?' with input field for answer. (4) ✅ SUCCESS - MAIN ISSUE RESOLVED: 'Provo përsëri!' message does NOT appear for practice exercises - this is working correctly as requested. (5) ❌ ISSUE 2 - NO AUTO ADVANCEMENT: Slide does NOT automatically advance to slide 6 after submitting practice exercise - user must manually click 'Vazhdo' button. (6) ❌ ISSUE 3 - SLIDE 6 INPUT TYPE: Slide 6 has only a small input field instead of a large textarea for creative writing exercise 'Shkruaj 5 fjalë që fillojnë me zanoren A.' CONCLUSION: Main issue (Provo përsëri! message) is RESOLVED, but two secondary issues remain: lack of automatic slide progression and incorrect input field type on slide 6."
+
   - task: "Times Table Rock Stars - Multiple Table Selection"
     implemented: true
     working: true
