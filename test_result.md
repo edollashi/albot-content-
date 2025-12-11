@@ -650,6 +650,7 @@ metadata:
 
 test_plan:
   current_focus:
+    - "Landing Page Root URL Navigation"
     - "Geometry Lesson 'Vazhdo' Button Fix"
   stuck_tasks:
     - "Geometry Lesson 'Vazhdo' Button Fix"
