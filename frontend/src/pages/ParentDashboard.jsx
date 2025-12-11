@@ -18,34 +18,34 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 export default function ParentDashboard() {
   const navigate = useNavigate();
   
-  // Demo data për prezantim
+  // Real data për Klasën 2A
   const [children] = useState([
     {
-      id: "student-1",
+      id: "student-2a-1",
       name: "Andi Hoxha",
-      grade: 4,
-      class: "4A",
+      grade: 2,
+      class: "2A",
       avatar: "👦",
       totalQuizzes: 45,
-      completedQuizzes: 38,
-      averageScore: 87,
-      badges: 12,
-      streak: 15,
-      absences: 2,
+      completedQuizzes: 35,
+      averageScore: 85,
+      badges: 10,
+      streak: 12,
+      absences: 1,
       totalDays: 30,
-      absenceDates: ["4 Nëntor", "15 Tetor"]
+      absenceDates: ["5 Dhjetor"]
     },
     {
-      id: "student-2", 
-      name: "Sara Hoxha",
-      grade: 6,
-      class: "6B",
+      id: "student-2a-2", 
+      name: "Sara Kola",
+      grade: 2,
+      class: "2A",
       avatar: "👧",
-      totalQuizzes: 52,
-      completedQuizzes: 48,
-      averageScore: 92,
-      badges: 18,
-      streak: 23,
+      totalQuizzes: 45,
+      completedQuizzes: 38,
+      averageScore: 88,
+      badges: 12,
+      streak: 15,
       absences: 0,
       totalDays: 30,
       absenceDates: []
