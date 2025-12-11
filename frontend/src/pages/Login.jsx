@@ -141,8 +141,18 @@ export default function Login() {
             </div>
           </div>
 
+          {/* Landing Page Link */}
+          <div className="mt-4 text-center">
+            <button
+              onClick={() => navigate('/home')}
+              className="text-sm text-blue-600 hover:text-blue-800 underline"
+            >
+              ← Kthehu te Faqja Kryesore
+            </button>
+          </div>
+
           {/* Footer */}
-          <div className="mt-6 text-center text-sm text-gray-500">
+          <div className="mt-4 text-center text-sm text-gray-500">
             <p>© 2024 ALBOT EDU - Sistemi Edukativ Shqiptar</p>
           </div>
         </CardContent>
