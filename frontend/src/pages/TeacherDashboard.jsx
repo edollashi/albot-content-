@@ -57,13 +57,13 @@ export default function TeacherDashboard() {
     // Check if teacher is logged in
     let teacherData = localStorage.getItem("albot_teacher");
     if (!teacherData) {
-      // Create teacher for Klasa 2A
+      // Create demo teacher
       const demoTeacher = {
-        id: "teacher-albot-1",
-        name: "Mësuesi ALBOT",
-        email: "mesues@albot.edu",
-        school_id: "shkolla-albot",
-        school_name: "Shkolla Fillore ALBOT EDU"
+        id: "demo-teacher-1",
+        name: "Mësuesi Demo",
+        email: "demo@teacher.al",
+        school_id: "demo-school",
+        school_name: "Shkolla Fillore 'Skënderbeu'"
       };
       localStorage.setItem("albot_teacher", JSON.stringify(demoTeacher));
       teacherData = JSON.stringify(demoTeacher);
