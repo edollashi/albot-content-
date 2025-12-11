@@ -58,7 +58,8 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={<Login />} />
+          <Route path="/home" element={<LandingPage />} />
           <Route path="/old-home" element={<Home />} />
           
           {/* Student Routes */}
