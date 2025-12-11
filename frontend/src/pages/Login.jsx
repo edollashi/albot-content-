@@ -110,8 +110,26 @@ export default function Login() {
             </Button>
           </form>
 
+          {/* Quick Access Buttons */}
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <Button
+              type="button"
+              onClick={() => navigate('/teacher/login')}
+              className="bg-indigo-500 hover:bg-indigo-600 text-white"
+            >
+              🏫 Për Mësues
+            </Button>
+            <Button
+              type="button"
+              onClick={() => navigate('/parent')}
+              className="bg-emerald-500 hover:bg-emerald-600 text-white"
+            >
+              👨‍👩‍👧 Për Prindër
+            </Button>
+          </div>
+
           {/* Demo Credentials */}
-          <div className="mt-8 p-4 bg-blue-50 rounded-lg">
+          <div className="mt-6 p-4 bg-blue-50 rounded-lg">
             <p className="text-sm font-semibold text-blue-900 mb-2">
               📝 Kredenciale Demo:
             </p>
