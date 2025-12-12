@@ -108,7 +108,7 @@ function App() {
           <Route path="/teacher/messages" element={<TeacherMessages />} />
           <Route path="/teacher/curriculum" element={<CurriculumView />} />
           <Route path="/teacher/timetable/:classId" element={<TimetableView />} />
-          <Route path="/teacher/login-credentials" element={<LoginCredentialsView />} />
+          <Route path="/teacher/login-credentials" element={<TeacherDashboardFull />} />
           
           {/* Parent Routes */}
           <Route path="/parent" element={<ParentDashboard />} />
