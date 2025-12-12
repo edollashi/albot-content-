@@ -177,7 +177,10 @@ export default function StudentDashboardClean() {
       recalculateAchievements();
     } catch (error) {
       console.error("Error loading student data:", error);
-      toast.error("Gabim në ngarkimin e të dhënave");
+      // Don't show error toast for demo students - data may not exist
+      if (!studentId.startsWith('student-2a-')) {
+        toast.error("Gabim në ngarkimin e të dhënave");
+      }
     }
     setLoading(false);
   };
