@@ -128,15 +128,13 @@ export default function Login() {
             </Button>
           </div>
 
-          {/* Demo Credentials */}
+          {/* Demo Credentials - Vetëm për Mësues */}
           <div className="mt-6 p-4 bg-blue-50 rounded-lg">
             <p className="text-sm font-semibold text-blue-900 mb-2">
               📝 Kredenciale Demo:
             </p>
             <div className="text-xs text-blue-800 space-y-1">
-              <p><strong>Mësuese:</strong> teuta.molla@albot.edu</p>
-              <p><strong>Prind:</strong> parent.aldi@albot.edu</p>
-              <p><strong>Nxënës:</strong> aldi@student.albot.edu</p>
+              <p><strong>Mësuesi:</strong> teuta.molla@albot.edu</p>
               <p><strong>Password:</strong> albot2024</p>
             </div>
           </div>
