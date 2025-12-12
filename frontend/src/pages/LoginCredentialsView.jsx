@@ -15,7 +15,7 @@ import ClassPerformanceChart from "../components/charts/ClassPerformanceChart";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 // Build timestamp: 2024-12-12T18:30:00 - Force cache invalidation
 
-export default function TeacherDashboardFull() {
+export default function LoginCredentialsView() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [loading, setLoading] = useState(true);
