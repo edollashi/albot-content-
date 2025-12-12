@@ -14,8 +14,9 @@ export default function LoginCredentialsView() {
   const [copiedId, setCopiedId] = useState(null);
 
   useEffect(() => {
-    loadCredentials();
-  }, []);
+    // Redirect to Teacher Dashboard instead of showing credentials page
+    navigate('/teacher/dashboard');
+  }, [navigate]);
 
   const loadCredentials = async () => {
     try {
