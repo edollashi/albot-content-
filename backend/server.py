@@ -1358,6 +1358,41 @@ async def update_user_profile(user_id: str, update_data: dict):
         logger.error(f"Update user failed: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
+# Demo data endpoints for Klasa 2A
+DEMO_STUDENTS = {
+    "student-2a-01": {"id": "student-2a-01", "name": "Aldi Hoxha", "email": "aldi.hoxha@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-02": {"id": "student-2a-02", "name": "Besa Kelmendi", "email": "besa.kelmendi@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-03": {"id": "student-2a-03", "name": "Drini Berisha", "email": "drini.berisha@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-04": {"id": "student-2a-04", "name": "Era Gashi", "email": "era.gashi@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-05": {"id": "student-2a-05", "name": "Fiona Morina", "email": "fiona.morina@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-06": {"id": "student-2a-06", "name": "Genti Rexhepi", "email": "genti.rexhepi@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-07": {"id": "student-2a-07", "name": "Hana Shala", "email": "hana.shala@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-08": {"id": "student-2a-08", "name": "Ilir Krasniqi", "email": "ilir.krasniqi@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-09": {"id": "student-2a-09", "name": "Jeta Mustafa", "email": "jeta.mustafa@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-10": {"id": "student-2a-10", "name": "Klea Ahmeti", "email": "klea.ahmeti@student.al", "class_name": "Klasa 2A", "grade": 2},
+    "student-2a-11": {"id": "student-2a-11", "name": "Luan Dervishi", "email": "luan.dervishi@student.al", "class_name": "Klasa 2A", "grade": 2},
+}
+
+DEMO_PARENTS = {
+    "parent-aldi": {"id": "parent-aldi", "name": "Agron Hoxha", "email": "agron.hoxha@parent.al", "child_id": "student-2a-01", "child_name": "Aldi Hoxha"},
+    "parent-besa": {"id": "parent-besa", "name": "Blerta Kelmendi", "email": "blerta.kelmendi@parent.al", "child_id": "student-2a-02", "child_name": "Besa Kelmendi"},
+    "parent-drini": {"id": "parent-drini", "name": "Dardan Berisha", "email": "dardan.berisha@parent.al", "child_id": "student-2a-03", "child_name": "Drini Berisha"},
+}
+
+@api_router.get("/students/{student_id}")
+async def get_demo_student(student_id: str):
+    """Get demo student data for Klasa 2A"""
+    if student_id in DEMO_STUDENTS:
+        return DEMO_STUDENTS[student_id]
+    raise HTTPException(status_code=404, detail="Student not found")
+
+@api_router.get("/parents/{parent_id}")
+async def get_demo_parent(parent_id: str):
+    """Get demo parent data"""
+    if parent_id in DEMO_PARENTS:
+        return DEMO_PARENTS[parent_id]
+    raise HTTPException(status_code=404, detail="Parent not found")
+
 # Include the router in the main app
 app.include_router(api_router)
 
