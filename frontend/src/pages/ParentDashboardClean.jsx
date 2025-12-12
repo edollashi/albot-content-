@@ -132,7 +132,10 @@ export default function ParentDashboardClean() {
       }
     } catch (error) {
       console.error("Error loading parent data:", error);
-      toast.error("Gabim në ngarkimin e të dhënave");
+      // Don't show error toast for demo parents - data may not exist
+      if (!parentId.startsWith('parent-')) {
+        toast.error("Gabim në ngarkimin e të dhënave");
+      }
     }
     setLoading(false);
   };
