@@ -105,6 +105,57 @@ export default function LoginCredentialsView() {
       </div>
 
       <div className="container mx-auto px-4 py-8">
+        {/* Teacher Credentials Section */}
+        <Card className="mb-8 border-2 border-green-500">
+          <CardHeader className="bg-gradient-to-r from-green-500 to-green-600 text-white">
+            <CardTitle className="flex items-center gap-2">
+              <User className="w-6 h-6" />
+              Kredencialet për Mësuesin
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-6">
+            <div className="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+              <p className="text-lg font-semibold text-blue-900 mb-4">
+                📝 Kredenciale Demo për Mësuesin:
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <span className="font-bold text-gray-700 w-24">Email:</span>
+                  <span className="font-mono text-blue-600">teuta.molla@albot.edu</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => copyToClipboard('teuta.molla@albot.edu', 'teacher-email')}
+                    className="print:hidden"
+                  >
+                    {copiedId === 'teacher-email' ? (
+                      <Check className="w-4 h-4 text-green-600" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </Button>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="font-bold text-gray-700 w-24">Password:</span>
+                  <span className="font-mono text-gray-800">albot2024</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => copyToClipboard('albot2024', 'teacher-pass')}
+                    className="print:hidden"
+                  >
+                    {copiedId === 'teacher-pass' ? (
+                      <Check className="w-4 h-4 text-green-600" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Students Section */}
         <Card className="mb-8">
           <CardHeader className="bg-gradient-to-r from-blue-500 to-blue-600 text-white">
