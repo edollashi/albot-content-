@@ -54,23 +54,81 @@ export default function ParentDashboardClean() {
 
   const loadParentData = async () => {
     try {
-      // Load parent info
+      // Try to load parent info from attendance-grades API
+      let parentData = null;
       const parentRes = await fetch(`${BACKEND_URL}/api/attendance-grades/users/${parentId}`);
       if (parentRes.ok) {
-        const parentData = await parentRes.json();
+        parentData = await parentRes.json();
+      } else {
+        // Fallback to demo parents API
+        const demoRes = await fetch(`${BACKEND_URL}/api/parents/${parentId}`);
+        if (demoRes.ok) {
+          parentData = await demoRes.json();
+          // Set demo child info
+          if (parentData.child_id) {
+            parentData.children_ids = [parentData.child_id];
+          }
+        }
+      }
+      
+      if (parentData) {
         setParent(parentData);
         
         // Load children
         if (parentData.children_ids && parentData.children_ids.length > 0) {
-          const childrenPromises = parentData.children_ids.map(childId =>
-            fetch(`${BACKEND_URL}/api/attendance-grades/users/${childId}`).then(res => res.json())
-          );
-          const childrenData = await Promise.all(childrenPromises);
+          const childrenData = [];
+          for (const childId of parentData.children_ids) {
+            // Try attendance-grades first, then demo API
+            let childData = null;
+            const childRes = await fetch(`${BACKEND_URL}/api/attendance-grades/users/${childId}`);
+            if (childRes.ok) {
+              childData = await childRes.json();
+            } else {
+              const demoChildRes = await fetch(`${BACKEND_URL}/api/students/${childId}`);
+              if (demoChildRes.ok) {
+                childData = await demoChildRes.json();
+              }
+            }
+            if (childData) {
+              childrenData.push(childData);
+            }
+          }
           setChildren(childrenData);
           if (childrenData.length > 0) {
             setSelectedChild(childrenData[0]);
           }
+        } else if (parentData.child_name) {
+          // Demo parent with child info
+          const demoChild = {
+            id: parentData.child_id || "student-2a-01",
+            name: parentData.child_name,
+            first_name: parentData.child_name.split(' ')[0],
+            last_name: parentData.child_name.split(' ')[1] || '',
+            class_name: "Klasa 2A"
+          };
+          setChildren([demoChild]);
+          setSelectedChild(demoChild);
         }
+      } else {
+        // Create demo parent as last resort
+        const demoParent = {
+          id: parentId,
+          name: "Agron Hoxha",
+          first_name: "Agron",
+          last_name: "Hoxha",
+          email: "agron.hoxha@parent.al"
+        };
+        setParent(demoParent);
+        
+        const demoChild = {
+          id: "student-2a-01",
+          name: "Aldi Hoxha",
+          first_name: "Aldi",
+          last_name: "Hoxha",
+          class_name: "Klasa 2A"
+        };
+        setChildren([demoChild]);
+        setSelectedChild(demoChild);
       }
     } catch (error) {
       console.error("Error loading parent data:", error);
