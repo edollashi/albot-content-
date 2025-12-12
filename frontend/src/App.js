@@ -47,6 +47,7 @@ import TeacherStudentPerformance from "./pages/TeacherStudentPerformance";
 import TestEnhancedAPI from "./pages/TestEnhancedAPI";
 import TeacherMessages from "./pages/TeacherMessages";
 import TeacherMainDashboard from "./pages/TeacherMainDashboard";
+import TeacherDashboardFull from "./pages/TeacherDashboardFull";
 import { Toaster } from "./components/ui/sonner";
 
 // Import API utilities
