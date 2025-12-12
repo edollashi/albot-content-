@@ -109,11 +109,32 @@ export default function StudentDashboardClean() {
 
   const loadStudentData = async () => {
     try {
-      // Load student info
+      // Try to load student info from attendance-grades API first
+      let studentData = null;
       const studentRes = await fetch(`${BACKEND_URL}/api/attendance-grades/users/${studentId}`);
       if (studentRes.ok) {
-        const studentData = await studentRes.json();
+        studentData = await studentRes.json();
+      } else {
+        // Fallback to demo students API
+        const demoRes = await fetch(`${BACKEND_URL}/api/students/${studentId}`);
+        if (demoRes.ok) {
+          studentData = await demoRes.json();
+        }
+      }
+      
+      if (studentData) {
         setStudent(studentData);
+      } else {
+        // Create demo student data as last resort
+        setStudent({
+          id: studentId,
+          first_name: "Luan",
+          last_name: "Dervishi",
+          name: "Luan Dervishi",
+          email: "luan.dervishi@student.al",
+          class_name: "Klasa 2A",
+          grade: 2
+        });
       }
 
       // Load grades
