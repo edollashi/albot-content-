@@ -128,6 +128,17 @@ export default function Login() {
             </Button>
           </div>
 
+          {/* Demo Credentials - Vetëm për Mësues */}
+          <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+            <p className="text-sm font-semibold text-blue-900 mb-2">
+              📝 Kredenciale Demo:
+            </p>
+            <div className="text-xs text-blue-800 space-y-1">
+              <p><strong>Mësuesi:</strong> teuta.molla@albot.edu</p>
+              <p><strong>Password:</strong> albot2024</p>
+            </div>
+          </div>
+
           {/* Landing Page Link */}
           <div className="mt-4 text-center">
             <button
