@@ -8,7 +8,7 @@ import json
 import os
 
 # Load backend URL from environment
-BACKEND_URL = "https://learning-mate-1.preview.emergentagent.com/api"
+BACKEND_URL = "https://albaniantutor.preview.emergentagent.com/api"
 
 # Color codes for output
 GREEN = '\033[92m'
