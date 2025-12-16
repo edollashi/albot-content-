@@ -14,7 +14,7 @@ import ClassPerformanceChart from "../components/charts/ClassPerformanceChart";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "";
 
-export default function TeacherMainDashboard() {
+export default function LoginCredentialsView() {
   const navigate = useNavigate();
   const [teacher, setTeacher] = useState(null);
   const [classes, setClasses] = useState([]);
