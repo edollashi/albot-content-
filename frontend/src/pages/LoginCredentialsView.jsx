@@ -23,14 +23,13 @@ export default function LoginCredentialsView() {
   const [loading, setLoading] = useState(true);
   const [unreadMessages, setUnreadMessages] = useState(0);
 
-  // Get teacher from localStorage (set during login)
-  const teacherId = localStorage.getItem('userId') || localStorage.getItem('teacherId');
+  // Get teacher from localStorage or use demo teacher
+  const teacherId = localStorage.getItem('userId') || localStorage.getItem('teacherId') || 'teacher-teuta-molla';
 
   useEffect(() => {
-    if (!teacherId) {
-      toast.error("Ju lutem bëni login!");
-      navigate('/login');
-      return;
+    // Set demo teacher ID if not logged in
+    if (!localStorage.getItem('userId') && !localStorage.getItem('teacherId')) {
+      localStorage.setItem('teacherId', 'teacher-teuta-molla');
     }
     loadTeacherData();
     loadUnreadMessages();
